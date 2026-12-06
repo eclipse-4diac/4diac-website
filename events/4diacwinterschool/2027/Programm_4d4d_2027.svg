@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.2" width="352.01mm" height="346.01mm" viewBox="1800 2800 35201 34601" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xmlns:ooo="http://xml.openoffice.org/svg/export" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:presentation="http://sun.com/xmlns/staroffice/presentation" xmlns:smil="http://www.w3.org/2001/SMIL20/" xmlns:anim="urn:oasis:names:tc:opendocument:xmlns:animation:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xml:space="preserve">
+ <defs>
+  <font id="EmbeddedFont_1" horiz-adv-x="2048">
+   <font-face font-family="TeX Gyre Adventor embedded" units-per-em="2048" font-weight="normal" font-style="normal" ascent="1508" descent="397"/>
+   <missing-glyph horiz-adv-x="2048" d="M 0,0 L 2047,0 2047,2047 0,2047 0,0 Z "/>
+   <glyph unicode=" " horiz-adv-x="1"/>
+   <glyph unicode="z" horiz-adv-x="827" d="M 20,0 L 850,0 850,137 199,137 811,991 811,1120 41,1120 41,983 639,983 20,137 20,0 Z "/>
+   <glyph unicode="y" horiz-adv-x="1057" d="M 18,1120 L 453,37 270,-393 432,-393 1079,1120 918,1120 539,227 184,1120 18,1120 Z "/>
+   <glyph unicode="x" horiz-adv-x="947" d="M 16,0 L 188,0 492,449 793,0 967,0 575,571 967,1120 793,1120 492,688 188,1120 16,1120 406,571 16,0 Z "/>
+   <glyph unicode="w" horiz-adv-x="1666" d="M 14,1120 L 442,0 606,0 848,743 1092,0 1253,0 1688,1120 1540,1120 1176,182 911,983 786,983 522,182 166,1120 14,1120 Z "/>
+   <glyph unicode="v" horiz-adv-x="1098" d="M 16,1120 L 487,0 647,0 1118,1120 965,1120 563,178 170,1120 16,1120 Z "/>
+   <glyph unicode="u" horiz-adv-x="984" d="M 129,516 C 129,125 319,-27 604,-27 778,-27 889,35 965,174 L 965,0 1116,0 1116,1120 965,1120 965,545 C 965,240 821,113 616,113 399,113 281,231 281,516 L 281,1120 129,1120 129,516 Z "/>
+   <glyph unicode="t" horiz-adv-x="644" d="M 25,983 L 266,983 266,0 418,0 418,983 670,983 670,1120 418,1120 418,1513 266,1513 266,1120 25,1120 25,983 Z "/>
+   <glyph unicode="s" horiz-adv-x="701" d="M 37,330 C 37,113 182,-27 397,-27 598,-27 739,117 739,322 739,459 676,553 545,608 375,678 367,682 334,698 264,733 231,780 231,846 231,936 303,1008 393,1008 492,1008 557,950 557,844 L 711,844 C 711,1024 575,1147 395,1147 213,1147 78,1014 78,831 78,752 107,682 162,631 207,588 211,586 369,522 530,457 586,420 586,307 586,195 506,113 397,113 272,113 186,193 186,330 L 37,330 Z "/>
+   <glyph unicode="r" horiz-adv-x="468" d="M 129,0 L 281,0 281,653 C 281,862 387,977 598,997 L 598,1147 C 436,1139 340,1083 281,961 L 281,1120 129,1120 129,0 Z "/>
+   <glyph unicode="q" horiz-adv-x="1178" d="M 86,559 C 86,229 346,-27 680,-27 866,-27 1018,49 1116,193 L 1116,-393 1268,-393 1268,1120 1116,1120 1116,928 C 1022,1071 866,1147 676,1147 342,1147 86,891 86,559 Z M 240,557 C 240,815 430,1008 682,1008 936,1008 1126,813 1126,553 1126,307 930,113 682,113 430,113 240,305 240,557 Z "/>
+   <glyph unicode="p" horiz-adv-x="1177" d="M 129,-393 L 281,-393 281,193 C 379,49 530,-27 717,-27 1051,-27 1311,229 1311,557 1311,891 1055,1147 721,1147 530,1147 375,1069 281,928 L 281,1120 129,1120 129,-393 Z M 270,565 C 270,813 467,1008 715,1008 967,1008 1157,815 1157,557 1157,305 967,113 717,113 461,113 270,307 270,565 Z "/>
+   <glyph unicode="o" horiz-adv-x="1165" d="M 86,567 C 86,223 338,-27 686,-27 1014,-27 1255,221 1255,557 1255,899 1010,1147 674,1147 342,1147 86,895 86,567 Z M 240,563 C 240,817 426,1008 674,1008 920,1008 1102,815 1102,555 1102,299 926,113 682,113 424,113 240,301 240,563 Z "/>
+   <glyph unicode="n" horiz-adv-x="988" d="M 129,0 L 281,0 281,616 C 281,891 420,1008 623,1008 829,1008 969,893 969,588 L 969,0 1120,0 1120,588 C 1120,981 922,1147 641,1147 494,1147 375,1090 281,975 L 281,1120 129,1120 129,0 Z "/>
+   <glyph unicode="m" horiz-adv-x="1656" d="M 129,0 L 281,0 281,653 C 281,877 393,1008 582,1008 754,1008 885,903 885,653 L 885,0 1036,0 1036,649 C 1036,903 1165,1010 1343,1010 1528,1010 1640,901 1640,649 L 1640,0 1792,0 1792,666 C 1792,991 1608,1149 1352,1149 1178,1149 1057,1081 963,932 875,1081 764,1147 596,1147 455,1147 367,1104 281,991 L 281,1120 129,1120 129,0 Z "/>
+   <glyph unicode="l" horiz-adv-x="153" d="M 129,0 L 281,0 281,1513 129,1513 129,0 Z "/>
+   <glyph unicode="k" horiz-adv-x="886" d="M 129,0 L 281,0 281,231 457,449 829,0 1018,0 553,557 989,1120 803,1120 281,440 281,1513 129,1513 129,0 Z "/>
+   <glyph unicode="j" horiz-adv-x="379" d="M -92,-248 L -92,-393 C 162,-383 287,-246 287,78 L 287,1120 135,1120 135,78 C 135,-156 78,-238 -92,-248 Z M 135,1243 L 287,1243 287,1501 135,1501 135,1243 Z "/>
+   <glyph unicode="i" horiz-adv-x="153" d="M 129,0 L 281,0 281,1120 129,1120 129,0 Z M 129,1243 L 281,1243 281,1501 129,1501 129,1243 Z "/>
+   <glyph unicode="h" horiz-adv-x="988" d="M 129,0 L 281,0 281,614 C 281,889 428,1008 623,1008 827,1008 969,881 969,602 L 969,0 1120,0 1120,602 C 1120,977 928,1147 637,1147 483,1147 356,1085 281,975 L 281,1513 129,1513 129,0 Z "/>
+   <glyph unicode="g" horiz-adv-x="1159" d="M 86,555 C 86,227 342,-27 670,-27 870,-27 1010,55 1098,227 L 1098,152 C 1098,-143 956,-301 686,-301 498,-301 389,-238 274,-35 L 127,-35 C 209,-297 408,-440 690,-440 885,-440 1049,-367 1145,-240 1221,-137 1249,-18 1249,201 L 1249,1120 1098,1120 1098,922 C 985,1075 848,1147 659,1147 332,1147 86,893 86,555 Z M 240,567 C 240,823 420,1008 668,1008 909,1008 1098,817 1098,573 1098,311 913,113 670,113 424,113 240,307 240,567 Z "/>
+   <glyph unicode="f" horiz-adv-x="603" d="M 33,983 L 207,983 207,0 358,0 358,983 637,983 637,1120 358,1120 C 356,1307 430,1376 637,1376 L 637,1513 C 348,1513 203,1380 207,1120 L 33,1120 33,983 Z "/>
+   <glyph unicode="e" horiz-adv-x="1161" d="M 86,565 C 86,233 346,-27 678,-27 932,-27 1151,156 1223,369 L 1065,369 C 1001,215 844,113 674,113 444,113 250,289 238,510 L 1251,510 C 1251,907 999,1147 668,1147 342,1147 86,891 86,565 Z M 242,647 C 283,862 453,1008 666,1008 883,1008 1049,870 1100,647 L 242,647 Z "/>
+   <glyph unicode="d" horiz-adv-x="1184" d="M 86,559 C 86,227 350,-27 696,-27 883,-27 1010,41 1122,203 L 1122,0 1274,0 1274,1513 1122,1513 1122,942 C 1012,1075 858,1147 682,1147 344,1147 86,893 86,559 Z M 240,565 C 240,811 434,1008 678,1008 926,1008 1128,809 1128,563 1128,317 932,113 692,113 436,113 240,309 240,565 Z "/>
+   <glyph unicode="c" horiz-adv-x="1155" d="M 86,563 C 86,229 352,-27 696,-27 928,-27 1110,74 1245,330 L 1073,330 C 956,174 848,113 690,113 438,113 240,311 240,559 240,811 434,1008 684,1008 850,1008 987,928 1073,780 L 1243,780 C 1153,1006 938,1147 686,1147 350,1147 86,889 86,563 Z "/>
+   <glyph unicode="b" horiz-adv-x="1177" d="M 129,0 L 281,0 281,193 C 375,53 535,-27 719,-27 1057,-27 1311,225 1311,561 1311,891 1053,1147 721,1147 532,1147 377,1069 281,928 L 281,1513 129,1513 129,0 Z M 270,565 C 270,813 467,1008 717,1008 969,1008 1157,817 1157,565 1157,307 967,113 715,113 469,113 270,317 270,565 Z "/>
+   <glyph unicode="a" horiz-adv-x="1180" d="M 86,557 C 86,223 342,-27 686,-27 877,-27 999,37 1118,197 L 1118,0 1270,0 1270,1120 1118,1120 1118,922 C 1008,1077 870,1147 676,1147 340,1147 86,893 86,557 Z M 240,567 C 240,811 436,1008 680,1008 926,1008 1118,815 1118,565 1118,311 930,113 688,113 434,113 240,311 240,567 Z "/>
+   <glyph unicode="Z" horiz-adv-x="933" d="M 35,0 L 971,0 971,137 207,137 948,1376 948,1513 57,1513 57,1376 778,1376 35,137 35,0 Z "/>
+   <glyph unicode="Y" horiz-adv-x="1200" d="M 4,1513 L 528,506 528,0 680,0 680,506 1208,1513 1042,1513 602,666 172,1513 4,1513 Z "/>
+   <glyph unicode="W" horiz-adv-x="1917" d="M 20,1513 L 453,0 649,0 981,1241 1317,0 1511,0 1946,1513 1790,1513 1417,197 1055,1513 911,1513 549,197 176,1513 20,1513 Z "/>
+   <glyph unicode="V" horiz-adv-x="1391" d="M 20,1513 L 643,0 791,0 1417,1513 1253,1513 719,188 186,1513 20,1513 Z "/>
+   <glyph unicode="U" horiz-adv-x="1027" d="M 156,569 C 156,158 365,-27 670,-27 977,-27 1186,158 1186,569 L 1186,1513 1034,1513 1034,569 C 1034,260 905,113 672,113 434,113 307,260 307,569 L 307,1513 156,1513 156,569 Z "/>
+   <glyph unicode="T" horiz-adv-x="841" d="M 14,1376 L 360,1376 360,0 512,0 512,1376 858,1376 858,1513 14,1513 14,1376 Z "/>
+   <glyph unicode="S" horiz-adv-x="927" d="M 45,424 C 59,152 246,-27 518,-27 780,-27 975,164 975,422 975,555 920,674 823,745 762,791 698,819 543,866 406,907 358,926 319,961 276,997 248,1067 248,1137 248,1288 358,1401 510,1401 664,1401 780,1294 780,1131 L 938,1131 C 938,1376 762,1540 514,1540 270,1540 94,1368 94,1133 94,1028 133,928 201,864 260,807 307,784 483,731 743,651 821,580 821,414 821,240 694,113 522,113 352,113 229,221 207,424 L 45,424 Z "/>
+   <glyph unicode="R" horiz-adv-x="1023" d="M 156,0 L 307,0 307,1376 520,1376 C 872,1376 1028,1284 1028,1032 1028,760 885,686 461,686 L 971,0 1159,0 735,565 C 1026,596 1182,758 1182,1026 1182,1341 1006,1513 530,1513 L 156,1513 156,0 Z "/>
+   <glyph unicode="P" horiz-adv-x="999" d="M 156,0 L 307,0 307,612 598,612 C 1010,612 1157,768 1157,1055 1157,1372 989,1513 573,1513 L 156,1513 156,0 Z M 307,750 L 307,1376 522,1376 C 811,1376 1004,1362 1004,1055 1004,836 889,750 588,750 L 307,750 Z "/>
+   <glyph unicode="O" horiz-adv-x="1593" d="M 90,766 C 90,326 446,-27 891,-27 1329,-27 1690,328 1690,756 1690,1188 1329,1540 891,1540 457,1540 90,1186 90,766 Z M 244,762 C 244,1108 541,1401 891,1401 1243,1401 1536,1108 1536,754 1536,403 1243,113 891,113 535,113 244,403 244,762 Z "/>
+   <glyph unicode="N" horiz-adv-x="1200" d="M 156,0 L 307,0 307,1331 1208,0 1360,0 1360,1513 1208,1513 1208,258 360,1513 156,1513 156,0 Z "/>
+   <glyph unicode="M" horiz-adv-x="1565" d="M 156,0 L 307,0 307,1348 875,0 1006,0 1575,1348 1575,0 1726,0 1726,1513 1491,1513 942,225 391,1513 156,1513 156,0 Z "/>
+   <glyph unicode="L" horiz-adv-x="777" d="M 156,0 L 934,0 934,137 307,137 307,1513 156,1513 156,0 Z "/>
+   <glyph unicode="K" horiz-adv-x="1039" d="M 156,0 L 307,0 307,414 504,655 1008,0 1198,0 600,776 1198,1513 1008,1513 307,643 307,1513 156,1513 156,0 Z "/>
+   <glyph unicode="I" horiz-adv-x="153" d="M 156,0 L 307,0 307,1513 156,1513 156,0 Z "/>
+   <glyph unicode="H" horiz-adv-x="1084" d="M 156,0 L 307,0 307,711 1092,711 1092,0 1243,0 1243,1513 1092,1513 1092,848 307,848 307,1513 156,1513 156,0 Z "/>
+   <glyph unicode="G" horiz-adv-x="1605" d="M 90,760 C 90,317 451,-27 913,-27 1358,-27 1679,317 1702,698 L 674,698 674,561 1520,561 C 1464,322 1206,113 907,113 537,113 244,395 244,756 244,1120 532,1401 905,1401 1139,1401 1335,1294 1440,1110 L 1610,1110 C 1509,1368 1223,1540 893,1540 442,1540 90,1198 90,760 Z "/>
+   <glyph unicode="F" horiz-adv-x="766" d="M 156,0 L 307,0 307,692 901,692 901,829 307,829 307,1376 924,1376 924,1513 156,1513 156,0 Z "/>
+   <glyph unicode="E" horiz-adv-x="825" d="M 156,0 L 983,0 983,137 307,137 307,696 961,696 961,834 307,834 307,1376 983,1376 983,1513 156,1513 156,0 Z "/>
+   <glyph unicode="D" horiz-adv-x="1274" d="M 156,0 L 563,0 C 1155,0 1434,315 1434,752 1434,1036 1315,1262 1090,1395 946,1481 786,1513 512,1513 L 156,1513 156,0 Z M 307,137 L 307,1376 518,1376 C 748,1376 891,1348 1006,1278 1180,1174 1280,983 1280,758 1280,559 1202,385 1063,272 942,176 786,137 518,137 L 307,137 Z "/>
+   <glyph unicode="C" horiz-adv-x="1481" d="M 90,752 C 90,309 432,-27 885,-27 1192,-27 1425,117 1577,397 L 1409,397 C 1249,197 1104,113 883,113 532,113 244,403 244,758 244,1122 520,1401 881,1401 1094,1401 1272,1323 1401,1120 L 1571,1120 C 1454,1380 1188,1540 875,1540 424,1540 90,1204 90,752 Z "/>
+   <glyph unicode="B" horiz-adv-x="956" d="M 156,0 L 530,0 C 950,0 1114,135 1114,434 1114,619 1036,735 860,807 977,872 1028,971 1028,1120 1028,1380 879,1513 510,1513 L 156,1513 156,0 Z M 307,137 L 307,725 487,725 C 756,725 961,709 961,426 961,207 823,137 514,137 L 307,137 Z M 307,862 L 307,1376 489,1376 C 795,1376 875,1303 875,1118 875,928 776,862 492,862 L 307,862 Z "/>
+   <glyph unicode="A" horiz-adv-x="1465" d="M 23,0 L 182,0 403,510 1108,510 1327,0 1493,0 842,1513 672,1513 23,0 Z M 461,647 L 758,1341 1049,647 461,647 Z "/>
+   <glyph unicode=":" horiz-adv-x="153" d="M 207,0 L 358,0 358,258 207,258 207,0 Z M 207,780 L 358,780 358,1038 207,1038 207,780 Z "/>
+   <glyph unicode="9" horiz-adv-x="1029" d="M 51,1004 C 51,713 264,483 532,483 596,483 643,496 711,526 L 354,0 528,0 903,557 C 1047,770 1083,864 1083,1014 1083,1315 860,1540 561,1540 266,1540 51,1313 51,1004 Z M 203,1010 C 203,1239 354,1403 561,1403 774,1403 932,1235 932,1006 932,788 772,621 565,621 354,621 203,784 203,1010 Z "/>
+   <glyph unicode="8" horiz-adv-x="960" d="M 86,440 C 86,174 295,-27 573,-27 850,-27 1049,172 1049,446 1049,633 956,772 788,846 911,903 969,999 969,1149 969,1376 801,1540 569,1540 340,1540 166,1372 166,1149 166,1014 219,920 342,846 176,766 86,623 86,440 Z M 238,442 C 238,633 375,768 569,768 760,768 897,633 897,442 897,250 762,111 571,111 375,111 238,248 238,442 Z M 317,1161 C 317,1303 422,1403 567,1403 713,1403 817,1300 817,1157 817,1016 713,909 575,909 426,909 317,1016 317,1161 Z "/>
+   <glyph unicode="7" horiz-adv-x="870" d="M 131,1376 L 848,1376 225,0 385,0 1004,1376 1004,1513 131,1513 131,1376 Z "/>
+   <glyph unicode="6" horiz-adv-x="1029" d="M 51,500 C 51,199 274,-27 573,-27 868,-27 1083,201 1083,510 1083,801 870,1030 602,1030 539,1030 492,1018 424,987 L 780,1513 606,1513 231,956 C 86,741 51,647 51,500 Z M 203,508 C 203,725 363,893 569,893 780,893 932,729 932,504 932,276 780,111 573,111 360,111 203,279 203,508 Z "/>
+   <glyph unicode="5" horiz-adv-x="1025" d="M 53,475 C 98,160 299,-27 573,-27 858,-27 1081,207 1081,504 1081,799 862,1030 580,1030 489,1030 412,1010 319,958 L 393,1376 954,1376 954,1513 272,1513 137,768 254,723 C 346,838 449,893 567,893 772,893 930,725 930,504 930,283 770,111 567,111 377,111 227,260 201,475 L 53,475 Z "/>
+   <glyph unicode="4" horiz-adv-x="1051" d="M 25,276 L 791,276 791,0 940,0 940,276 1079,276 1079,414 940,414 940,1513 762,1513 25,414 25,276 Z M 199,414 L 791,1305 791,414 199,414 Z "/>
+   <glyph unicode="3" horiz-adv-x="961" d="M 68,473 C 68,164 283,-27 557,-27 823,-27 1032,186 1032,459 1032,641 946,780 776,866 883,940 932,1032 932,1157 932,1382 774,1540 551,1540 324,1540 168,1384 168,1137 L 317,1137 C 317,1305 403,1403 551,1403 686,1403 780,1305 780,1163 780,1020 680,926 522,926 516,926 502,926 483,928 L 449,930 449,795 C 549,793 584,791 625,782 776,748 881,608 881,451 881,258 737,111 553,111 375,111 217,219 217,473 L 68,473 Z "/>
+   <glyph unicode="2" horiz-adv-x="965" d="M 68,0 L 1028,0 1028,137 272,137 758,602 C 971,805 1036,918 1036,1079 1036,1346 836,1540 559,1540 268,1540 80,1346 80,1024 L 229,1024 C 229,1272 358,1403 557,1403 748,1403 885,1270 885,1087 885,920 762,805 598,649 L 68,137 68,0 Z "/>
+   <glyph unicode="1" horiz-adv-x="408" d="M 317,1376 L 575,1376 575,0 725,0 725,1513 317,1513 317,1376 Z "/>
+   <glyph unicode="0" horiz-adv-x="1010" d="M 61,551 C 61,150 262,-27 580,-27 889,-27 1075,141 1075,551 L 1075,981 C 1075,1368 864,1540 567,1540 258,1540 61,1360 61,981 L 61,551 Z M 211,575 L 211,946 C 211,1284 344,1403 569,1403 846,1403 926,1217 926,946 L 926,575 C 926,240 813,111 573,111 354,111 211,221 211,575 Z "/>
+   <glyph unicode="-" horiz-adv-x="554" d="M 63,477 L 619,477 619,606 63,606 63,477 Z "/>
+   <glyph unicode="," horiz-adv-x="332" d="M 186,-137 L 338,-137 518,258 367,258 186,-137 Z "/>
+   <glyph unicode=")" horiz-adv-x="501" d="M 84,-311 L 84,-463 C 350,-352 586,55 586,436 L 586,588 C 586,969 350,1376 84,1487 L 84,1335 C 281,1214 426,885 426,588 L 426,436 C 426,139 281,-190 84,-311 Z "/>
+   <glyph unicode="(" horiz-adv-x="501" d="M 168,436 C 168,55 403,-352 670,-463 L 670,-311 C 473,-190 328,139 328,436 L 328,588 C 328,885 473,1214 670,1335 L 670,1487 C 403,1376 168,969 168,588 L 168,436 Z "/>
+   <glyph unicode="&amp;" horiz-adv-x="1383" d="M 117,436 C 117,180 317,-27 594,-27 795,-27 932,76 1051,313 L 1401,-27 1505,78 1122,451 1401,985 1233,985 1012,559 725,842 C 952,958 1020,1030 1020,1194 1020,1393 864,1540 655,1540 457,1540 297,1393 297,1204 297,1100 338,1020 465,887 227,764 117,639 117,436 Z M 266,420 C 266,571 350,670 573,778 L 938,422 C 827,197 729,111 584,111 408,111 266,248 266,420 Z M 449,1208 C 449,1317 541,1403 659,1403 782,1403 877,1317 877,1206 877,1100 797,1020 614,950 496,1059 449,1131 449,1208 Z "/>
+   <glyph unicode=" " horiz-adv-x="564"/>
+  </font>
+ </defs>
+ <defs>
+  <font id="EmbeddedFont_2" horiz-adv-x="2048">
+   <font-face font-family="TeX Gyre Adventor embedded" units-per-em="2048" font-weight="bold" font-style="normal" ascent="1508" descent="370"/>
+   <missing-glyph horiz-adv-x="2048" d="M 0,0 L 2047,0 2047,2047 0,2047 0,0 Z "/>
+   <glyph unicode="y" horiz-adv-x="1147" d="M 12,1135 L 428,107 215,-379 508,-379 1163,1135 850,1135 575,399 324,1135 12,1135 Z "/>
+   <glyph unicode="u" horiz-adv-x="1006" d="M 111,526 C 111,127 279,-27 543,-27 680,-27 766,8 868,109 L 868,0 1120,0 1120,1135 848,1135 848,600 C 848,449 836,379 805,328 764,262 690,223 598,223 467,223 383,279 383,580 L 383,1135 111,1135 111,526 Z "/>
+   <glyph unicode="s" horiz-adv-x="819" d="M 39,360 C 68,96 229,-27 455,-27 682,-27 860,143 860,360 860,528 782,619 545,692 358,752 352,756 352,815 352,870 397,911 457,911 514,911 551,881 563,821 L 829,821 C 819,1034 649,1161 457,1161 246,1161 80,1010 80,815 80,649 170,555 395,479 578,418 588,399 588,334 588,270 535,223 465,223 385,223 340,264 313,360 L 39,360 Z "/>
+   <glyph unicode="r" horiz-adv-x="515" d="M 111,0 L 383,0 383,631 C 383,807 463,895 627,899 L 627,1161 606,1161 C 489,1161 432,1128 360,1024 L 360,1135 111,1135 111,0 Z "/>
+   <glyph unicode="o" horiz-adv-x="1202" d="M 61,567 C 61,240 332,-27 664,-27 993,-27 1268,240 1268,559 1268,897 1004,1161 662,1161 332,1161 61,893 61,567 Z M 336,571 C 336,758 485,911 664,911 846,911 993,756 993,567 993,377 846,223 666,223 481,223 336,377 336,571 Z "/>
+   <glyph unicode="n" horiz-adv-x="1004" d="M 111,0 L 383,0 383,535 C 383,686 393,752 428,807 471,875 543,911 629,911 764,911 846,858 846,555 L 846,0 1118,0 1118,608 C 1118,811 1098,909 1036,997 963,1104 840,1161 682,1161 553,1161 463,1122 363,1026 L 363,1135 111,1135 111,0 Z "/>
+   <glyph unicode="h" horiz-adv-x="1002" d="M 111,0 L 383,0 383,575 C 383,825 467,911 623,911 782,911 844,817 844,580 L 844,0 1116,0 1116,641 C 1116,1014 944,1163 672,1163 555,1163 465,1131 383,1057 L 383,1513 111,1513 111,0 Z "/>
+   <glyph unicode="e" horiz-adv-x="1179" d="M 61,563 C 61,231 330,-27 676,-27 905,-27 1141,102 1217,336 L 920,336 C 850,254 782,223 670,223 508,223 389,309 356,446 L 1235,446 C 1243,485 1245,510 1245,551 1245,903 997,1161 659,1161 326,1161 61,897 61,563 Z M 348,686 C 391,831 502,911 664,911 831,911 942,831 977,686 L 348,686 Z "/>
+   <glyph unicode="d" horiz-adv-x="1189" d="M 61,569 C 61,233 309,-27 631,-27 784,-27 897,25 1006,147 L 1006,0 1255,0 1255,1513 983,1513 983,1034 C 903,1122 772,1176 629,1176 311,1176 61,909 61,569 Z M 336,582 C 336,774 481,926 668,926 858,926 1004,772 1004,573 1004,377 858,223 674,223 483,223 336,381 336,582 Z "/>
+   <glyph unicode="a" horiz-adv-x="1193" d="M 61,563 C 61,221 301,-27 633,-27 793,-27 901,25 1010,147 L 1010,0 1260,0 1260,1135 1010,1135 1010,983 C 915,1108 803,1161 639,1161 303,1161 61,909 61,563 Z M 336,557 C 336,764 473,911 668,911 862,911 1001,766 1001,559 1001,371 879,223 672,223 473,223 336,358 336,557 Z "/>
+   <glyph unicode="W" horiz-adv-x="1817" d="M 14,1513 L 459,0 680,0 930,1001 1174,0 1397,0 1839,1513 1552,1513 1284,457 1030,1513 825,1513 567,457 301,1513 14,1513 Z "/>
+   <glyph unicode="T" horiz-adv-x="839" d="M 14,1245 L 295,1245 295,0 575,0 575,1245 856,1245 856,1513 14,1513 14,1245 Z "/>
+   <glyph unicode="M" horiz-adv-x="1575" d="M 139,0 L 420,0 420,1135 815,0 1044,0 1440,1135 1440,0 1720,0 1720,1513 1335,1513 932,367 524,1513 139,1513 139,0 Z "/>
+   <glyph unicode=":" horiz-adv-x="273" d="M 147,0 L 420,0 420,262 147,262 147,0 Z M 147,756 L 420,756 420,1028 147,1028 147,756 Z "/>
+   <glyph unicode="9" horiz-adv-x="1041" d="M 45,997 C 45,723 225,514 461,514 506,514 535,520 584,539 L 219,0 545,0 940,594 C 1049,756 1090,870 1090,1016 1090,1317 864,1540 559,1540 260,1540 45,1313 45,997 Z M 317,1024 C 317,1180 416,1290 559,1290 709,1290 817,1180 817,1024 817,866 715,756 565,756 422,756 317,868 317,1024 Z "/>
+   <glyph unicode="8" horiz-adv-x="1004" d="M 63,473 C 63,190 285,-27 569,-27 856,-27 1071,188 1071,475 1071,645 1008,752 858,842 944,911 985,1001 985,1128 985,1364 809,1540 571,1540 340,1540 156,1356 156,1124 156,1014 186,942 281,842 123,754 63,633 63,473 Z M 336,463 C 336,596 440,698 571,698 696,698 799,592 799,461 799,326 700,223 571,223 438,223 336,328 336,463 Z M 416,1124 C 416,1219 483,1290 573,1290 657,1290 725,1219 725,1126 725,1034 655,961 571,961 485,961 416,1034 416,1124 Z "/>
+   <glyph unicode="7" horiz-adv-x="888" d="M 133,1257 L 737,1257 164,0 471,0 1024,1257 1024,1513 133,1513 133,1257 Z "/>
+   <glyph unicode="6" horiz-adv-x="1045" d="M 43,496 C 43,197 268,-27 573,-27 875,-27 1092,201 1092,516 1092,793 915,995 674,995 627,995 600,991 551,975 L 913,1513 588,1513 193,920 C 84,756 43,641 43,496 Z M 315,489 C 315,649 418,758 569,758 713,758 819,645 819,489 819,332 719,223 573,223 424,223 315,334 315,489 Z "/>
+   <glyph unicode="5" horiz-adv-x="1037" d="M 25,453 C 39,174 283,-27 551,-27 844,-27 1065,203 1065,506 1065,803 862,1022 586,1022 516,1022 469,1012 391,979 L 440,1257 920,1257 920,1513 236,1513 94,723 336,657 C 403,741 461,772 547,772 686,772 793,655 793,502 793,338 690,223 543,223 412,223 324,305 297,453 L 25,453 Z "/>
+   <glyph unicode="4" horiz-adv-x="1081" d="M 0,227 L 653,227 653,0 926,0 926,227 1085,227 1085,471 926,471 926,1513 696,1513 0,449 0,227 Z M 276,471 L 653,1055 653,471 276,471 Z "/>
+   <glyph unicode="3" horiz-adv-x="1027" d="M 31,459 C 47,174 262,-27 553,-27 846,-27 1061,188 1061,481 1061,672 981,803 825,872 913,936 952,1016 952,1133 952,1366 778,1540 545,1540 334,1540 164,1409 143,1153 L 420,1153 C 432,1247 473,1290 547,1290 625,1290 680,1231 680,1147 680,1042 619,995 446,991 L 446,729 492,729 C 672,729 788,629 788,475 788,330 688,223 551,223 420,223 324,315 305,459 L 31,459 Z "/>
+   <glyph unicode="2" horiz-adv-x="992" d="M 70,991 L 338,991 C 338,1171 432,1290 573,1290 698,1290 793,1188 793,1053 793,954 741,866 619,750 L 80,240 80,0 1059,0 1059,256 463,256 772,537 C 1001,743 1065,862 1065,1049 1065,1327 852,1540 571,1540 281,1540 70,1339 70,991 Z "/>
+   <glyph unicode="1" horiz-adv-x="463" d="M 313,1257 L 504,1257 504,0 776,0 776,1513 313,1513 313,1257 Z "/>
+   <glyph unicode="0" horiz-adv-x="1010" d="M 61,506 C 61,166 270,-27 582,-27 879,-27 1075,166 1075,506 L 1075,1034 C 1075,1341 877,1540 569,1540 258,1540 61,1339 61,1020 L 61,506 Z M 334,514 L 334,1020 C 334,1188 424,1290 571,1290 719,1290 803,1194 803,1020 L 803,508 C 803,313 719,223 573,223 418,223 334,326 334,514 Z "/>
+  </font>
+ </defs>
+ <defs class="EmbeddedBulletChars">
+  <g id="bullet-char-template-57356" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 580,1141 L 1163,571 580,0 -4,571 580,1141 Z"/>
+  </g>
+  <g id="bullet-char-template-57354" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 8,1128 L 1137,1128 1137,0 8,0 8,1128 Z"/>
+  </g>
+  <g id="bullet-char-template-10146" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 174,0 L 602,739 174,1481 1456,739 174,0 Z M 1358,739 L 309,1346 659,739 1358,739 Z"/>
+  </g>
+  <g id="bullet-char-template-10132" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 2015,739 L 1276,0 717,0 1260,543 174,543 174,936 1260,936 717,1481 1274,1481 2015,739 Z"/>
+  </g>
+  <g id="bullet-char-template-10007" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 0,-2 C -7,14 -16,27 -25,37 L 356,567 C 262,823 215,952 215,954 215,979 228,992 255,992 264,992 276,990 289,987 310,991 331,999 354,1012 L 381,999 492,748 772,1049 836,1024 860,1049 C 881,1039 901,1025 922,1006 886,937 835,863 770,784 769,783 710,716 594,584 L 774,223 C 774,196 753,168 711,139 L 727,119 C 717,90 699,76 672,76 641,76 570,178 457,381 L 164,-76 C 142,-110 111,-127 72,-127 30,-127 9,-110 8,-76 1,-67 -2,-52 -2,-32 -2,-23 -1,-13 0,-2 Z"/>
+  </g>
+  <g id="bullet-char-template-10004" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 285,-33 C 182,-33 111,30 74,156 52,228 41,333 41,471 41,549 55,616 82,672 116,743 169,778 240,778 293,778 328,747 346,684 L 369,508 C 377,444 397,411 428,410 L 1163,1116 C 1174,1127 1196,1133 1229,1133 1271,1133 1292,1118 1292,1087 L 1292,965 C 1292,929 1282,901 1262,881 L 442,47 C 390,-6 338,-33 285,-33 Z"/>
+  </g>
+  <g id="bullet-char-template-9679" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 813,0 C 632,0 489,54 383,161 276,268 223,411 223,592 223,773 276,916 383,1023 489,1130 632,1184 813,1184 992,1184 1136,1130 1245,1023 1353,916 1407,772 1407,592 1407,412 1353,268 1245,161 1136,54 992,0 813,0 Z"/>
+  </g>
+  <g id="bullet-char-template-8226" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 346,457 C 273,457 209,483 155,535 101,586 74,649 74,723 74,796 101,859 155,911 209,963 273,989 346,989 419,989 480,963 531,910 582,859 608,796 608,723 608,648 583,586 532,535 482,483 420,457 346,457 Z"/>
+  </g>
+  <g id="bullet-char-template-8211" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M -4,459 L 1135,459 1135,606 -4,606 -4,459 Z"/>
+  </g>
+  <g id="bullet-char-template-61548" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 173,740 C 173,903 231,1043 346,1159 462,1274 601,1332 765,1332 928,1332 1067,1274 1183,1159 1299,1043 1357,903 1357,740 1357,577 1299,437 1183,322 1067,206 928,148 765,148 601,148 462,206 346,322 231,437 173,577 173,740 Z"/>
+  </g>
+ </defs>
+ <g class="Page">
+  <use href="#bo-id2"/>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id3">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3200" y="2800" width="33801" height="34601"/>
+    <path fill="rgb(153,166,195)" stroke="none" d="M 20100,37400 L 3200,37400 3200,2800 37000,2800 37000,37400 20100,37400 Z "/>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id4">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="5643" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="6140"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">09:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id5">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="8450" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="8947"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">10:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id6">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="11246" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="11743"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">11:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id7">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="14053" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="14550"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">12:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id8">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="16851" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="17348"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">13:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id9">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="19641" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="20138"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">14:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id10">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="22445" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="22942"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">15:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id11">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="25241" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="25738"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">16:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id12">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="28043" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1960" y="28540"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1041" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">17:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id13">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="30859" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="31356"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">18:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id14">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="33645" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="34142"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">19:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id15">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="36449" width="1201" height="705"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="1934" y="36946"><tspan font-family="TeX Gyre Adventor" font-size="423px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="1067" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">20:00</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id16">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="7062" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="7493"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">09:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id17">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="9877" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="10308"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">10:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id18">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="12693" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="13124"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">11:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id19">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="15461" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="15893"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">12:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id20">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="18304" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="18735"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">13:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id21">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="21089" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="21520"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">14:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id22">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="23889" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="24320"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">15:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id23">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="26697" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="27128"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">16:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id24">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="29498" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2151" y="29929"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="850" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">17:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id25">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="32286" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="32717"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">18:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="TextShape">
+   <g id="id26">
+    <rect class="BoundingBox" stroke="none" fill="none" x="1800" y="35093" width="1201" height="626"/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2125" y="35524"><tspan font-family="TeX Gyre Adventor" font-size="353px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="876" fill="rgb(1,34,105)" stroke="none" style="white-space: pre">19:30</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id27">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="3000" width="8201" height="1601"/>
+    <path fill="rgb(1,34,105)" stroke="none" d="M 7500,4600 L 3400,4600 3400,3000 11600,3000 11600,4600 7500,4600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6363" y="3733"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="2275" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Monday</tspan></tspan><tspan class="TextPosition" x="6236" y="4294"><tspan font-family="TeX Gyre Adventor" font-size="494px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2529" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">8 February</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id28">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="4800" width="8201" height="1001"/>
+    <path fill="rgb(51,78,135)" stroke="none" d="M 7500,5800 L 3400,5800 3400,4800 11600,4800 11600,5800 7500,5800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="5834" y="5505"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3332" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Foundations</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id29">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="24200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 7500,25400 L 3400,25400 3400,24200 11600,24200 11600,25400 7500,25400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6060" y="24968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id30">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="10200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 7500,11400 L 3400,11400 3400,10200 11600,10200 11600,11400 7500,11400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6060" y="10968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id31">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="15800" width="8201" height="4001"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 7500,19800 L 3400,19800 3400,15800 11600,15800 11600,19800 7500,19800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6156" y="17968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2688" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Lunch Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id32">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="34000" width="8201" height="3201"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 15900,37200 L 11800,37200 11800,34000 20000,34000 20000,37200 15900,37200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14317" y="35768"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3167" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Dinner AZUMA</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id33">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="7372" width="8201" height="628"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 7500,7999 L 3400,7999 3400,7372 11600,7372 11600,7999 7500,7999 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="4441" y="7853"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6119" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Welcome by the Organizers</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id34">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="11600" width="8201" height="4001"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 7500,15600 L 3400,15600 3400,11600 11600,11600 11600,15600 7500,15600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="4051" y="13511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6899" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Your First 4days of Eclipse 4diac </tspan></tspan><tspan class="TextPosition" x="6733" y="14024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1535" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Project</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id35">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="31200" width="8201" height="6001"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 7500,37200 L 3400,37200 3400,31200 11600,31200 11600,37200 7500,37200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="5814" y="34111"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3372" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Get Together &amp;</tspan></tspan><tspan class="TextPosition" x="6320" y="34624"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2361" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Pizza Night</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id36">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="20000" width="8201" height="2601"/>
+    <path fill="rgb(234,240,248)" stroke="none" d="M 7500,22600 L 3400,22600 3400,20000 11600,20000 11600,22600 7500,22600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="3788" y="20955"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7424" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Securing the Open Source Supply </tspan></tspan><tspan class="TextPosition" x="3962" y="21468"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7076" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Chain at the Eclipse Foundation </tspan></tspan><tspan class="TextPosition" x="6148" y="21981"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2704" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">and Beyond</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id37">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="25598" width="8201" height="2602"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 7500,28199 L 3400,28199 3400,25598 11600,25598 11600,28199 7500,28199 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="3464" y="26810"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="8072" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Hands-On: Extending your First 4days </tspan></tspan><tspan class="TextPosition" x="4749" y="27323"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5503" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">of Eclipse 4diac Example</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id38">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="28400" width="8201" height="2601"/>
+    <path fill="rgb(234,240,248)" stroke="none" d="M 7500,31000 L 3400,31000 3400,28400 11600,28400 11600,31000 7500,31000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="4525" y="29611"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5951" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Function Block Theory and </tspan></tspan><tspan class="TextPosition" x="3663" y="30124"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7675" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Hands-On the 4diac IDE Interpreter</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id39">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20202" y="6000" width="8199" height="4001"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 24301,10000 L 20202,10000 20202,6000 28400,6000 28400,10000 24301,10000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="21156" y="7655"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6290" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Building and Using Your Own </tspan></tspan><tspan class="TextPosition" x="22072" y="8168"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="4459" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Libraries in 4diac IDE</tspan></tspan></tspan><tspan class="TextParagraph"><tspan class="TextPosition" x="23670" y="8681"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1262" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Part 1</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id40">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="27600" width="8201" height="600"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 32700,28199 L 28600,28199 28600,27600 36800,27600 36800,28199 32700,28199 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="28975" y="28067"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7451" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Winter School Wrap-up &amp; Farewell</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id41">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="32600" width="8201" height="4601"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 24300,37200 L 20200,37200 20200,32600 28400,32600 28400,37200 24300,37200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="21775" y="34811"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5050" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Birds of a Feather (BoF)</tspan></tspan><tspan class="TextPosition" x="23526" y="35324"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1549" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Session</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id42">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="20000" width="8199" height="4001"/>
+    <path fill="rgb(255,230,199)" stroke="none" d="M 24299,24000 L 20200,24000 20200,20000 28398,20000 28398,24000 24299,24000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="20646" y="21655"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7307" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">From Plant Problem to a Running </tspan></tspan><tspan class="TextPosition" x="21739" y="22168"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5120" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">IEC 61499 Solution with </tspan></tspan><tspan class="TextPosition" x="20742" y="22681"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7114" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Opper Arandu and 4diac FORTE</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id43">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="14400" width="8201" height="1201"/>
+    <path fill="rgb(210,220,235)" stroke="none" d="M 15900,15600 L 11800,15600 11800,14400 20000,14400 20000,15600 15900,15600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12646" y="14911"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6509" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Rethinking Communication in</tspan></tspan><tspan class="TextPosition" x="14536" y="15424"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2729" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">4diac FORTE</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id44">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11802" y="6000" width="8199" height="2601"/>
+    <path fill="rgb(234,240,248)" stroke="none" d="M 15901,8600 L 11802,8600 11802,6000 20000,6000 20000,8600 15901,8600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12141" y="7211"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7520" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">IEC 61499 Meets Modern Software </tspan></tspan><tspan class="TextPosition" x="14542" y="7724"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2719" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Architecture</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id45">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="8800" width="8201" height="1201"/>
+    <path fill="rgb(255,230,199)" stroke="none" d="M 15900,10000 L 11800,10000 11800,8800 20000,8800 20000,10000 15900,10000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="13287" y="9568"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5227" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Controlling Model Trains</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id46">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="8200" width="8201" height="1801"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 7500,10000 L 3400,10000 3400,8200 11600,8200 11600,10000 7500,10000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="4797" y="9268"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5406" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Get to Know Each Other</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id47">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="20000" width="8201" height="4001"/>
+    <path fill="rgb(255,230,199)" stroke="none" d="M 15900,24000 L 11800,24000 11800,20000 20000,20000 20000,24000 15900,24000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12536" y="21142"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6728" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Universal Automation - Moving </tspan></tspan><tspan class="TextPosition" x="12764" y="21655"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6272" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">from Proprietary and Vendor </tspan></tspan><tspan class="TextPosition" x="12721" y="22168"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6359" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Locked Automation to Open </tspan></tspan><tspan class="TextPosition" x="12617" y="22681"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6566" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Software Defined Automation </tspan></tspan><tspan class="TextPosition" x="12173" y="23194"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7454" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Enabled by IEC 61499 Technology</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id48">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="6000" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 7500,7200 L 3400,7200 3400,6000 11600,6000 11600,7200 7500,7200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6214" y="6768"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2572" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Registration</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id49">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="25600" width="8201" height="1201"/>
+    <path fill="rgb(255,230,199)" stroke="none" d="M 24300,26800 L 20200,26800 20200,25600 28400,25600 28400,26800 24300,26800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="20567" y="26111"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7466" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Bringing the Latest 4diac FORTE to </tspan></tspan><tspan class="TextPosition" x="21970" y="26624"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="4661" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Lego Mindstorms EV3</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id50">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="11600" width="4001" height="4001"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 22200,15600 L 20200,15600 20200,11600 24200,11600 24200,15600 22200,15600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="20828" y="12742"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2745" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Building and </tspan></tspan><tspan class="TextPosition" x="20491" y="13255"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3418" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Using Your Own </tspan></tspan><tspan class="TextPosition" x="21075" y="13768"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2251" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Libraries in</tspan></tspan><tspan class="TextPosition" x="21160" y="14281"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2081" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">4diac IDE</tspan></tspan></tspan><tspan class="TextParagraph"><tspan class="TextPosition" x="21569" y="14794"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1262" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Part 2</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id51">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="27000" width="8201" height="1201"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 24300,28200 L 20200,28200 20200,27000 28400,27000 28400,28200 24300,28200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="20763" y="27511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7074" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Sovereign Tech Fund Investment</tspan></tspan><tspan class="TextPosition" x="22600" y="28024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3400" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">in Eclipse 4diac</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id52">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="6000" width="8199" height="4001"/>
+    <path fill="rgb(181,226,106)" stroke="none" d="M 32699,10000 L 28600,10000 28600,6000 36798,6000 36798,10000 32699,10000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="28955" y="7911"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7488" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">4days of Eclipse 4diac Hackathon</tspan></tspan><tspan class="TextPosition" x="32068" y="8424"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1262" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Part 1</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id53">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="11600" width="8201" height="4001"/>
+    <path fill="rgb(181,226,106)" stroke="none" d="M 32700,15600 L 28600,15600 28600,11600 36800,11600 36800,15600 32700,15600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="28956" y="13511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7488" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">4days of Eclipse 4diac Hackathon</tspan></tspan><tspan class="TextPosition" x="32069" y="14024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1262" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Part 2</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id54">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="20000" width="8201" height="4001"/>
+    <path fill="rgb(181,226,106)" stroke="none" d="M 32700,24000 L 28600,24000 28600,20000 36800,20000 36800,24000 32700,24000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="28956" y="21911"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7488" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">4days of Eclipse 4diac Hackathon</tspan></tspan><tspan class="TextPosition" x="32069" y="22424"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1262" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Part 3</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id55">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="11653" width="8201" height="1201"/>
+    <path fill="rgb(210,220,235)" stroke="none" d="M 15900,12853 L 11800,12853 11800,11653 20000,11653 20000,12853 15900,12853 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12166" y="12164"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7468" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Modeling Digital Twins with Lingua </tspan></tspan><tspan class="TextPosition" x="15130" y="12677"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1540" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Franca</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id56">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="29200" width="8201" height="1801"/>
+    <path fill="rgb(255,237,204)" stroke="none" d="M 24300,31000 L 20200,31000 20200,29200 28400,29200 28400,31000 24300,31000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22438" y="30268"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3724" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Committer Panel</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id57">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="25600" width="8201" height="2001"/>
+    <path fill="rgb(210,220,235)" stroke="none" d="M 15900,27600 L 11800,27600 11800,25600 20000,25600 20000,27600 15900,27600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12311" y="26511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7178" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Formal Models for Specifying IEC </tspan></tspan><tspan class="TextPosition" x="14353" y="27024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3095" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">61499 Systems</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id58">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="27800" width="8201" height="3201"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 15900,31000 L 11800,31000 11800,27800 20000,27800 20000,31000 15900,31000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12632" y="29311"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6536" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Hands-On: Exercise on Formal </tspan></tspan><tspan class="TextPosition" x="15101" y="29824"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="1599" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Models</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id59">
+    <rect class="BoundingBox" stroke="none" fill="none" x="24400" y="11600" width="4001" height="4001"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 26400,15600 L 24400,15600 24400,11600 28400,11600 28400,15600 26400,15600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="24737" y="13511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3326" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Contributing to </tspan></tspan><tspan class="TextPosition" x="24949" y="14024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2903" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Eclipse 4diac</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id60">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="28399" width="8201" height="600"/>
+    <path fill="rgb(231,244,207)" stroke="none" d="M 24300,28998 L 20200,28998 20200,28399 28400,28399 28400,28998 24300,28998 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="21670" y="28866"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5260" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Hackathon Introduction</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id61">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="25600" width="8201" height="1801"/>
+    <path fill="rgb(181,226,106)" stroke="none" d="M 32700,27400 L 28600,27400 28600,25600 36800,25600 36800,27400 32700,27400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="29697" y="26668"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6007" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Hackathon Demonstrations</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id62">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="10200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 15900,11400 L 11800,11400 11800,10200 20000,10200 20000,11400 15900,11400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14460" y="10968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id63">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="10200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 24300,11400 L 20200,11400 20200,10200 28400,10200 28400,11400 24300,11400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22860" y="10968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id64">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="10200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 32700,11400 L 28600,11400 28600,10200 36800,10200 36800,11400 32700,11400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="31260" y="10968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id65">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="3000" width="8201" height="1601"/>
+    <path fill="rgb(1,34,105)" stroke="none" d="M 15900,4600 L 11800,4600 11800,3000 20000,3000 20000,4600 15900,4600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14781" y="3692"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="2238" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Tuesday</tspan></tspan><tspan class="TextPosition" x="14617" y="4318"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="312" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">9</tspan><tspan font-family="TeX Gyre Adventor" font-size="494px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2255" fill="rgb(255,255,255)" stroke="none" style="white-space: pre"> February</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id66">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="4800" width="8201" height="1001"/>
+    <path fill="rgb(51,78,135)" stroke="none" d="M 15900,5800 L 11800,5800 11800,4800 20000,4800 20000,5800 15900,5800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14405" y="5505"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2990" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Exploration</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id67">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="3000" width="8201" height="1601"/>
+    <path fill="rgb(1,34,105)" stroke="none" d="M 24300,4600 L 20200,4600 20200,3000 28400,3000 28400,4600 24300,4600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22683" y="3692"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="3235" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Wednesday</tspan></tspan><tspan class="TextPosition" x="22861" y="4318"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="624" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">10</tspan><tspan font-family="TeX Gyre Adventor" font-size="494px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2255" fill="rgb(255,255,255)" stroke="none" style="white-space: pre"> February</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id68">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="4800" width="8201" height="1001"/>
+    <path fill="rgb(51,78,135)" stroke="none" d="M 24300,5800 L 20200,5800 20200,4800 28400,4800 28400,5800 24300,5800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22429" y="5505"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="3742" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Collaboration</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id69">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="3000" width="8201" height="1601"/>
+    <path fill="rgb(1,34,105)" stroke="none" d="M 32700,4600 L 28600,4600 28600,3000 36800,3000 36800,4600 32700,4600 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="31495" y="3692"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="700" lengthAdjust="spacingAndGlyphs" textLength="2410" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Thursday</tspan></tspan><tspan class="TextPosition" x="31261" y="4318"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="624" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">11</tspan><tspan font-family="TeX Gyre Adventor" font-size="494px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2255" fill="rgb(255,255,255)" stroke="none" style="white-space: pre"> February</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id70">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="4800" width="8201" height="1001"/>
+    <path fill="rgb(51,78,135)" stroke="none" d="M 32700,5800 L 28600,5800 28600,4800 36800,4800 36800,5800 32700,5800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="31267" y="5505"><tspan font-family="TeX Gyre Adventor" font-size="564px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2867" fill="rgb(255,255,255)" stroke="none" style="white-space: pre">Innovation</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id71">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="15800" width="8201" height="4001"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 15900,19800 L 11800,19800 11800,15800 20000,15800 20000,19800 15900,19800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14556" y="17968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2688" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Lunch Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id72">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="15800" width="8201" height="4001"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 24300,19800 L 20200,19800 20200,15800 28400,15800 28400,19800 24300,19800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22956" y="17968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2688" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Lunch Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id73">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="15800" width="8201" height="4001"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 32700,19800 L 28600,19800 28600,15800 36800,15800 36800,19800 32700,19800 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="31356" y="17968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2688" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Lunch Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id74">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="24200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 15900,25400 L 11800,25400 11800,24200 20000,24200 20000,25400 15900,25400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="14460" y="24968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id75">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="31200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 24300,32400 L 20200,32400 20200,31200 28400,31200 28400,32400 24300,32400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="21535" y="31968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="5530" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Break, Snacks, and Drinks</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id76">
+    <rect class="BoundingBox" stroke="none" fill="none" x="28600" y="24200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 32700,25400 L 28600,25400 28600,24200 36800,24200 36800,25400 32700,25400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="31260" y="24968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id77">
+    <rect class="BoundingBox" stroke="none" fill="none" x="3400" y="22800" width="8201" height="1201"/>
+    <path fill="rgb(255,230,199)" stroke="none" d="M 7500,24000 L 3400,24000 3400,22800 11600,22800 11600,24000 7500,24000 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="3816" y="23568"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="7369" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Eclipse 4diac for Data Acquisition</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id78">
+    <rect class="BoundingBox" stroke="none" fill="none" x="20200" y="24200" width="8201" height="1201"/>
+    <path fill="rgb(245,245,245)" stroke="none" d="M 24300,25400 L 20200,25400 20200,24200 28400,24200 28400,25400 24300,25400 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="22860" y="24968"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="2880" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Coffee Break</tspan></tspan></tspan></text>
+   </g>
+  </g>
+  <g class="com.sun.star.drawing.CustomShape">
+   <g id="id79">
+    <rect class="BoundingBox" stroke="none" fill="none" x="11800" y="13000" width="8201" height="1201"/>
+    <path fill="rgb(210,220,235)" stroke="none" d="M 15900,14200 L 11800,14200 11800,13000 20000,13000 20000,14200 15900,14200 Z "/>
+    <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="12586" y="13511"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="6628" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Runtime Enforcement of Time-</tspan></tspan><tspan class="TextPosition" x="11887" y="14024"><tspan font-family="TeX Gyre Adventor" font-size="459px" font-weight="400" lengthAdjust="spacingAndGlyphs" textLength="8026" fill="rgb(0,26,63)" stroke="none" style="white-space: pre">Critical Behavior in Reactive Systems</tspan></tspan></tspan></text>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -10,6 +10,44 @@
     <webMaster>webdev@eclipse-foundation.org (Eclipse Foundation)</webMaster>
     <lastBuildDate>Mon, 13 Oct 2025 09:00:00 +0000</lastBuildDate><atom:link href="https://eclipse.dev/4diac/tags/iec-61499/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Preliminary Program for the 2nd 4days of Eclipse 4diac Winter School</title>
+      <link>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</link>
+      <pubDate>Sun, 06 Dec 2026 13:00:00 +0000</pubDate>
+      
+        <author>webdev@eclipse-foundation.org (Eclipse Foundation)</author>
+      
+      <guid>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</guid>
+      <description>&lt;h3 id=&#34;four-days--four-themes&#34;&gt;Four Days – Four Themes&lt;/h3&gt;
+&lt;p&gt;Building on the experiences of our first Winter School, we have organized the program around four themes, guiding participants from learning the foundations to exploring new ideas, collaborating with the community, and putting their knowledge into practice.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Foundations:&lt;/strong&gt; Get started with IEC 61499 and Eclipse 4diac, develop your first control applications, explore the 4diac IDE interpreter, and learn about securing the open-source software supply chain.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Exploration:&lt;/strong&gt; Discover different perspectives on IEC 61499, ranging from modern software architectures, digital twins, and time-critical systems to formal models, Universal Automation, and new developments in 4diac FORTE.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Collaboration:&lt;/strong&gt; Learn how to build your own libraries and contribute to Eclipse 4diac, discover practical applications, get insights into the Sovereign Tech Fund investment in Eclipse 4diac, and exchange ideas directly with the project&amp;rsquo;s committers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Innovation:&lt;/strong&gt; Put your knowledge and ideas into practice during a full day dedicated to the Eclipse 4diac hackathon, concluding with demonstrations of the results.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+&lt;img 
+    src=&#34;https://eclipse.dev/4diac/events/4diacwinterschool/2027/Programm_4d4d_2027.svg&#34; 
+    alt=&#34;Preliminary program of the 2nd 4days of Eclipse 4diac Winter School, February 8–11, 2027&#34; 
+    style=&#34;
+        max-width: 100%; 
+        max-height: ; 
+        margin: ; 
+        margin-top: ; 
+        margin-left: auto; 
+        margin-right: auto;
+        margin-bottom: ; 
+        display: block;&#34; 
+    class=&#34;&#34;
+&gt;
+
+
+&lt;h3 id=&#34;bring-your-own-challenges-to-the-hackathon&#34;&gt;Bring Your Own Challenges to the Hackathon&lt;/h3&gt;
+&lt;p&gt;A particular highlight of our second Winter School is the hackathon. Whether you want to develop a larger IEC 61499 control application, fix a bug, implement a new feature in Eclipse 4diac, or explore an idea of your own, the hackathon provides an opportunity to work collaboratively with guidance and support from Eclipse 4diac committers.&lt;/p&gt;</description>
+    </item>
+    
+    <item>
       <title>Eclipse 4diac Weekly #115</title>
       <link>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-115/</link>
       <pubDate>Fri, 04 Dec 2026 17:00:00 +0000</pubDate>

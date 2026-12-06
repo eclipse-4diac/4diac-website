@@ -2,10 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://eclipse.dev/4diac/categories/4diacweekly/</loc>
-    <lastmod>2026-12-04T17:00:00+00:00</lastmod>
+    <loc>https://eclipse.dev/4diac/categories/4diac-community/</loc>
+    <lastmod>2026-12-06T13:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/categories/</loc>
+    <lastmod>2026-12-06T13:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</loc>
+    <lastmod>2026-12-06T13:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://eclipse.dev/4diac/categories/4diacweekly/</loc>
     <lastmod>2026-12-04T17:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-115/</loc>
@@ -254,6 +260,9 @@
     <loc>https://eclipse.dev/4diac/news/2025/2025/eclipse-4diac-3.0-released/</loc>
     <lastmod>2025-12-10T00:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/2027/program/</loc>
+    <lastmod>2025-12-06T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://eclipse.dev/4diac/news/2025/2025/eclipse-4diac-weekly-64/</loc>
     <lastmod>2025-12-05T17:00:00+00:00</lastmod>
   </url><url>
@@ -494,6 +503,9 @@
     <loc>https://eclipse.dev/4diac/news/2024/2024/eclipse-4diac-weekly-13/</loc>
     <lastmod>2024-12-06T17:00:00+00:00</lastmod>
   </url><url>
+    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/2027/venue/</loc>
+    <lastmod>2024-12-06T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://eclipse.dev/4diac/news/2024/2024/eclipse-4diac-weekly-12/</loc>
     <lastmod>2024-11-29T17:00:00+00:00</lastmod>
   </url><url>
@@ -553,9 +565,6 @@
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2024/2024/eclipse-4diac-weekly-1/</loc>
     <lastmod>2024-09-13T17:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://eclipse.dev/4diac/categories/4diac-community/</loc>
-    <lastmod>2024-09-10T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2024/2024/save-the-date-4days-of-eclipse-4diac-winter-school-february-11-14-2025/</loc>
     <lastmod>2024-09-10T00:00:00+00:00</lastmod>
