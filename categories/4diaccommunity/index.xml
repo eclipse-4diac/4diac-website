@@ -10,6 +10,38 @@
     <webMaster>webdev@eclipse-foundation.org (Eclipse Foundation)</webMaster>
     <lastBuildDate>Mon, 02 Jun 2025 12:00:00 +0000</lastBuildDate><atom:link href="https://eclipse.dev/4diac/categories/4diaccommunity/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Meet Our Gold Sponsor for the 2027 Winter School: Aimirim</title>
+      <link>https://eclipse.dev/4diac/news/2026/2026/meet-our-gold-sponsor-for-the-2027-winter-school-aimirim/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      
+        <author>webdev@eclipse-foundation.org (Eclipse Foundation)</author>
+      
+      <guid>https://eclipse.dev/4diac/news/2026/2026/meet-our-gold-sponsor-for-the-2027-winter-school-aimirim/</guid>
+      <description>&lt;p&gt;Thanks to the support of organizations such as Aimirim, we can continue offering hands-on education in IEC 61499 and Eclipse 4diac while keeping participation fees affordable.&lt;/p&gt;
+&lt;h2 id=&#34;about-hahahugoshortcode285s0hbhb&#34;&gt;About 
+
+&lt;img 
+    src=&#34;https://eclipse.dev/4diac/events/4diacwinterschool/2027/sponsors/aimirim.png&#34; 
+    alt=&#34;Aimirim Logo&#34; 
+    style=&#34;
+        max-width: ; 
+        max-height: 16pt; 
+        margin: ; 
+        margin-top: ; 
+        margin-left: ; 
+        margin-right: ;
+        margin-bottom: ; 
+        display: ;&#34; 
+    class=&#34;&#34;
+&gt;
+
+&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#34;https://aimirimsti.com.br/&#34;&gt;Aimirim&lt;/a&gt; is a Brazilian industrial automation company founded as a spin-off from research at the Federal University of Uberlândia (UFU).
+It develops Tupana, a modular IEC 61499-based platform that brings observability, analytics, digital twins, and autonomous process control to existing industrial plants.
+Rather than replacing legacy controllers or forcing hardware overhauls, Aimirim&amp;rsquo;s approach runs intelligence at the edge over existing equipment, keeping safety and base machine logic in the original controllers and human engineers on top of the loop.&lt;/p&gt;</description>
+    </item>
+    
+    <item>
       <title>Preliminary Program for the 2nd 4days of Eclipse 4diac Winter School</title>
       <link>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</link>
       <pubDate>Sun, 06 Dec 2026 13:00:00 +0000</pubDate>
