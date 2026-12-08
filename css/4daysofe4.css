@@ -13,3 +13,61 @@
     margin-left: auto;
 }
 
+
+.eclipsefdn-sponsors-heading .sponsor-level-heading {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 16px;
+    margin-bottom: 8px;
+}
+
+.eclipsefdn-sponsors-content .sponsor-logo {
+    padding: 10px 20px;
+}
+
+.winterschool-sponsor-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--4diac-blue-pale);
+    text-align: center;
+}
+
+.winterschool-sponsor-footer h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.winterschool-sponsor-groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 30px;
+}
+
+.winterschool-sponsor-group {
+    flex: 1 1 180px;
+}
+
+.winterschool-sponsor-group h3 {
+    font-size: 16px;
+    color: var(--4diac-blue-medium-1);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.winterschool-sponsor-logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.winterschool-sponsor-logos img {
+    max-width: 100%;
+    height: auto;
+}
+
+.winterschool-sponsor-footer-link {
+    margin-top: 20px;
+}

@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://eclipse.dev/4diac/categories/4diac-community/</loc>
     <lastmod>2026-12-07T00:00:00+00:00</lastmod>
   </url><url>
@@ -9,6 +12,12 @@
     <lastmod>2026-12-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/meet-our-gold-sponsor-for-the-2027-winter-school-aimirim/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/2027/participation/</loc>
+    <lastmod>2026-12-07T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/2027/sponsorship/</loc>
     <lastmod>2026-12-07T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</loc>
@@ -54,9 +63,6 @@
     <lastmod>2026-11-06T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/events/4diacwinterschool/2027/</loc>
-    <lastmod>2026-11-04T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://eclipse.dev/4diac/events/4diacwinterschool/</loc>
     <lastmod>2026-11-04T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/categories/4diac-forte/</loc>
