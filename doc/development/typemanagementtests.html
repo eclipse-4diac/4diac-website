@@ -1,0 +1,2380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+  
+
+
+
+  
+
+
+<title>Type Management Refactoring Test Suite | The Eclipse Foundation</title>
+<meta property="og:title" content="Type Management Refactoring Test Suite | The Eclipse Foundation" />
+<meta name="twitter:title" content="Type Management Refactoring Test Suite | The Eclipse Foundation" />
+
+<meta name="description" content="The Eclipse Foundation provides our global community of individuals and organizations with a mature, scalable, and business-friendly environment for open source …">
+<meta property="og:description" content="The Eclipse Foundation provides our global community of individuals and organizations with a mature, scalable, and business-friendly environment for open source …">
+<meta name="twitter:description" content="The Eclipse Foundation provides our global community of individuals and organizations with a mature, scalable, and business-friendly environment for open source …">
+<link href='/4diac/img/4diac_favicon.svg' rel='icon' type='image/x-icon'/>
+
+<meta property="og:image" content="https://eclipse.dev/4diac/img/4diac_Logo_2024.svg" />
+<meta name="twitter:image" content="https://eclipse.dev/4diac/img/4diac_Logo_2024.svg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:site" content="@eclipsefdn" />
+<meta name="twitter:creator" content="@eclipsefdn" />
+<meta property="og:url" content="https://eclipse.dev/4diac/doc/development/typemanagementtests.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Eclipse 4diac" />
+<meta name="keywords" content="eclipse, project, plug-ins, plugins, java, ide, swt, refactoring, free java ide, tools, platform, open source, development environment, development, ide">
+
+
+<meta name="generator" content="Hugo 0.144.2">
+
+<link rel="canonical" href="https://eclipse.dev/4diac/doc/development/typemanagementtests.html" />
+
+
+<link rel="stylesheet" href="https://www.eclipse.org/public/css/astro.css?v=1796832900">
+<link rel="stylesheet" href="/4diac/css/4diac_adjustments.css?v=1796832900">
+<link rel="stylesheet" href="/4diac/css/4diac_doc.css?v=1796832900">
+<script>
+	
+		var tableClasses = "table";
+	
+</script>
+
+
+
+
+  
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet" type="text/css"/>
+
+  
+
+</head>
+<body >
+  
+
+
+
+
+
+
+
+
+<a class="sr-only" href="#content">Skip to main content</a>
+<header class="header-wrapper header-wrapper header-default-bg-img featured-jumbotron-bottom-shape" id="header">
+  
+
+
+
+
+
+<div class="header-toolbar">
+    <div class="container">
+        <div class="header-toolbar-row">
+            <div class="toolbar-btn toolbar-search-btn dropdown">
+                <button 
+                    class="dropdown-toggle" 
+                    id="toolbar-search" 
+                    type="button" 
+                    data-toggle="dropdown"
+                    tabindex="0"
+                    aria-label="Search"
+                >
+                    <i class="fa fa-search fa-lg" aria-role="none"></i>
+                </button>
+                <div 
+                    class="toolbar-search-bar-wrapper dropdown-menu dropdown-menu-right"
+                    aria-labelledby="toolbar-search"
+                >
+                      <form action="https://www.eclipse.org/home/search" method="get">
+                    <div class="search-bar">
+                        <input class="search-bar-input" name="q" placeholder="Search" />
+                        <button>
+                            <i class="fa fa-search" type="submit"></i>
+                        </button>
+                    </div>
+                      </form>
+                </div>
+            </div>
+            <div class="toolbar-btn toolbar-user-menu-btn dropdown">
+                <button 
+                    class="dropdown-toggle" 
+                    id="toolbar-user-menu" 
+                    type="button" 
+                    data-toggle="dropdown"
+                    tabindex="0"
+                    aria-label="User Menu"
+                >
+                    <i class="fa fa-user fa-lg"></i>
+                </button>
+                <ul class="toolbar-user-menu dropdown-menu dropdown-menu-right text-center"
+                    aria-labelledby="toolbar-user-menu">
+                    <li>
+                        <a href="https://accounts.eclipse.org/user">
+                            <i class="fa fa-user"></i>
+                            View My Account
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://accounts.eclipse.org/user/edit">
+                            <i class="fa fa-edit"></i>
+                            Edit My Account
+                        </a>
+                    </li>
+                    <li>
+                        <a class="toolbar-manage-cookies">
+                            <i class="fa fa-wrench"></i>
+                            Manage Cookies
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="header-navbar-wrapper">
+    <div class="container">
+        <div class="header-navbar">
+            <div class="header-navbar-brand">
+                <a class="logo-wrapper" href="/4diac/" title="Eclipse 4diac">
+                    <img src="/4diac/img/4diac_Logo_2024.svg" alt="" width="55%" />
+                </a>
+            </div>
+            
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<nav class="header-navbar-nav">
+    <ul class="header-navbar-nav-links">
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <button 
+                        class="nav-link-js btn-link link-unstyled" 
+                        type="button"
+                        aria-expanded="true" 
+                        data-menu-target="fordiac-menu"
+                        style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;"
+                    >
+                        Eclipse 4diac
+                    </button>
+                
+            </li>
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <a class="nav-link-js btn-link link-unstyled" href="/4diac/news/" style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;">
+                        
+                    News
+                    </a>
+                
+            </li>
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <button 
+                        class="nav-link-js btn-link link-unstyled" 
+                        type="button"
+                        aria-expanded="true" 
+                        data-menu-target="events-menu"
+                        style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;"
+                    >
+                        Events
+                    </button>
+                
+            </li>
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <a class="nav-link-js btn-link link-unstyled" href="/4diac/support/" style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;">
+                        
+                    Support
+                    </a>
+                
+            </li>
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <a class="nav-link-js btn-link link-unstyled" href="/4diac/contribute/" style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;">
+                        
+                    Contribute
+                    </a>
+                
+            </li>
+        
+            
+               
+            
+            
+
+            <li class="navbar-nav-links-item ">
+
+                
+                    <a class="nav-link-js btn-link link-unstyled" href="/4diac/doc/" style = "font-size: large; color: rgba(1,34,105,1.0); font-weight: bold;">
+                        
+                    Documentation
+                    </a>
+                
+            </li>
+        
+    </ul>
+</nav>
+
+
+
+
+
+            <div class="header-navbar-end">
+                
+                   <a 
+                  class="header-navbar-end-download-btn btn btn-primary" 
+                  href="/4diac/download/" 
+                   >
+                  <i class="fa fa-download" aria-hidden="true"></i>
+                  Download
+                  </a>
+                
+                <button class="mobile-menu-btn" aria-label="Toggle mobile navigation menu" aria-expanded="false">
+                    <i class="fa fa-bars fa-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+  
+
+
+
+
+
+    
+
+
+
+
+<nav class="mobile-menu hidden" aria-expanded="false">
+    <ul>
+        
+            
+            
+            
+
+            
+            
+              
+            
+
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            
+            
+
+            
+              
+  <li class="mobile-menu-dropdown">
+    <a class="mobile-menu-item mobile-menu-dropdown-toggle" data-target="fordiac-menu">
+      <span>Eclipse 4diac</span>
+      <i class="fa fa-chevron-down" aria-hidden="true"></i>
+    </a>
+    <div class="mobile-menu-sub-menu-wrapper">
+      <ul class="mobile-menu-sub-menu hidden" id="fordiac-menu">
+        
+          <li class="mobile-menu-dropdown">
+            <a 
+              data-target="fordiac-projects-sub-menu"
+              class="mobile-menu-item mobile-menu-dropdown-toggle" 
+              aria-expanded="false"
+            >
+              <span>Explore Eclipse 4diac</span>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-menu-sub-menu-wrapper">
+              <ul 
+                class="mobile-menu-sub-menu mobile-menu-links-menu hidden"
+                id="fordiac-projects-sub-menu"
+              >
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/4diac_ide/">
+                      4diac IDE
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/4diac_forte/">
+                      4diac FORTE
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/4diac_fbe/">
+                      4diac FBE
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/4diac_lib/">
+                      4diac LIB
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/4diac_sys/">
+                      4diac SYS
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/new-and-noteworthy/">
+                      New &amp; Noteworthy
+                    </a>
+                  </li>
+                
+              </ul>
+            </div>
+          </li>
+        
+          <li class="mobile-menu-dropdown">
+            <a 
+              data-target="fordiac-community-sub-menu"
+              class="mobile-menu-item mobile-menu-dropdown-toggle" 
+              aria-expanded="false"
+            >
+              <span>Our Community</span>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-menu-sub-menu-wrapper">
+              <ul 
+                class="mobile-menu-sub-menu mobile-menu-links-menu hidden"
+                id="fordiac-community-sub-menu"
+              >
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/team/">
+                      Committers
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="https://accounts.eclipse.org/mailing-list/4diac-dev">
+                      Mailing List
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org">
+                      Matrix Chat
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/support/#discussions">
+                      Q&amp;A / Discussions
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="https://github.com/eclipse-4diac">
+                      Report an Issue
+                    </a>
+                  </li>
+                
+              </ul>
+            </div>
+          </li>
+        
+      </ul>
+    </div>
+  </li>
+ 
+            
+        
+            
+            
+            
+
+            
+            
+
+            
+            
+            
+            
+
+            
+              
+  <li>
+    <a class="mobile-menu-item" href="/4diac/news/">News</a>
+  </li>
+
+            
+        
+            
+            
+            
+
+            
+            
+              
+            
+
+            
+            
+              
+                
+              
+            
+              
+                
+              
+            
+              
+                
+              
+            
+            
+            
+
+            
+              
+  <li class="mobile-menu-dropdown">
+    <a class="mobile-menu-item mobile-menu-dropdown-toggle" data-target="events-menu">
+      <span>Events</span>
+      <i class="fa fa-chevron-down" aria-hidden="true"></i>
+    </a>
+    <div class="mobile-menu-sub-menu-wrapper">
+      <ul class="mobile-menu-sub-menu hidden" id="events-menu">
+        
+          <li class="mobile-menu-dropdown">
+            <a 
+              data-target="events-winterschools-sub-menu"
+              class="mobile-menu-item mobile-menu-dropdown-toggle" 
+              aria-expanded="false"
+            >
+              <span>4days of Eclipse 4diac Winter Schools</span>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-menu-sub-menu-wrapper">
+              <ul 
+                class="mobile-menu-sub-menu mobile-menu-links-menu hidden"
+                id="events-winterschools-sub-menu"
+              >
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/4diacwinterschool/">
+                      Overview
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/4diacwinterschool/2027/">
+                      2027 Edition
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/4diacwinterschool/2025/">
+                      2025 Edition
+                    </a>
+                  </li>
+                
+              </ul>
+            </div>
+          </li>
+        
+          <li class="mobile-menu-dropdown">
+            <a 
+              data-target="events-community-sub-menu"
+              class="mobile-menu-item mobile-menu-dropdown-toggle" 
+              aria-expanded="false"
+            >
+              <span>Community Events</span>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-menu-sub-menu-wrapper">
+              <ul 
+                class="mobile-menu-sub-menu mobile-menu-links-menu hidden"
+                id="events-community-sub-menu"
+              >
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/virt-community/">
+                      Eclipse 4diac Virtual Community Meetings
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/workshops/2019_4days_of_4diac/">
+                      4days of 4diac, 2019
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/workshops/2019_eclipse_insight/">
+                      Eclipse Insight: Cross Domain Engineering, 2019
+                    </a>
+                  </li>
+                
+              </ul>
+            </div>
+          </li>
+        
+          <li class="mobile-menu-dropdown">
+            <a 
+              data-target="events-etfa_workshops-sub-menu"
+              class="mobile-menu-item mobile-menu-dropdown-toggle" 
+              aria-expanded="false"
+            >
+              <span>ETFA Workshops</span>
+              <i class="fa fa-chevron-down" aria-hidden="true"></i>
+            </a>
+            <div class="mobile-menu-sub-menu-wrapper">
+              <ul 
+                class="mobile-menu-sub-menu mobile-menu-links-menu hidden"
+                id="events-etfa_workshops-sub-menu"
+              >
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2016/">
+                      7th 4diac Users&#39; Workshop @ ETFA 2016
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2015/">
+                      6th 4diac Users&#39; Workshop @ ETFA 2015
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2014/">
+                      5th 4diac Users&#39; Workshop @ ETFA 2014
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2013/">
+                      4th 4diac Users&#39; Workshop @ ETFA 2013
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2012/">
+                      3rd 4diac Users&#39; Workshop @ ETFA 2012
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2011/">
+                      2nd 4diac Users&#39; Workshop @ ETFA 2011
+                    </a>
+                  </li>
+                
+                  <li>
+                    <a class="mobile-menu-item" href="/4diac/events/etfa/etfa2010/">
+                      1st 4diac Users&#39; Workshop @ ETFA 2010
+                    </a>
+                  </li>
+                
+              </ul>
+            </div>
+          </li>
+        
+      </ul>
+    </div>
+  </li>
+ 
+            
+        
+            
+            
+            
+
+            
+            
+
+            
+            
+            
+            
+
+            
+              
+  <li>
+    <a class="mobile-menu-item" href="/4diac/support/">Support</a>
+  </li>
+
+            
+        
+            
+            
+            
+
+            
+            
+
+            
+            
+            
+            
+
+            
+              
+  <li>
+    <a class="mobile-menu-item" href="/4diac/contribute/">Contribute</a>
+  </li>
+
+            
+        
+            
+            
+            
+
+            
+            
+
+            
+            
+            
+            
+
+            
+              
+  <li>
+    <a class="mobile-menu-item" href="/4diac/doc/">Documentation</a>
+  </li>
+
+            
+        
+    </ul>
+</nav>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="eclipsefdn-mega-menu">
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="fordiac-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+                <p class="mega-menu-submenu-featured-story-heading">Eclipse 4diac</p>
+                <p class="mega-menu-submenu-featured-story-text">      Eclipse 4diac™ provides an open source infrastructure
+      for distributed industrial process measurement and control systems
+      based on the IEC 61499 standard.
+    </p>
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+                    <div class="mega-menu-submenu-links">
+                        <p class="menu-heading">Explore Eclipse 4diac</p>
+                        <ul>
+                            
+                                <li>
+                                    <a href="/4diac/4diac_ide/">4diac IDE</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/4diac_forte/">4diac FORTE</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/4diac_fbe/">4diac FBE</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/4diac_lib/">4diac LIB</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/4diac_sys/">4diac SYS</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/new-and-noteworthy/">New &amp; Noteworthy</a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                
+                    <div class="mega-menu-submenu-links">
+                        <p class="menu-heading">Our Community</p>
+                        <ul>
+                            
+                                <li>
+                                    <a href="/4diac/team/">Committers</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://accounts.eclipse.org/mailing-list/4diac-dev">Mailing List</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org">Matrix Chat</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/support/#discussions">Q&amp;A / Discussions</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://github.com/eclipse-4diac">Report an Issue</a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="news-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="events-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+                <p class="mega-menu-submenu-featured-story-heading">Events</p>
+                <p class="mega-menu-submenu-featured-story-text">    Eclipse 4diac™ has been founded to support research activities and industrial adoption of distributed automation systems. 
+    Over time 4diac grew with new versions, improvements and new features for the modeling of distributed automation systems. 
+    Moreover, a special focus was the performance improvement of the runtime system. Even more important, 4diac as an 
+    IEC 61499-compliant distributed control environment for industrial and research applications has proven 
+    to be a stable basis for further research towards the next generation of distributed automation and control systems based 
+    on open standards. To get in contact with its users and share results and future plans 4diac participates at different events, 
+    which are collected here:
+    </p>
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+                    <div class="mega-menu-submenu-links">
+                        <p class="menu-heading">4days of Eclipse 4diac Winter Schools</p>
+                        <ul>
+                            
+                                <li>
+                                    <a href="/4diac/events/4diacwinterschool/">Overview</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/4diacwinterschool/2027/">2027 Edition</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/4diacwinterschool/2025/">2025 Edition</a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                
+                    <div class="mega-menu-submenu-links">
+                        <p class="menu-heading">Community Events</p>
+                        <ul>
+                            
+                                <li>
+                                    <a href="/4diac/events/virt-community/">Eclipse 4diac Virtual Community Meetings</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/workshops/2019_4days_of_4diac/">4days of 4diac, 2019</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/workshops/2019_eclipse_insight/">Eclipse Insight: Cross Domain Engineering, 2019</a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                
+                    <div class="mega-menu-submenu-links">
+                        <p class="menu-heading">ETFA Workshops</p>
+                        <ul>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2016/">7th 4diac Users&#39; Workshop @ ETFA 2016</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2015/">6th 4diac Users&#39; Workshop @ ETFA 2015</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2014/">5th 4diac Users&#39; Workshop @ ETFA 2014</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2013/">4th 4diac Users&#39; Workshop @ ETFA 2013</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2012/">3rd 4diac Users&#39; Workshop @ ETFA 2012</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2011/">2nd 4diac Users&#39; Workshop @ ETFA 2011</a>
+                                </li>
+                            
+                                <li>
+                                    <a href="/4diac/events/etfa/etfa2010/">1st 4diac Users&#39; Workshop @ ETFA 2010</a>
+                                </li>
+                            
+                        </ul>
+                    </div>
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="support-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+                <p class="mega-menu-submenu-featured-story-heading">Support</p>
+                <p class="mega-menu-submenu-featured-story-text">    Support for using Eclipse 4diac.
+    </p>
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="contribute-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+                <p class="mega-menu-submenu-featured-story-heading">Contribute</p>
+                <p class="mega-menu-submenu-featured-story-text">    Contribute to Eclipse 4diac.
+    </p>
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+        
+        
+
+        <div class="mega-menu-submenu container hidden" data-menu-id="documentation-menu">
+            <div class="mega-menu-submenu-featured-story">
+
+              
+                <p class="mega-menu-submenu-featured-story-heading">Documentation</p>
+                <p class="mega-menu-submenu-featured-story-text">    Documentation for Eclipse 4diac. 
+    </p>
+              
+
+              
+
+            </div>
+            <div class="mega-menu-submenu-links-section">
+                
+            </div>
+            <div class="mega-menu-submenu-ad-wrapper">
+              
+            </div>
+        </div>
+    
+</div>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</header>
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+<main>
+  <div class="container padding-bottom-30">
+    
+      <div class="row">
+        <div class="col-md-18">
+    
+    
+      
+
+
+
+
+
+
+
+
+
+<div class="default-breadcrumbs hidden-print" id="breadcrumb">
+  <div class="">
+    <div class="row">
+      <div class="col-sm-24">
+        <ol aria-label="Breadcrumb" class="breadcrumb">
+          
+            
+              
+            
+              
+            
+              
+            
+            <li >
+              <a href="https://eclipse.dev/4diac/">Eclipse 4diac</a>
+            </li>
+          
+            
+            <li >
+              <a href="https://eclipse.dev/4diac/doc/">Documentation</a>
+            </li>
+          
+            
+            <li >
+              <a href="https://eclipse.dev/4diac/doc/development/">Development</a>
+            </li>
+          
+            
+            <li  class="active" aria-current="page">
+              <a href="https://eclipse.dev/4diac/doc/development/typemanagementtests.html">Type Management Refactoring Test Suite</a>
+            </li>
+          
+          </ol>
+          
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+    
+    
+
+    
+      <h1>
+        
+          Type Management Refactoring Test Suite
+        
+      </h1>
+    
+
+
+
+  
+  <div id="preamble">
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#WhatIsTested">What the suite covers</a></p>
+</li>
+<li>
+<p><a href="#Location">Where the tests are located</a></p>
+</li>
+<li>
+<p><a href="#Harness">The RefactoringTestSupport harness</a></p>
+</li>
+<li>
+<p><a href="#Fixtures">Fixture convention</a></p>
+</li>
+<li>
+<p><a href="#Lifecycle">Test lifecycle</a></p>
+</li>
+<li>
+<p><a href="#Assertions">Assertion approach</a></p>
+</li>
+<li>
+<p><a href="#Execute">Execute the tests</a></p>
+</li>
+<li>
+<p><a href="#AddNewTest">Add a new test</a></p>
+</li>
+<li>
+<p><a href="#RegressionCheck">Check that a new test catches a regression</a></p>
+</li>
+<li>
+<p><a href="#Coverage">Coverage by area</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_what_the_suite_covers"><a id="WhatIsTested"></a>What the suite covers</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The suite drives the type management refactorings of 4diac IDE: renaming, moving and deleting a struct data type or a function block type, and renaming a single model element such as a struct member. Each case also covers the undo and redo, and the condition checks that reject an invalid rename.</p>
+</div>
+<div class="paragraph">
+<p>The tests are headless. They call the Eclipse LTK refactoring framework directly and read the resulting EMF model, so no workbench is started and no widget is driven. The UI tests of 4diac IDE are different. They use SWTBot, live in a separate bundle, and are described in <a href="./swtbottestsdocumentation.html">SWTBot Tests Documentation</a>.</p>
+</div>
+<div class="paragraph">
+<p>The production code under test is the plug-in <strong><em>org.eclipse.fordiac.ide.typemanagement</em></strong>, in the package <strong><em>org.eclipse.fordiac.ide.typemanagement.refactoring</em></strong>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_where_the_tests_are_located"><a id="Location"></a>Where the tests are located</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The tests live in the bundle <code>tests/org.eclipse.fordiac.ide.typemanagement.tests</code>. Everything sits in one source package, <strong><em>org.eclipse.fordiac.ide.typemanagement.tests</em></strong>. It holds the test classes, the shared harness <strong>RefactoringTestSupport</strong>, the fixture constant classes, and the two path helpers <strong>StandardLibrary</strong> and <strong>TestRepositoryPaths</strong>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/TypeManagementTests/TestBundleOverview.png" alt="Test bundle package overview" width="1000"/>
+</div>
+</div>
+<div class="paragraph">
+<p>The fixture projects sit under <code>data/</code>. <code>build.properties</code> lists that folder in <code>bin.includes</code>, so the fixtures ship with the bundle and resolve from it at runtime. <code>build.properties</code> also sets <code>pom.model.packaging = eclipse-test-plugin</code>, and the bundle is listed in <code>tests/.polyglot.pom.tycho</code>, so Tycho picks it up as a test module of the reactor build.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_refactoringtestsupport_harness"><a id="Harness"></a>The RefactoringTestSupport harness</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>RefactoringTestSupport</strong> is a final class with static methods only. A test class calls it for three things: workspace setup, running a refactoring, and walking to an FB instance.</p>
+</div>
+<div class="sect2">
+<h3 id="_workspace_setup"><a id="HarnessWorkspace"></a>Workspace setup</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>importProjectIntoWorkspace(String projectName, String bundleRelativePath)</code></dt>
+<dd>
+<p>Removes any project or leftover directory of the same name, then copies the fixture directory at the given bundle-relative path into the workspace root under <code>projectName</code>. It loads the <code>.project</code> description, creates, opens and refreshes the project, and returns the <code>IProject</code>. The copy matters because a refactoring rewrites type files, and the fixture committed with the bundle has to stay unchanged.</p>
+</dd>
+<dt class="hdlist1"><code>linkStandardLibraries(IProject project, String... libraryNames)</code></dt>
+<dd>
+<p>Creates the virtual folders named by <code>TypeLibraryTags.STANDARD_LIB_FOLDER_NAME</code> and <code>TypeLibraryTags.EXTERNAL_LIB_FOLDER_NAME</code> if they are missing, then imports each named library through <code>LibraryManager.INSTANCE.importLibrary</code>. It then drops the project from <code>TypeLibraryManager</code> and refreshes its type library, so the <code>.sys</code> file re-parses with the libraries in scope.</p>
+</dd>
+<dt class="hdlist1"><code>deleteProject(IProject project)</code></dt>
+<dd>
+<p>Drops the project from <code>TypeLibraryManager</code> and deletes it from the workspace.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_running_a_refactoring"><a id="HarnessRefactorings"></a>Running a refactoring</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>performRename(IFile file, String newName)</code></dt>
+<dd>
+<p>Renames a type file through a <code>RenameResourceDescriptor</code>.</p>
+</dd>
+<dt class="hdlist1"><code>performMove(IFile file, IContainer destination)</code></dt>
+<dd>
+<p>Moves a type file through a <code>MoveResourcesDescriptor</code>.</p>
+</dd>
+<dt class="hdlist1"><code>performDelete(IFile file)</code></dt>
+<dd>
+<p>Deletes a type file through a <code>DeleteResourcesDescriptor</code>.</p>
+</dd>
+<dt class="hdlist1"><code>performElementRename(URI elementURI, String newName)</code></dt>
+<dd>
+<p>Renames the model element with the given URI, a struct member for example, through <code>RenameElementRefactoringProcessor</code>, which is the processor behind the Rename Element command, driven here without its wizard.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>All four return the undo <code>Change</code> of the refactoring, and all four go through the same private method. That method wraps a <code>CreateChangeOperation</code>, with <code>RefactoringStatus.FATAL</code> as its stop severity, in a <code>PerformChangeOperation</code>. It registers the change with <code>RefactoringCore.getUndoManager()</code> and runs the whole thing as a workspace operation.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="img/TypeManagementTests/TestExecutionFlow.png" alt="How a refactoring test executes" width="320"/>
+</div>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>checkRenameConditions(IFile file, String newName)</code></dt>
+<dd>
+<p>Runs <code>CheckConditionsOperation</code> with <code>ALL_CONDITIONS</code> on a file rename and returns the <code>RefactoringStatus</code>. A negative case needs this rather than <code>performRename</code>, because <code>CreateChangeOperation</code> drops a fatal status instead of surfacing it.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_undo_and_redo"><a id="HarnessUndo"></a>Undo and redo</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>undoLastRefactoring()</code> and <code>redoLastRefactoring()</code></dt>
+<dd>
+<p>Call <code>performUndo</code> and <code>performRedo</code> on <code>RefactoringCore.getUndoManager()</code>. The query they pass in always proceeds, so a validation result cannot block a headless run.</p>
+</dd>
+<dt class="hdlist1"><code>flushUndoHistory()</code></dt>
+<dd>
+<p>Flushes the undo manager. The undo manager is a singleton for the whole process, so a class with an undo test flushes the history before each test, to keep undo states from leaking between tests.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_model_navigation"><a id="HarnessNavigation"></a>Model navigation</h3>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>findInstance(AutomationSystem system, String applicationName, String... namePath)</code></dt>
+<dd>
+<p>Starts at the FB network of the named application, follows all but the last entry of <code>namePath</code> as <code>UntypedSubApp</code> names, and returns the <code>FBNetworkElement</code> carrying the last name.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_fixture_convention"><a id="Fixtures"></a>Fixture convention</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A fixture is a complete 4diac project stored under <code>data/</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code>data/StructRenameTest/
+├── .project
+├── StructRenameTest.sys
+└── Type Library/
+    ├── StructConsumer.fbt
+    ├── StructProducer.fbt
+    └── mypackage/
+        ├── InnerStruct.dtp
+        └── OuterStruct.dtp</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>.sys</code> file holds the system with its applications and FB instances. The <code>Type Library</code> folder holds the type files, with one sub-folder per package, so the <code>mypackage</code> folder above gives <code>InnerStruct.dtp</code> the qualified name <code>mypackage::InnerStruct</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>.project</code> declares the two natures a 4diac project needs:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">&lt;natures&gt;
+	&lt;nature&gt;org.eclipse.fordiac.ide.systemmanagement.FordiacNature&lt;/nature&gt;
+	&lt;nature&gt;org.eclipse.xtext.ui.shared.xtextNature&lt;/nature&gt;
+&lt;/natures&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Its build spec lists <code>org.eclipse.fordiac.ide.library.builder</code>, <code>org.eclipse.xtext.ui.shared.xtextBuilder</code> and <code>org.eclipse.fordiac.ide.export.builder</code>. A fixture has no Maven nature and no m2e builder.</p>
+</div>
+<div class="paragraph">
+<p>Standard libraries are not copied into a fixture. A test links the ones it needs with <code>linkStandardLibraries</code>, which resolves them from <code>data/typelibrary</code> in the repository. Their directory names are constants in <strong>StandardLibrary</strong>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">public static final String CORE = &#34;core-3.0.0&#34;;
+public static final String CONVERT = &#34;convert-3.0.0&#34;;
+public static final String IEC_61131_3 = &#34;iec61131-3-3.0.0&#34;;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The library version is part of the directory name, so an update of <code>data/typelibrary</code> is a one line change here.</p>
+</div>
+<div class="paragraph">
+<p><code>TestRepositoryPaths.resolve()</code> finds <code>data/typelibrary</code> by locating the test bundle through OSGi and going two directories up from the bundle root. The bundle sits at <code>&lt;repository root&gt;/tests/&lt;bundle&gt;</code>, so nothing depends on the working directory of the JVM.</p>
+</div>
+<div class="paragraph">
+<p>Names used by more than one test class go into a fixture constant class next to the tests. <strong>StructRenameTestFixture</strong> and <strong>NestedSubAppTestFixture</strong> hold the project name, the project path under <code>data/</code>, the system file, the application name, and the project-relative paths and qualified names of the types:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">public static final String PROJECT_NAME = &#34;StructRenameTest&#34;;
+public static final String PROJECT_PATH = &#34;data/StructRenameTest&#34;;
+public static final String INNER_STRUCT_FILE = &#34;Type Library/mypackage/InnerStruct.dtp&#34;;
+public static final String INNER_STRUCT = &#34;mypackage::InnerStruct&#34;;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A constant that only one test class uses stays private in that class.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_test_lifecycle"><a id="Lifecycle"></a>Test lifecycle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Every test class follows the same pattern.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">@BeforeAll
+static void preloadSystemManager() {
+	SystemManager.INSTANCE.name();
+}
+
+@BeforeEach
+void loadFixture() throws Exception {
+	RefactoringTestSupport.flushUndoHistory();
+	project = RefactoringTestSupport.importProjectIntoWorkspace(PROJECT_NAME, PROJECT_PATH);
+	RefactoringTestSupport.linkStandardLibraries(project, CORE, CONVERT, IEC_61131_3);
+	typeLibrary = TypeLibraryManager.INSTANCE.getTypeLibrary(project);
+}
+
+@AfterEach
+void disposeFixture() throws Exception {
+	RefactoringTestSupport.deleteProject(project);
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>@BeforeAll</code> touches <code>SystemManager.INSTANCE</code> so that its resource change listener is registered before the first fixture project is imported.</p>
+</div>
+<div class="paragraph">
+<p><code>@BeforeEach</code> gives each test method its own copy of the fixture and caches the project’s <code>TypeLibrary</code> in a field. The classes that have an undo test also call <code>flushUndoHistory</code> here, since the undo manager is shared.</p>
+</div>
+<div class="paragraph">
+<p><code>@AfterEach</code> deletes the project. A test method always starts from the fixture as committed, and the order the methods run in does not matter.</p>
+</div>
+<div class="paragraph">
+<p>A test kept for a known open issue is marked <code>@Disabled</code> with the issue link in the message.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_assertion_approach"><a id="Assertions"></a>Assertion approach</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Types are compared by their qualified name, as a string.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">assertEquals(expectedQualifiedType, PackageNameHelper.getFullTypeName(inner.getType()));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Comparing the resolved type object by identity does not work here. A refactoring can reload the type library, so the <code>DataType</code> a member or a pin resolves to afterwards is a different object from the one before, even when nothing about the type changed. <code>PackageNameHelper.getFullTypeName</code> returns the package-qualified name instead, so a value such as <code>mypackage::InnerStruct</code> shows both a rename and a move to another package.</p>
+</div>
+<div class="paragraph">
+<p>An instance in an FB network reports the same string through <code>FBNetworkElement.getFullTypeName()</code>, so instance repointing is asserted on that.</p>
+</div>
+<div class="paragraph">
+<p>The file on disk is checked through its type entry:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">final TypeEntry entry = typeLibrary.getTypeEntry(typeFile);
+assertNotNull(entry);
+assertFalse(entry.hasError());
+assertEquals(expectedFullTypeName, entry.getFullTypeName());</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>TypeLibrary.getTypeEntry(IFile)</code> looks the entry up by file, so the assertion is about the file at that path. <code>hasError()</code> reports true when the entry has no file, when the file is gone, or when the loaded type is an <code>ErrorLibraryElement</code>. <code>assertFalse</code> on it catches a type file left unreadable by a rename or an undo. <code>IFile.exists()</code> on the old and the new path covers the file operation itself.</p>
+</div>
+<div class="paragraph">
+<p>Connections are compared as a set of names built from the block name and the pin name:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">private static final Set&lt;String&gt; APP_DATA_CONNECTIONS = Set.of(&#34;Producer.OUT.A -&gt; Consumer.DI.A&#34;,
+		&#34;Producer.OUT.C -&gt; Consumer.DI.C&#34;, &#34;Producer.OUT -&gt; Container.DI&#34;);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The pin part comes from <code>IInterfaceElement.getRelativeName(block)</code>, which yields <code>OUT.A</code> for an expanded struct member pin. A connection that a refactoring drops or re-points changes the set.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_execute_the_tests"><a id="Execute"></a>Execute the tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The bundle is an <code>eclipse-test-plugin</code>, so the tests run in the Tycho build. To build and run this module on its own:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">mvn verify -pl tests/org.eclipse.fordiac.ide.typemanagement.tests -am</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tycho resolves the target platform from the Maven artifact <code>org.eclipse.fordiac:org.eclipse.fordiac.ide.product</code>. While that artifact is missing from the local repository, a module build fails with <code>Could not resolve target platform specification artifact</code>. Install the target file once, with the version of the current development cycle:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">mvn install:install-file \
+	-Dfile=plugins/org.eclipse.fordiac.ide.product/org.eclipse.fordiac.ide.product.target \
+	-DgroupId=org.eclipse.fordiac -DartifactId=org.eclipse.fordiac.ide.product \
+	-Dversion=3.3.0-SNAPSHOT -Dpackaging=target</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Repeat this when the version in the feature and plug-in manifests is raised for a new release cycle.</p>
+</div>
+<div class="paragraph">
+<p>A single test class is selected with <code>-Dtest</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">mvn verify -pl tests/org.eclipse.fordiac.ide.typemanagement.tests -am \
+	-Dtest=StructDataTypeRenameTest -DfailIfNoTests=false</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Appending <code>#methodName</code> does not narrow this further, and the whole class still runs.</p>
+</div>
+<div class="paragraph">
+<p>Setting up the development environment and the target platform is described in <a href="./building4diac.html">Building and Running 4diac IDE</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_add_a_new_test"><a id="AddNewTest"></a>Add a new test</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>1. Create the fixture.</strong>
+Add <code>data/&lt;Name&gt;/</code> with a <code>.project</code>, a <code>.sys</code> file and a <code>Type Library</code> folder. Copying an existing fixture and editing it is the shortest route, since only the project <code>&lt;name&gt;</code> in <code>.project</code> has to change. Keep the fixture to the types and instances the test asserts on.</p>
+</div>
+<div class="paragraph">
+<p><strong>2. Add the constants.</strong>
+If more than one test class will use the fixture, add a <code>&lt;Name&gt;TestFixture</code> class. It holds the project name, the project path, the system file, the application name, and the paths and qualified names the tests refer to. For a fixture used by one class, keep the constants private in that class.</p>
+</div>
+<div class="paragraph">
+<p><strong>3. Wire up the lifecycle.</strong>
+Take the <code>@BeforeAll</code>, <code>@BeforeEach</code> and <code>@AfterEach</code> block from <a href="#Lifecycle">Test lifecycle</a>. Pass <code>linkStandardLibraries</code> only the libraries the fixture needs; <strong>FBTypeDeleteNestedSubAppTest</strong> links <code>CORE</code> alone. Add the <code>flushUndoHistory</code> call when the class gets an undo test.</p>
+</div>
+<div class="paragraph">
+<p><strong>4. Drive the refactoring through the harness.</strong>
+Use <code>performRename</code>, <code>performMove</code>, <code>performDelete</code> or <code>performElementRename</code>, or <code>checkRenameConditions</code> for a case that has to be rejected. A new driver belongs in <strong>RefactoringTestSupport</strong>, built from the matching LTK descriptor and routed through the same private method as the others, so its change reaches the undo manager.</p>
+</div>
+<div class="paragraph">
+<p><strong>5. Assert model and file state.</strong>
+Assert the state before the refactoring as well as after it. Every test method in the suite does this, so a fixture that never had the expected starting state fails instead of passing for the wrong reason. Assert on qualified names and on <code>IFile.exists()</code>, as described in <a href="#Assertions">Assertion approach</a>.</p>
+</div>
+<div class="paragraph">
+<p><strong>6. Add the undo and redo round trip.</strong></p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-java" data-lang="java">@Test
+void renameInnerStruct_undoRedoRoundTrip() throws Exception {
+	renameInnerStruct();
+	assertRenamedState();
+
+	RefactoringTestSupport.undoLastRefactoring();
+	assertOriginalState();
+
+	RefactoringTestSupport.redoLastRefactoring();
+	assertRenamedState();
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Keep the two state assertions in private methods, so the other test methods of the class can reuse them. Name test methods <code>&lt;action&gt;_&lt;expectation&gt;</code>, for example <code>moveInnerStruct_updatesOuterStructMemberReference</code>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_check_that_a_new_test_catches_a_regression"><a id="RegressionCheck"></a>Check that a new test catches a regression</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before opening the pull request, confirm the new test fails when the code it guards is broken. Comment out or invert the production line the test depends on, run the test, and check that it fails with a message that points at what you expect. Then restore the line and run the test again.</p>
+</div>
+<div class="paragraph">
+<p>Change one line rather than a whole method. For a test that guards the update of an FB interface pin after a struct rename, disabling that single update is enough. A test that still passes with the production line removed asserts on something other than what you think, so its fixture or its assertion needs work.</p>
+</div>
+<div class="paragraph">
+<p>Record the check in the pull request description, together with the line you changed. The author does this by hand, and the build has no tooling for it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_coverage_by_area"><a id="Coverage"></a>Coverage by area</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;"/>
+<col style="width: 50%;"/>
+<col style="width: 25%;"/>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Test class</th>
+<th class="tableblock halign-left valign-top">What it covers</th>
+<th class="tableblock halign-left valign-top">Fixture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructDataTypeRenameTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rename of a struct <code>.dtp</code> file: the file name, the data type name in the library, the member reference from <code>OuterStruct</code>, and the undo and redo round trip.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameSystemCascadeTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rename of a struct used in a system: the interface pin types of <code>StructProducer</code> and <code>StructConsumer</code>, the data type of the configured <code>Demultiplexer</code>, <code>Multiplexer</code> and <code>ConfigurableMoveFB</code> instances, the configured member visibility of the demultiplexer, the interface pin of the containing sub application, the expanded member connections, and the hidden state of a connection.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructDataTypeMoveTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move of a struct to another package folder: the file location, the member reference from <code>OuterStruct</code>, the <code>StructProducer</code> interface pin, and the undo and redo round trip.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructDataTypeDeleteTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete of a struct: removal from the workspace and from the type library, the <code>ErrorDataType</code> the <code>OuterStruct</code> member falls back to, and the undo and redo round trip.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FBTypeRenameNestedSubAppTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rename of an FB type: instances at three nesting levels are repointed, and the undo and redo round trip.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FBTypeDeleteNestedSubAppTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FBTypeMoveTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Move of an FB type to another package folder: the file location, the instance type name, and the undo and redo round trip.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FBTypeDeleteNestedSubAppTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Delete of an FB type: removal from the workspace and from the type library, and that the instances and the connections between them survive at all three nesting levels.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>FBTypeDeleteNestedSubAppTest</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RenameTypeErrorConditionsTest</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Condition checks of a rename: a name colliding with an existing file, a reserved keyword rejected by <code>RenameElementRefactoringProcessor</code>, and a reserved keyword passing the file rename check.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StructRenameTest</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The copy refactoring in <code>org.eclipse.fordiac.ide.typemanagement.refactoring.copy</code> has no test in this suite yet.</p>
+</div>
+<div class="paragraph">
+<p><a href="../doc_overview.html">Start Here page</a></p>
+</div>
+<div class="paragraph">
+<p>Or <a href="#top">Go to top</a></p>
+</div>
+</div>
+</div>
+
+
+  
+
+
+
+
+
+    
+
+
+     
+      
+      </div>
+        <div class="col-md-6  padding-bottom-30">
+          
+            
+
+
+
+
+
+
+  
+  
+
+  
+    
+  
+  
+  
+
+  
+    <aside class="main-sidebar-default-margin" id="main-sidebar">
+      
+        
+          <ul class="ul-left-nav" id="leftnav" role="tablist" aria-multiselectable="true">
+            <li class="main-sidebar-main-item main-sidebar-item-indented separator">
+              
+                <a class="main-sidebar-heading link-unstyled" href="/4diac/doc">
+                  Documentation
+                </a>
+              
+            </li>
+            
+              
+              
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-getting-started" aria-expanded="false" aria-controls="sb-doc-getting-started">
+                      <span>Getting Started</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-getting-started">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/intro/iec61499.html" target="_self">IEC 61499 101</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/intro/4diacframework.html" target="_self">4diac Framework</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-install" aria-expanded="false" aria-controls="sb-doc-install">
+                      <span>Installation</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-install">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/installation/overview.html#_4diacide" target="_self">4diac IDE</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/installation/overview.html#_4diacforte" target="_self">4diac FORTE</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/installation/docker.html" target="_self">4diac FORTE as docker</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/installation/bootwithforte.html" target="_self">Autostart 4diac FORTE on Linux</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-tutorials" aria-expanded="false" aria-controls="sb-doc-tutorials">
+                      <span>Tutorials</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-tutorials">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/overview.html" target="_self">Step 0 - 4diac IDE Overview</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/use4diaclocally.html" target="_self">Step 1 - Use 4diac Locally (Blinking Tutorial)</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/distribute4diac.html" target="_self">Step 2 - Distribute 4diac Applications</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/use4diacremotely.html" target="_self">Step 3 - Deploy Applications Remotely</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/createowntypes.html" target="_self">Step 4 - Create Your own Function Block Types</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/otheruseful.html" target="_self">Step 5 - Other Basic Features</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/advancedfeatures.html" target="_self">Step 6 - Advanced Features</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/replaydebugger.html" target="_self">Replay Debugger</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/opcuadeployment.html" target="_self">Deploying Applications with OPC UA</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/tutorials/gitissuereporting.html" target="_self">Git Issue Reporting</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-examples" aria-expanded="false" aria-controls="sb-doc-examples">
+                      <span>Examples</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-examples">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/examples/xplus3.html" target="_self">X&#43;3</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/examples/pidmotor.html" target="_self">PID control on Lego Mindstorm&#39;s Motor</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/examples/bbbtrafficcontrol.html" target="_self">Traffic control example running on a BBB</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-io" aria-expanded="false" aria-controls="sb-doc-io">
+                      <span>IO Access</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-io">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/io_config/gpiochip.html" target="_self">GPIOChip</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/io_config/revolutionpi.html" target="_self">Revolution Pi</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/io_config/wago_pfc200.html" target="_self">Wago PFC200</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-com" aria-expanded="false" aria-controls="sb-doc-com">
+                      <span>Communication Protocols</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-com">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/opcua.html" target="_self">OPCA UA</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/opcda.html" target="_self">OPC DA</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/http.html" target="_self">HTTP</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/mqttpaho.html" target="_self">MQTT with Eclipse Paho</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/serial.html" target="_self">Serial (RS232)</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/simulation.html" target="_self">Communicating with Simulation Tools</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/tsn.html" target="_self">TSN</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/fbdkip.html" target="_self">FBDK/IP</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/modbus.html" target="_self">Modbus</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/openpowerlink.html" target="_self">openPOWERLINK</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/arrowhead.html" target="_self">Arrowhead</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/communication/xqueries.html" target="_self">Access BaseX Database with XQuery</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-spec" aria-expanded="false" aria-controls="sb-doc-spec">
+                      <span>Eclipse 4diac Specifications</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-spec">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/specs/fbrunscommunicationmodelwp.pdf" target="_self">Modelling Network Communication in IEC 61499</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+                
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-dev" aria-expanded="false" aria-controls="sb-doc-dev">
+                      <span>Development Documentation</span>
+                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
+                    </a>
+                    <div class="collapse" id="sb-doc-dev">
+                      <ul class="main-sidebar-item-submenu list-unstyled">
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/building4diac.html" target="_self">Building and Running 4diac IDE from Source</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/swtbottestsdocumentation.html" target="_self">SWTBot testing</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/forte_monitoring.html" target="_self">Monitoring</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/forte_communicationarchitecture.html" target="_self">4diac FORTE Communication Architecture</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/externalevent_example.html" target="_self">External Event SIFB</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/forte_codequality.html" target="_self">Assuring 4diac FORTE Code Quality</a>
+                        </li>
+                        
+                        
+                        <li class="submenu-item">
+                          
+                          <a class="link-unstyled" href="/4diac/doc/development/contribute.html" target="_self">Contributing to Eclipse 4diac</a>
+                        </li>
+                        
+                      </ul>
+                    </div>
+                  </li>
+                
+              </li>
+            
+              
+              
+              
+              <li class="main-sidebar-item main-sidebar-item-indented">
+                
+                  
+                  <li class="main-sidebar-item main-sidebar-item-indented">
+                    <a class="link-unstyled" href="/4diac/doc/faq.html">
+                      <div>
+                        <span class="main-sidebar-item-pre" aria-hidden="true">
+                          
+                        </span>
+                        FAQs
+                      </div>
+                    </a>
+                  </li>
+                
+              </li>
+            
+          </ul>
+        
+      
+    </aside>
+  
+
+
+
+          
+        </div>
+      </div>
+    
+  </div>
+</main>
+
+
+
+  
+  
+  
+
+
+
+
+  
+
+<p id="back-to-top">
+  <a class="visible-xs" href="#">Back to the top</a>
+</p>
+<footer class="footer" id="footer">
+  <div class="container">
+    
+
+<div class="footer-end-social-container margin-bottom-30">
+  
+
+
+
+
+
+
+
+
+
+
+<div class="footer-end-social">
+    <p class="footer-end-social-text hidden-xs">Follow Us:</p>
+    <ul class="footer-end-social-links list-inline">
+        <li>
+            <a class="link-unstyled" href="https://x.com/4diac" title="">
+                <span class="fa fa-stack">
+                    <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                    <i class="fa fa-twitter fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                    <span class="sr-only"></span>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a class="link-unstyled" href="https://www.youtube.com/@4diac177" title="">
+                <span class="fa fa-stack">
+                    <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                    <i class="fa fa-youtube-play fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                    <span class="sr-only"></span>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a class="link-unstyled" href="https://www.linkedin.com/groups/6949091/" title="">
+                <span class="fa fa-stack">
+                    <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                    <i class="fa fa-linkedin fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                    <span class="sr-only"></span>
+                </span>
+            </a>
+        </li> 
+        <li>
+        </li>
+    </ul>
+    <p class="footer-end-social-text hidden-xs">Support:</p>
+    <ul class="footer-end-social-links list-inline">
+    	<li>
+            <a class="link-unstyled" href="https://github.com/eclipse-4diac" title="Eclipse 4diac Github Organization">
+                <span class="fa fa-stack">
+                    <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                    <i class="fa fa-github fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                    <span class="sr-only">Eclipse 4diac Github Organization</span>
+                </span>
+            </a>
+        </li> 
+    	<li>
+            <a class="link-unstyled" href="https://accounts.eclipse.org/mailing-list/4diac-dev" title="Eclipse 4diac Developer Mailinglist">
+                <span class="fa fa-stack">
+                    <i class="fa fa-circle fa-stack-2x" aria-hidden="true"></i>
+                    <i class="fa fa-envelope-o fa-stack-1x fa-inverse" aria-hidden="true"></i>
+                    <span class="sr-only">Eclipse 4diac Developer Mailinglist</span>
+                </span>
+            </a>
+        </li> 
+        <li>
+        	<a class="link-unstyled" href="https://chat.eclipse.org/#/room/#eclipse-4diac:matrix.eclipse.org"  title="Eclipse 4diac Matrix Channels">
+        		<img src="/4diac/img/matrix.png" alt="Eclipse 4diac Matrix Channels"/></a>
+            <span class="sr-only">Eclipse 4diac Matrix Channels</span>
+        </li>
+    </ul>
+</div>
+
+
+</div>
+
+
+    <div class="footer-sections row equal-height-md font-bold">
+        
+        <div class="col-md-15">
+          <div class="row">
+            
+
+
+  
+  <section id="footer-legal" class="footer-section col-sm-8">
+    <div class="menu-heading">Legal</div>
+    <ul class="nav">
+      <li><a href="https://www.eclipse.org/legal/privacy/">Privacy Policy</a></li>
+      <li><a href="https://www.eclipse.org/legal/terms-of-use/">Terms of Use</a></li>
+      <li><a href="https://www.eclipse.org/legal/compliance/">Compliance</a></li>
+      <li><a href="https://www.eclipse.org/org/documents/Community_Code_of_Conduct.php">Code of Conduct</a></li>
+      <li><a href="https://www.eclipse.org/legal/">Legal Resources</a></li>
+      <li><a class="toolbar-manage-cookies" href="#" onclick="event.preventDefault()">Manage Cookies</a></li>
+    </ul>
+  </section>
+
+
+ 
+ <section id="footer-more" class="footer-section col-sm-8">
+   <div class="menu-heading">More</div>
+   <ul class="nav">
+     <li><a href="https://www.eclipse.org/security/">Report a Vulnerability</a></li>
+     <li><a href="https://www.eclipsestatus.io/">Service Status</a></li>
+     
+     <li><a href="/4diac/support/">Support</a></li>
+   </ul>
+ </section>
+
+
+          </div>
+        </div>
+        
+
+
+
+
+  <div id="footer-end" class="footer-section col-md-8 col-md-offset-1 col-sm-24">
+    
+  </div>
+
+
+    </div>
+    
+
+
+
+<div class="col-sm-24 margin-top-20">
+  <div class="row">
+    <div id="copyright" class="col-sm-16">
+      <p id="copyright-text">Copyright &copy; Eclipse Foundation AISBL. All Rights Reserved.</p>
+    </div>
+    
+  </div>
+</div>
+
+    <a href="#" class="scrollup">Back to the top</a>
+  </div>
+</footer>
+
+
+
+
+  
+  <div id="footer-js">
+  
+  <script src="https://www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/astro.min.js?var=0.0.250?v=1796832905"></script>
+  
+
+  
+  
+
+  
+  <script>
+  (function($, document) {
+    
+    
+  })(jQuery, document);
+  </script>
+
+  
+</div>
+
+</body>
+</html>
+

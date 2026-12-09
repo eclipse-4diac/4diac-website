@@ -16,9 +16,9 @@
   
 
 
-<title>SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards) | The Eclipse Foundation</title>
-<meta property="og:title" content="SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards) | The Eclipse Foundation" />
-<meta name="twitter:title" content="SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards) | The Eclipse Foundation" />
+<title>Eclipse 4diac 3.4 - New and Noteworthy | The Eclipse Foundation</title>
+<meta property="og:title" content="Eclipse 4diac 3.4 - New and Noteworthy | The Eclipse Foundation" />
+<meta name="twitter:title" content="Eclipse 4diac 3.4 - New and Noteworthy | The Eclipse Foundation" />
 
 <meta name="description" content="The Eclipse Foundation provides our global community of individuals and organizations with a mature, scalable, and business-friendly environment for open source …">
 <meta property="og:description" content="The Eclipse Foundation provides our global community of individuals and organizations with a mature, scalable, and business-friendly environment for open source …">
@@ -30,7 +30,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@eclipsefdn" />
 <meta name="twitter:creator" content="@eclipsefdn" />
-<meta property="og:url" content="https://eclipse.dev/4diac/doc/io_config/sysfs.html" />
+<meta property="og:url" content="https://eclipse.dev/4diac/new-and-noteworthy/3.4/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Eclipse 4diac" />
 <meta name="keywords" content="eclipse, project, plug-ins, plugins, java, ide, swt, refactoring, free java ide, tools, platform, open source, development environment, development, ide">
@@ -38,12 +38,11 @@
 
 <meta name="generator" content="Hugo 0.144.2">
 
-<link rel="canonical" href="https://eclipse.dev/4diac/doc/io_config/sysfs.html" />
+<link rel="canonical" href="https://eclipse.dev/4diac/new-and-noteworthy/3.4/" />
 
 
-<link rel="stylesheet" href="https://www.eclipse.org/public/css/astro.css?v=1796733441">
-<link rel="stylesheet" href="/4diac/css/4diac_adjustments.css?v=1796733441">
-<link rel="stylesheet" href="/4diac/css/4diac_doc.css?v=1796733441">
+<link rel="stylesheet" href="https://www.eclipse.org/public/css/astro.css?v=1796832938">
+<link rel="stylesheet" href="/4diac/css/4diac_adjustments.css?v=1796832938">
 <script>
 	
 		var tableClasses = "table";
@@ -1096,25 +1095,18 @@
             
               
             
-              
-            
             <li >
               <a href="https://eclipse.dev/4diac/">Eclipse 4diac</a>
             </li>
           
             
             <li >
-              <a href="https://eclipse.dev/4diac/doc/">Documentation</a>
-            </li>
-          
-            
-            <li >
-              <a href="https://eclipse.dev/4diac/doc/io_config/">I/O Configuration for Different Platforms</a>
+              <a href="https://eclipse.dev/4diac/new-and-noteworthy/">New and Noteworthy</a>
             </li>
           
             
             <li  class="active" aria-current="page">
-              <a href="https://eclipse.dev/4diac/doc/io_config/sysfs.html">SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards)</a>
+              <a href="https://eclipse.dev/4diac/new-and-noteworthy/3.4/">Eclipse 4diac 3.4 - New and Noteworthy</a>
             </li>
           
           </ol>
@@ -1133,7 +1125,7 @@
     
       <h1>
         
-          SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards)
+          Eclipse 4diac 3.4 - New and Noteworthy
         
       </h1>
     
@@ -1141,55 +1133,214 @@
 
 
   
-  <div id="preamble">
-<div class="sectionbody">
-<div class="paragraph">
-<p>The following picture shows an example application from the <a href="../tutorials/use4diaclocally.html">Blinking tutorial</a> which is extended with IX and QX function blocks.
-The extended application periodically toggles on pin number 8.
-It can be started and stopped via pin number 2.
-You can connect an LED to obtain a blinking light.</p>
+
+<div class="intro">
+  
+  
+  
+
+  
+  
+    
+    
+  
+  
+  <p>Welcome to the Eclipse 4diac project! 
+The Eclipse 4diac 3.4 release is scheduled for December 9, 2026. 
+Eclipse 4diac can be downloaded from the project's <a href="/4diac/download">downloads page</a>.</p> 
+
+  <p>Here are some of the more noteworthy items available in this release.</p>
 </div>
-<div class="paragraph">
-<p><span class="image"><img src="img/ixqx_fb_network.png" alt="Simple blinking application with an IX and QX function block."/></span></p>
-</div>
-<div class="paragraph">
-<p>The <code>PARAMS</code> data input in the IX and QX FB define which pin should be used.
-The application also contains E_CYCLE and E_SWITCH function blocks (which are not in the Blinking tutorial).
-The first one generates an event every 500 ms.
-This way the IX block will check the hardware input every half second if the signal has changed.
-E_SWITCH_0 starts or stops the action, depending on the <code>IN</code> data output of the IX function block.</p>
-</div>
-<div class="paragraph">
-<p>Remember that if you have any problem and cannot find the solution in the documentation, visit the <a href="https://www.eclipse.org/forums/index.php?t=thread&amp;frm_id=308">forum</a>.</p>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="_where_to_go_from_here">Where to go from here?</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>You can see the supported protocols:</p>
-</div>
-<div class="paragraph">
-<p><a href="../communication/overview.html">Supported Communication Protocols</a></p>
-</div>
-<div class="paragraph">
-<p>You can see the examples:</p>
-</div>
-<div class="paragraph">
-<p><a href="../examples/overview.html">4diac Examples</a></p>
-</div>
-<div class="paragraph">
-<p>If you want to go back to the Where to Start page, we leave you here a fast access</p>
-</div>
-<div class="paragraph">
-<p><a href="../doc_overview.html">Where to Start</a></p>
-</div>
-<div class="paragraph">
-<p>Or <a href="#top">Go to top</a></p>
-</div>
-</div>
-</div>
+
+
+
+  
+    
+      
+        
+        
+        
+        
+        <h2 id="4diacide">4diac IDE</h2>
+        <p>4diac IDE 3.4 introduces new capabilities for debugging running control applications, querying large function block networks, and engineering EtherCAT devices. Furthermore, this release brings substantial improvements to library management, graphical editors, integrated documentation, and the underlying technology stack.</p>
+<h3 id="snapshot-and-replay-debugging">Snapshot and Replay Debugging</h3>
+<p>With the introduction of Snapshot Debugging, function block instances can now be debugged using values and states retrieved directly from a running control application.</p>
+<ul>
+<li>Dedicated launch configuration for snapshot-based debugging</li>
+<li>Start Snapshot Debugging directly from the context menu of function block instances</li>
+<li>Improved navigation, keyboard shortcuts, and visual feedback in <a href="/4diac/doc/tutorials/replaydebugger.html">Replay Debugging</a></li>
+<li>Enhanced event selection and state comparison</li>
+<li>Improved management and presentation of comments in execution traces</li>
+</ul>
+<h3 id="bulk-editor-and-graphical-queries">Bulk Editor and Graphical Queries</h3>
+<p>The graphical query capabilities introduced in previous releases have been substantially extended, making the Bulk Editor more powerful when working with large-scale control applications.</p>
+<ul>
+<li>Extended query capabilities for function blocks, types, connections, attributes, and subapplication hierarchies</li>
+<li>Support for combining and negating query constraints using AND, OR, and NOT</li>
+<li>Redesigned graphical query editor with improved editing, navigation, layout, and zoom capabilities</li>
+<li>Queries can now be saved as <code>.query</code> files and reopened directly from the System Explorer</li>
+<li>Improved navigation between query results and their corresponding model elements</li>
+</ul>
+<h3 id="ethercat-engineering">EtherCAT Engineering</h3>
+<p>Building on the EtherCAT runtime support introduced in 4diac FORTE 3.3, this release brings dedicated EtherCAT engineering support to 4diac IDE.</p>
+<ul>
+<li>New EtherCAT Slave Information (ESI) import wizard for generating EtherCAT device and module function block types</li>
+<li>EtherCAT controller, adapter, and configuration data types included in the standard I/O library</li>
+<li>Automatic integration of required I/O library dependencies when importing ESI files</li>
+</ul>
+<h3 id="function-block-network-editing">Function Block Network Editing</h3>
+<p>Several improvements simplify everyday engineering tasks in function block networks.</p>
+<ul>
+<li>Reorganized context menus and extended double-click menu with direct creation of subapplications and comments</li>
+<li>Add members to structured data types directly by dragging connections to structured data pins</li>
+<li>Improved creation of structured data member connections across subapplication boundaries</li>
+<li>Easier management of member access pin visibility</li>
+<li>Support for instance-specific attributes on typed subapplications</li>
+<li>Improved breadcrumb navigation and editor lifecycle handling, particularly when working with nested subapplications</li>
+</ul>
+<h3 id="ecc-editor">ECC Editor</h3>
+<p>The ECC editor has received several improvements to make creating and maintaining execution control charts more intuitive.</p>
+<ul>
+<li>Create new ECC states by double-clicking on the canvas
+and entering their names</li>
+<li>Automatic transition routing that avoids overlapping
+unrelated ECC states</li>
+<li>Preservation of transition layouts when moving ECC states</li>
+<li>Improved transition reconnection handling</li>
+</ul>
+<h3 id="integrated-asciidoc-documentation">Integrated AsciiDoc Documentation</h3>
+<p>The integrated AsciiDoc documentation editor has been substantially extended to simplify the creation and maintenance of documentation for IEC 61499 types.</p>
+<ul>
+<li>Side-by-side editing and live preview with improved
+preview performance</li>
+<li>Formatting toolbar and keyboard shortcuts for common
+AsciiDoc elements</li>
+<li>Image insertion and drag-and-drop support with automatic
+asset management</li>
+<li>Extended AsciiDoc macros for referencing IEC 61499 elements,
+including nested types and their members</li>
+<li>Code completion for type reference macros</li>
+<li>Documentation assets are included in library exports</li>
+</ul>
+<h3 id="library-management">Library Management</h3>
+<p>Further improvements to library management simplify the creation, distribution, and reuse of IEC 61499 libraries.</p>
+<ul>
+<li>New library export wizard with a preview of the selected library contents</li>
+<li>Extended validation of library manifests, version information, dependencies, and include/exclude patterns</li>
+<li>Improved online library catalogue with support for libraries from multiple configured sources</li>
+<li>More robust library downloads, dependency resolution, caching, and error handling</li>
+<li>Unified and extensible infrastructure for library package downloaders</li>
+</ul>
+<h3 id="structured-text-and-validation">Structured Text and Validation</h3>
+<ul>
+<li>Improved parsing of time literals, strings, wide strings, and nested array initializers</li>
+<li>Improved handling of Structured Text comments in function block types</li>
+<li>More reliable package, import, and structured data member resolution</li>
+<li>New validations for circular structured data type references, adapter connection cardinality, and inconsistent package declarations</li>
+<li>Improved Structured Text refactoring and search</li>
+</ul>
+<h3 id="code-export-and-deployment">Code Export and Deployment</h3>
+<ul>
+<li>Support for additional user-managed source directories that are preserved during code export and integrated into the generated CMake build</li>
+<li>Option to export supported IEC 61499 types as service interface types</li>
+<li>Improved C++ code generation for functions and function function blocks</li>
+<li>Support for overriding the deployed FORTE type name using the <code>ForteTypeOverride</code> attribute</li>
+<li>Improved OPC UA deployment robustness and support for larger messages</li>
+</ul>
+<h3 id="standard-library-updates">Standard Library Updates</h3>
+<ul>
+<li>New <code>E_D_FF_ANY_1</code> to <code>E_D_FF_ANY_5</code> function block types for multi-channel data change detection</li>
+<li>New OPC UA helper functions for constructing identifiers and paths</li>
+<li>New RevolutionPi device type</li>
+<li>Improved <code>DualHysteresis</code> behavior</li>
+<li>Updated GPIOChip interface and various corrections to standard library types and functions</li>
+</ul>
+<h3 id="technology-stack-and-infrastructure">Technology Stack and Infrastructure</h3>
+<ul>
+<li>4diac IDE has been upgraded to Java 25 and Eclipse 2026-12.</li>
+<li>Further modernization efforts include the migration to Eclipse&rsquo;s standard logging infrastructure, extensive externalization of user-facing strings, and a rework of the internal type loading and persistence infrastructure.</li>
+<li>New automated tests for model import/export, type hashes, project builds, validation, and library management, together with automated build verification on Linux, Windows, and macOS, further improve the reliability and maintainability of 4diac IDE.</li>
+</ul>
+<p>For further details on the individual changes, see the <a href="https://github.com/eclipse-4diac/4diac-ide/milestone/7">4diac IDE 3.4 milestone</a>.</p>
+
+      
+    
+      
+        
+        
+        
+        <hr>
+        <h2 id="4diacforte">4diac FORTE</h2>
+        <p>4diac FORTE 3.4 brings substantial improvements to network communication, OPC UA connectivity, and industrial I/O support.
+Furthermore, this release continues the modernization of the runtime and improves the robustness of IEC 61499 application execution.</p>
+<h3 id="communication-infrastructure">Communication Infrastructure</h3>
+<p>The network communication infrastructure has undergone a substantial rework to improve robustness under adverse network conditions.</p>
+<ul>
+<li>New <code>tcp_parallel</code> communication channel supporting non-blocking, parallel connection attempts</li>
+<li>More detailed reporting of network-related errors</li>
+<li>Improved TCP and UDP connection handling, reconnection, and resource management</li>
+<li>Comprehensive new unit and system tests for network communication</li>
+</ul>
+<h3 id="opc-ua">OPC UA</h3>
+<p><a href="/4diac/doc/communication/opcua.html">OPC UA support</a> has been extended and made more robust:</p>
+<ul>
+<li>New helper functions for constructing OPC UA identifiers and paths</li>
+<li>Automatic reconnection and subscription recovery when an OPC UA
+server becomes unresponsive</li>
+<li>Improved client connection handling and server resource management</li>
+<li>More informative diagnostics, including full function block paths</li>
+<li>Updated <a href="https://github.com/open62541/open62541/releases/tag/v1.5.8">open62541 to version 1.5.8</a></li>
+</ul>
+<h3 id="industrial-io-support">Industrial I/O Support</h3>
+<p>The legacy parameter-based I/O interface has been removed in favor of the <a href="/4diac/doc/io_config/overview.html">resource-based I/O configuration and assignment mechanism</a>.</p>
+<p>As part of this modernization, the following obsolete I/O modules have been removed: <code>CONMELEON_C1</code>, <code>I2C_Dev</code>, <code>LMS_EV3</code>, <code>MLPI</code>, <code>Odroid</code>, <code>PiFace</code>, <code>Raspberry_SPS</code>, and <code>uMIC</code>.</p>
+<p>Furthermore, several improvements to the current I/O infrastructure provide more robust initialization, reconfiguration, and shutdown.
+<a href="/4diac/doc/io_config/gpiochip.html">GPIOChip</a> now uses <code>STRING</code> for I/O assignment identifiers, also resolving issues with identifiers longer than 15 characters.</p>
+<h3 id="ethercat">EtherCAT</h3>
+<p>Building on the EtherCAT support introduced in Eclipse 4diac 3.3, several aspects have been improved:</p>
+<ul>
+<li>Configuration and initialization of multiple EtherCAT devices</li>
+<li>Thread-safe access to the EtherCAT process image</li>
+<li>Initialization and validation of bus cycle intervals</li>
+<li>I/O handle management and lifecycle handling</li>
+<li>Deployment of EtherCAT device and module configurations</li>
+</ul>
+<h3 id="iec-61499-runtime">IEC 61499 Runtime</h3>
+<ul>
+<li>Support for negated connections to members of structured data types</li>
+<li>Improved handling of generic <code>VAR_IN_OUT</code> connections</li>
+<li>Improved initialization of generic derived data types</li>
+<li>More robust resource shutdown and deletion</li>
+</ul>
+<h3 id="function-block-and-function-library">Function Block and Function Library</h3>
+<ul>
+<li><code>E_TRIG</code> now triggers events sequentially, avoiding event queue overload and ensuring that <code>CNF</code> is issued only after all triggered events have been executed.</li>
+<li>New generic implementation of <code>E_D_FF_ANY_1</code> to <code>E_D_FF_ANY_5</code> supporting data change detection across multiple, differently typed data channels.</li>
+<li>Regenerated bit string assembling and splitting, scaling, fieldbus conversion, and timing functions using the latest C++ code exporter.</li>
+</ul>
+<h3 id="tracing-and-replay-debugging">Tracing and Replay Debugging</h3>
+<p>The tracing infrastructure used for <a href="/4diac/doc/tutorials/replaydebugger.html">Replay Debugging</a> has been streamlined by moving trace management to the event chain execution thread and eliminating redundant trace events.
+This substantially reduces the amount of generated trace data.</p>
+<h3 id="build-and-integration">Build and Integration</h3>
+<p>Improved CMake package integration, dependency resolution, and installation of I/O infrastructure headers.</p>
+<p>For further details on the individual changes, see the <a href="https://github.com/eclipse-4diac/4diac-forte/milestone/5">4diac FORTE 3.4 milestone</a>.</p>
+
+      
+    
+      
+        
+        
+        
+        <hr>
+        <h2 id="4diacfbe">4diac FBE</h2>
+        <h3 id="updated-dependencies">Updated Dependencies</h3>
+<ul>
+<li><a href="https://open62541.org/">open26541</a>: 1.5.8</li>
+</ul>
+
+      
+    
+  
 
 
   
@@ -1222,530 +1373,6 @@ E_SWITCH_0 starts or stops the action, depending on the <code>IN</code> data out
   
   
 
-  
-    <aside class="main-sidebar-default-margin" id="main-sidebar">
-      
-        
-          <ul class="ul-left-nav" id="leftnav" role="tablist" aria-multiselectable="true">
-            <li class="main-sidebar-main-item main-sidebar-item-indented separator">
-              
-                <a class="main-sidebar-heading link-unstyled" href="/4diac/doc">
-                  Documentation
-                </a>
-              
-            </li>
-            
-              
-              
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-getting-started" aria-expanded="false" aria-controls="sb-doc-getting-started">
-                      <span>Getting Started</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-getting-started">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/intro/iec61499.html" target="_self">IEC 61499 101</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/intro/4diacframework.html" target="_self">4diac Framework</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-install" aria-expanded="false" aria-controls="sb-doc-install">
-                      <span>Installation</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-install">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/installation/overview.html#_4diacide" target="_self">4diac IDE</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/installation/overview.html#_4diacforte" target="_self">4diac FORTE</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/installation/docker.html" target="_self">4diac FORTE as docker</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/installation/bootwithforte.html" target="_self">Autostart 4diac FORTE on Linux</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-tutorials" aria-expanded="false" aria-controls="sb-doc-tutorials">
-                      <span>Tutorials</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-tutorials">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/overview.html" target="_self">Step 0 - 4diac IDE Overview</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/use4diaclocally.html" target="_self">Step 1 - Use 4diac Locally (Blinking Tutorial)</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/distribute4diac.html" target="_self">Step 2 - Distribute 4diac Applications</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/use4diacremotely.html" target="_self">Step 3 - Deploy Applications Remotely</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/createowntypes.html" target="_self">Step 4 - Create Your own Function Block Types</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/otheruseful.html" target="_self">Step 5 - Other Basic Features</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/advancedfeatures.html" target="_self">Step 6 - Advanced Features</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/replaydebugger.html" target="_self">Replay Debugger</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/opcuadeployment.html" target="_self">Deploying Applications with OPC UA</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/tutorials/gitissuereporting.html" target="_self">Git Issue Reporting</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-examples" aria-expanded="false" aria-controls="sb-doc-examples">
-                      <span>Examples</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-examples">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/examples/xplus3.html" target="_self">X&#43;3</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/examples/pidmotor.html" target="_self">PID control on Lego Mindstorm&#39;s Motor</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/examples/bbbtrafficcontrol.html" target="_self">Traffic control example running on a BBB</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-io" aria-expanded="false" aria-controls="sb-doc-io">
-                      <span>IO Access</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-io">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/io_config/gpiochip.html" target="_self">GPIOChip</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/io_config/revolutionpi.html" target="_self">Revolution Pi</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/io_config/wago_pfc200.html" target="_self">Wago PFC200</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-com" aria-expanded="false" aria-controls="sb-doc-com">
-                      <span>Communication Protocols</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-com">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/opcua.html" target="_self">OPCA UA</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/opcda.html" target="_self">OPC DA</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/http.html" target="_self">HTTP</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/mqttpaho.html" target="_self">MQTT with Eclipse Paho</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/serial.html" target="_self">Serial (RS232)</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/simulation.html" target="_self">Communicating with Simulation Tools</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/tsn.html" target="_self">TSN</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/fbdkip.html" target="_self">FBDK/IP</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/modbus.html" target="_self">Modbus</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/openpowerlink.html" target="_self">openPOWERLINK</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/arrowhead.html" target="_self">Arrowhead</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/communication/xqueries.html" target="_self">Access BaseX Database with XQuery</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-spec" aria-expanded="false" aria-controls="sb-doc-spec">
-                      <span>Eclipse 4diac Specifications</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-spec">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/specs/fbrunscommunicationmodelwp.pdf" target="_self">Modelling Network Communication in IEC 61499</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-                
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" role="button" data-toggle="collapse" href="#sb-doc-dev" aria-expanded="false" aria-controls="sb-doc-dev">
-                      <span>Development Documentation</span>
-                      <i class="main-sidebar-item-icon fa fa-chevron-down" aria-hidden="true"></i>
-                    </a>
-                    <div class="collapse" id="sb-doc-dev">
-                      <ul class="main-sidebar-item-submenu list-unstyled">
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/building4diac.html" target="_self">Building and Running 4diac IDE from Source</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/swtbottestsdocumentation.html" target="_self">SWTBot testing</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/forte_monitoring.html" target="_self">Monitoring</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/forte_communicationarchitecture.html" target="_self">4diac FORTE Communication Architecture</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/externalevent_example.html" target="_self">External Event SIFB</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/forte_codequality.html" target="_self">Assuring 4diac FORTE Code Quality</a>
-                        </li>
-                        
-                        
-                        <li class="submenu-item">
-                          
-                          <a class="link-unstyled" href="/4diac/doc/development/contribute.html" target="_self">Contributing to Eclipse 4diac</a>
-                        </li>
-                        
-                      </ul>
-                    </div>
-                  </li>
-                
-              </li>
-            
-              
-              
-              
-              <li class="main-sidebar-item main-sidebar-item-indented">
-                
-                  
-                  <li class="main-sidebar-item main-sidebar-item-indented">
-                    <a class="link-unstyled" href="/4diac/doc/faq.html">
-                      <div>
-                        <span class="main-sidebar-item-pre" aria-hidden="true">
-                          
-                        </span>
-                        FAQs
-                      </div>
-                    </a>
-                  </li>
-                
-              </li>
-            
-          </ul>
-        
-      
-    </aside>
   
 
 
@@ -1921,7 +1548,7 @@ E_SWITCH_0 starts or stops the action, depending on the <code>IN</code> data out
   
   <div id="footer-js">
   
-  <script src="https://www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/astro.min.js?var=0.0.250?v=1796733447"></script>
+  <script src="https://www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/astro.min.js?var=0.0.250?v=1796832938"></script>
   
 
   

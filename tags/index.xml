@@ -10,6 +10,31 @@
     <webMaster>webdev@eclipse-foundation.org (Eclipse Foundation)</webMaster>
     <lastBuildDate>Mon, 13 Oct 2025 09:00:00 +0000</lastBuildDate><atom:link href="https://eclipse.dev/4diac/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Eclipse 4diac 3.4 Released!</title>
+      <link>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-3.4-released/</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      
+        <author>webdev@eclipse-foundation.org (Eclipse Foundation)</author>
+      
+      <guid>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-3.4-released/</guid>
+      <description>&lt;p&gt;Over the past year, we have continuously expanded the capabilities of Eclipse 4diac, incorporated valuable community feedback, and strengthened its foundation for industrial applications.&lt;/p&gt;
+&lt;p&gt;With more than &lt;strong&gt;500 development commits&lt;/strong&gt; affecting &lt;strong&gt;3,200 files&lt;/strong&gt; and accounting for over &lt;strong&gt;140,000 lines added or removed&lt;/strong&gt; across 4diac IDE and 4diac FORTE, this release reflects substantial development activity over the past three months.&lt;/p&gt;
+&lt;h2 id=&#34;release-highlights&#34;&gt;Release Highlights&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Snapshot Debugging:&lt;/strong&gt; Inspect and debug function block instances using values and states retrieved directly from a running control application, complemented by further improvements to Replay Debugging.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Graphical Queries:&lt;/strong&gt; Substantially extended Bulk Editor capabilities, including a redesigned graphical query editor and reusable queries for working with large-scale control applications.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;EtherCAT Engineering and Execution:&lt;/strong&gt; A new ESI import wizard simplifies the integration of EtherCAT devices, while numerous runtime improvements strengthen EtherCAT configuration and operation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Communication Infrastructure:&lt;/strong&gt; A substantial rework of network communication in 4diac FORTE, introducing parallel TCP connection establishment, improved reconnection handling, and more detailed network diagnostics.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OPC UA Connectivity:&lt;/strong&gt; New helper functions for constructing OPC UA identifiers and paths, automatic subscription recovery, and improved communication reliability.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Engineering Workflows:&lt;/strong&gt; Enhanced graphical editors, integrated AsciiDoc documentation, library management, and code export capabilities further simplify everyday engineering tasks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Modernized Technology Stack:&lt;/strong&gt; 4diac IDE moves to Java 25 and Eclipse 2026-12, accompanied by extensive improvements to its internal infrastructure.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;modernizing-industrial-io-support&#34;&gt;Modernizing Industrial I/O Support&lt;/h2&gt;
+&lt;p&gt;As part of our ongoing efforts to modernize 4diac FORTE and improve its maintainability, the legacy parameter-based I/O interface and several obsolete hardware I/O modules have been removed.
+Users relying on these interfaces should consult the updated &lt;a href=&#34;https://eclipse.dev/4diac/doc/io_config/overview.html&#34;&gt;I/O configuration documentation&lt;/a&gt; for information on the current resource-based I/O configuration and assignment mechanism.&lt;/p&gt;</description>
+    </item>
+    
+    <item>
       <title>Meet Our Gold Sponsor for the 2027 Winter School: Aimirim</title>
       <link>https://eclipse.dev/4diac/news/2026/2026/meet-our-gold-sponsor-for-the-2027-winter-school-aimirim/</link>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>

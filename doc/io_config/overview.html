@@ -41,9 +41,9 @@
 <link rel="canonical" href="https://eclipse.dev/4diac/doc/io_config/overview.html" />
 
 
-<link rel="stylesheet" href="https://www.eclipse.org/public/css/astro.css?v=1796733438">
-<link rel="stylesheet" href="/4diac/css/4diac_adjustments.css?v=1796733438">
-<link rel="stylesheet" href="/4diac/css/4diac_doc.css?v=1796733438">
+<link rel="stylesheet" href="https://www.eclipse.org/public/css/astro.css?v=1796832920">
+<link rel="stylesheet" href="/4diac/css/4diac_adjustments.css?v=1796832920">
+<link rel="stylesheet" href="/4diac/css/4diac_doc.css?v=1796832920">
 <script>
 	
 		var tableClasses = "table";
@@ -1144,65 +1144,39 @@
   <div id="preamble">
 <div class="sectionbody">
 <div class="paragraph">
-<p>Using QX, IX and similar allows you to access the inputs and outputs of a supported hardware.
-Of course, in the case of a normal computer, this doesn’t apply since it doesn’t have I/O that you can control directly like you do on a PLC (normally boolean).
-Currently there are two I/O integration concepts, the parameter based and the <em>IO_CONFIG</em> based one.</p>
+<p>Eclipse 4diac uses I/O function blocks such as <code>IX</code>, <code>QX</code>, <code>IW</code>, and <code>QW</code> to access the inputs and outputs of supported hardware.
+Applications use these function blocks independently of the physical I/O channels. The hardware configuration and I/O assignments are defined separately.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_parameter_based_ios"><a id="ParameterBased"></a>Parameter Based I/Os</h2>
+<h2 id="_io_configuration_and_assignment">I/O Configuration and Assignment</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The parameter based I/O support uses the PARAMS data input of the IX, QX, …​ function blocks.
-In order to access the I/O of a hardware, you need to set the PARAMS data input to a corresponding value to select which I/O to access.
-4diac FORTE should be compiled with the corresponding module, that can be selected in CMake.
-You find here the values to be set to PARAMS for the following supported platforms:</p>
+<p>The hardware configuration is modeled using one or more hardware-specific function blocks in an IEC 61499 resource.
+For modular hardware, these function blocks can represent the controller and its expansion modules.
+The corresponding function block types are available in the <code>io</code> folder of the type library.</p>
 </div>
-<div class="olist arabic">
-<ol class="arabic">
-<li>
-<p><a href="./odroid.html">Odroid</a></p>
-</li>
-<li>
-<p><a href="./piface.html">PiFace Digital 2</a></p>
-</li>
-<li>
-<p><a href="./umic.html">µMIC.200</a></p>
-</li>
-<li>
-<p><a href="./mlpi.html">Bosch Rexroth PLC (MLPI)</a></p>
-</li>
-<li>
-<p><a href="./ev3.html">Lego Mindstorms EV3</a></p>
-</li>
-<li>
-<p><a href="./sysfs.html">SysFs (Raspberry Pi, Beagle Bone Black and Similar Boards)</a> (older way to access GPIO pins)</p>
-</li>
-</ol>
+<div class="paragraph">
+<p>Application I/O function block instances are assigned to physical I/O channels through <code>STRING</code> inputs on the hardware configuration function blocks.
+Each input specifies the dot-separated hierarchical name of the corresponding instance: the application name, any enclosing subapplication or composite function block instance names, and finally the I/O function block instance name.
+If the <code>PARAMS</code> input of the I/O function block is set, its value is used as the name instead.</p>
+</div>
+<div class="paragraph">
+<p>For example, <code>MachineControl.Conveyor.MotorEnable</code> identifies the <code>MotorEnable</code> I/O function block inside <code>Conveyor</code> in the <code>MachineControl</code> application.</p>
 </div>
 </div>
 </div>
 <div class="sect1">
-<h2 id="_io_config_based_ios"><a id="IO_CONFIGBased"></a>IO_CONFIG Based I/Os</h2>
+<h2 id="_supported_hardware">Supported Hardware</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>The <em>IO_CONFIG</em> based I/O support uses an IEC 61499 Resource, that could be called <em>IO_CONFIG_RES</em>, but the naming is up to you.
-This IEC 61499 Resource contains a function block or a function block network that represents your hardware.
-If it is only one function block or a network of function blocks, depends on your hardware.
-Modular PLCs for example are represented as function block network, where one module represents the core module and the others the expansion modules.
-The function blocks for the supported hardware modules are within the <em>io</em> folder of the type library.
-Any I/O of a hardware module is represented by a function block input of type STRING or WSTRING.
-The STRING or WSTRING inputs are then set to the hierarchical name of an IX, QX, …​ function block instance you used within your application.
-Each hierarchy level is separated by a dot &#39;.&#39;.
-The hierarchy starts with the name of the IEC 61499 Application, followed by the dot, possible IEC 61499 sub-application names or composite function block names, also separated by dots and at last the instance name of the IX, QX, …​ function block.
-This concept of I/O support let your IEC 61499 Application be completely hardware independent.
-For the supported platforms have a look on the following chapters:</p>
+<p>Select your platform for hardware-specific setup and configuration instructions:</p>
 </div>
 <div class="olist arabic">
 <ol class="arabic">
 <li>
-<p><a href="./gpiochip.html">GPIOChip (Raspberry Pi, Beagle Bone Black and Similar Boards)</a> (newer way to access GPIO pins)</p>
+<p><a href="./gpiochip.html">GPIOChip (Raspberry Pi, Beagle Bone Black and Similar Boards)</a></p>
 </li>
 <li>
 <p><a href="./plc01a1.html">PLC01A1</a></p>
@@ -1214,6 +1188,75 @@ For the supported platforms have a look on the following chapters:</p>
 <p><a href="./wago_pfc200.html">Wago PFC200</a></p>
 </li>
 </ol>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tbody><tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+<div class="title">Missing support for your I/O hardware?</div>
+<div class="paragraph">
+<p>We welcome contributions to extend Eclipse 4diac’s hardware support.
+Feel free to <a href="https://eclipse.dev/4diac/support/">get in touch</a> or <a href="https://eclipse.dev/4diac/contribute/">help us add support</a> for your platform.</p>
+</div>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_previously_supported_hardware">Previously Supported Hardware</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The following hardware I/O modules were removed with 4diac FORTE 3.4 because they had not been ported to the current I/O interface:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>CONMELEON C1 (<code>FORTE_MODULE_CONMELEON_C1</code>)</p>
+</li>
+<li>
+<p>Linux I²C GPIO devices (<code>FORTE_MODULE_I2C_Dev</code>)</p>
+</li>
+<li>
+<p>LEGO MINDSTORMS EV3 (<code>FORTE_MODULE_LMS_EV3</code>)</p>
+</li>
+<li>
+<p>Bosch Rexroth PLCs (MLPI) (<code>FORTE_MODULE_MLPI</code>)</p>
+</li>
+<li>
+<p>ODROID (<code>FORTE_MODULE_Odroid</code>)</p>
+</li>
+<li>
+<p>PiFace (<code>FORTE_MODULE_PiFace</code>)</p>
+</li>
+<li>
+<p>Raspberry-SPS (<code>FORTE_MODULE_Raspberry_SPS</code>)</p>
+</li>
+<li>
+<p>MicroControl µMIC.200 (<code>FORTE_MODULE_uMIC</code>)</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tbody><tr>
+<td class="icon">
+<div class="title">Tip</div>
+</td>
+<td class="content">
+<div class="title">Interested in restoring support for one of these platforms?</div>
+<div class="paragraph">
+<p>We welcome contributions to port these modules to the current I/O interface.
+See <a href="https://github.com/eclipse-4diac/4diac-forte/issues/1136">GitHub issue #1136</a>
+for details and coordination.</p>
+</div>
+</td>
+</tr>
+</tbody></table>
 </div>
 </div>
 </div>
@@ -1974,7 +2017,7 @@ For the supported platforms have a look on the following chapters:</p>
   
   <div id="footer-js">
   
-  <script src="https://www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/astro.min.js?var=0.0.250?v=1796733446"></script>
+  <script src="https://www.eclipse.org/eclipse.org-common/themes/solstice/public/javascript/astro.min.js?var=0.0.250?v=1796832926"></script>
   
 
   
