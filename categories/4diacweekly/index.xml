@@ -8,7 +8,46 @@
     <language>en</language>
     <managingEditor>webdev@eclipse-foundation.org (Eclipse Foundation)</managingEditor>
     <webMaster>webdev@eclipse-foundation.org (Eclipse Foundation)</webMaster>
-    <lastBuildDate>Fri, 04 Dec 2026 17:00:00 +0000</lastBuildDate><atom:link href="https://eclipse.dev/4diac/categories/4diacweekly/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 17:00:00 +0000</lastBuildDate><atom:link href="https://eclipse.dev/4diac/categories/4diacweekly/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Eclipse 4diac Weekly #116</title>
+      <link>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-116/</link>
+      <pubDate>Fri, 11 Dec 2026 17:00:00 +0000</pubDate>
+      
+        <author>webdev@eclipse-foundation.org (Eclipse Foundation)</author>
+      
+      <guid>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-116/</guid>
+      <description>&lt;h2 id=&#34;enhancements-and-fixes-in-4diac-ide&#34;&gt;Enhancements and Fixes in 4diac IDE&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Library &amp;amp; Manifest Management&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Significantly extended the Manifest Editor
+&lt;ul&gt;
+&lt;li&gt;Added dedicated pages for product information, library information, and dependencies&lt;/li&gt;
+&lt;li&gt;Added support for adding and removing dependencies, with project dependencies prefilled&lt;/li&gt;
+&lt;li&gt;Improved version range editing, validation feedback, and undo/redo support&lt;/li&gt;
+&lt;li&gt;Added direct access to the library export wizard&lt;/li&gt;
+&lt;li&gt;Improved handling of external manifest changes and files outside the Eclipse workspace&lt;/li&gt;
+&lt;li&gt;Improved saving, loading, and error handling&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Improved library archive installation and updates
+&lt;ul&gt;
+&lt;li&gt;Validates archives and library manifests before replacing installed libraries&lt;/li&gt;
+&lt;li&gt;Uses temporary extraction and backups to restore libraries if an update fails&lt;/li&gt;
+&lt;li&gt;Improved protection against invalid archive paths and unintended changes to other libraries&lt;/li&gt;
+&lt;li&gt;Preserves file permissions when restoring libraries after a failed update&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Improved the library export wizard by preselecting the current library when possible&lt;/li&gt;
+&lt;li&gt;Used the configured project author when creating manifests&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;Bulk Query Editor&lt;/strong&gt;&lt;/p&gt;</description>
+    </item>
+    
     <item>
       <title>Eclipse 4diac 3.4 Released!</title>
       <link>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-3.4-released/</link>

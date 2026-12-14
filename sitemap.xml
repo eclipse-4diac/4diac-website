@@ -2,8 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://eclipse.dev/4diac/categories/4diacweekly/</loc>
+    <lastmod>2026-12-11T17:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://eclipse.dev/4diac/categories/</loc>
-    <lastmod>2026-12-09T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-11T17:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-116/</loc>
+    <lastmod>2026-12-11T17:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-3.4-released/</loc>
     <lastmod>2026-12-09T00:00:00+00:00</lastmod>
@@ -28,9 +34,6 @@
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/preliminary-program-for-the-2nd-4days-of-eclipse-4diac-winter-school/</loc>
     <lastmod>2026-12-06T13:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://eclipse.dev/4diac/categories/4diacweekly/</loc>
-    <lastmod>2026-12-04T17:00:00+00:00</lastmod>
   </url><url>
     <loc>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-weekly-115/</loc>
     <lastmod>2026-12-04T17:00:00+00:00</lastmod>
