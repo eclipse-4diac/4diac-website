@@ -27,7 +27,8 @@
 }
 
 .news-item-date {
-  flex: 0 0 4.65rem;
+  flex: 0 0 3.6em;
+  white-space: nowrap;
   color: var(--4diac-gray);
   font-variant-numeric: tabular-nums;
   transition: color 0.15s ease;
@@ -66,3 +67,14 @@
   color: var(--4diac-orange);
 }
 
+
+/* Kind pill (Weekly / Release / Announcement) at the end of each row */
+.news-preview-list li {
+  align-items: center;
+}
+
+.news-preview-list li > .news-kind {
+  display: inline-flex;
+  font-size: 1rem;
+  padding: 0.25rem 0.7rem;
+}

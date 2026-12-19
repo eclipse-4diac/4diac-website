@@ -4,8 +4,7 @@
    ========================================================================== */
 
 /* Homepage background image */
-.header-default-bg-img .featured-jumbotron {
-  background-image: url(../img/4diac-home-bg_blue.jpg?281f3578e8c92caaa2691632d0fb4065);
+.featured-jumbotron {
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -16,176 +15,225 @@
 }
 
 /* --------------------------------------------------------------------------
-   News Section
+   Featured Stories (event boxes in the jumbotron)
+   Astro used to style these; Neptune does not, so they are defined here.
    -------------------------------------------------------------------------- */
-.news-cards-row  .subscribe-btn {
-  display: block;
+/* Product row first, then the banners (layouts/partials/jumbotron.html).
+   All parts are separated by the same gap (--jumbotron-gap): the wrapper
+   and the banner container stack their children with it, the parts
+   themselves have no outer margins. */
+.featured-jumbotron {
+  --jumbotron-gap: var(--space-md);
+}
+
+.featured-jumbotron .featured-jumbotron-end {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jumbotron-gap);
+  margin: var(--space-lg) 0;
+}
+
+.featured-jumbotron .featured-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jumbotron-gap);
+  margin: 0;
+}
+
+.featured-jumbotron .featured-container .featured-story-jumbotron {
+  margin: 0;
+}
+
+.featured-story-jumbotron {
+  background: var(--4diac-orange);
+  border-radius: 6px; /* same as the product tiles below */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
   width: 100%;
-  color: var(--4diac-blue);
 }
 
-.news-cards-row .view-all-btn {
-  display: block;
-  width: 100%;
-  background-color: var(--4diac-blue);
-  border: 0;
+.featured-story-jumbotron-content-title {
+  color: #fff;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  margin: 0 0 var(--space-xs);
+  text-shadow: none;
 }
 
-.news-cards-row .view-all-btn:hover {
-  background-color: var(--4diac-blue-medium-2);
-  color: var(--text-on-dark);
+.featured-story-jumbotron .featured-story-jumbotron-content-body {
+  color: var(--4diac-blue-ultra-dark);
+  font-size: var(--text-base);
+  margin: 0;
 }
 
-.news-cards-row .subscribe-btn:is(:hover, :focus-visible) {
-  background-color: var(--4diac-orange-light);
-  border-color: var(--4diac-orange-light);
-  color: var(--4diac-blue);
+.featured-story-jumbotron-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.news-cards-row .rss-btn {
-  background-color: var(--4diac-lime);
-  border-color: var(--4diac-lime);
-  width: 100%;
-  color: var(--4diac-blue);
-}
-
-.news-cards-row .rss-btn:is(:hover, :focus-visible) {
-  background-color: var(--4diac-lime-light);
-  border-color: var(--4diac-lime-light);
-  color: var(--4diac-blue);
-}
-
-
-.news-btn-font {
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.news-view-all-font {
+.featured-jumbotron .featured-story-jumbotron .btn-primary {
+  background-color: #fff;
+  border: 2px solid var(--4diac-orange-light);
   color: var(--link);
+  min-width: 200px;
+  white-space: normal;
 }
 
-/* Limit homepage news excerpts on desktop */
+.featured-jumbotron .featured-story-jumbotron .btn-primary:is(:hover, :focus-visible) {
+  background-color: var(--4diac-blue);
+  border-color: var(--4diac-blue);
+  color: #fff;
+}
+
 @media (min-width: 992px) {
-  .news-cards-row .news-card-excerpt {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 12;
-    line-clamp: 12;
-    overflow: hidden;
+  .featured-story-jumbotron {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .featured-story-jumbotron-content {
+    flex: 1;
   }
 }
 
-.news-cards-row .card-panel.panel {
-  margin-bottom: 0;
-}
-
 /* --------------------------------------------------------------------------
-   Jumbotron Buttons
-   -------------------------------------------------------------------------- */
-.featured-jumbotron .btn {
-  min-width: 200px;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.featured-jumbotron.featured-jumbotron-dark .btn-primary {
-  background-color: var(--bg);
-  border: 2px solid var(--4diac-orange-light);
-  color: var(--link);
-}
-
-/* --------------------------------------------------------------------------
-   Jumbotron End Section - Mobile (base styles)
+   "Eclipse 4diac provides": product tiles at the bottom of the jumbotron
+   Always-visible cards with icon, name and description (no hover overlay,
+   so the description also reaches touch and screen reader users).
    -------------------------------------------------------------------------- */
 .featured-jumbotron .featured-jumbotron-end-custom {
   display: flex;
   flex-direction: column;
+  gap: var(--space-sm);
+}
 
-  .link-overlay {
-    display: none;
-    z-index: 1000;
-  }
+.featured-jumbotron .product-tiles {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 0;
+  width: 100%;
+}
 
-  .custom-jumbotron-end-link-group {
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 100%;
+.featured-jumbotron a.product-tile {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 26, 63, 0.25);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + 3px);
+  position: relative;
+  text-decoration: none;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
 
-    /* Gradient backgrounds */
-    & a:first-child {
-      background-color: #e6e9f0;
-    }
-    & a:nth-child(2) {
-      background-color: #d3d9e6;
-    }
-    & a:nth-child(3) {
-      background-color: #c1cadc;
-    }
-    & a:nth-child(4) {
-      background-color: #adb9d0;
-    }
-    & a:nth-child(5) {
-      background-color: #99a7c3;
-    }
+/* Orange bar at the bottom on hover/focus */
+.featured-jumbotron a.product-tile::after {
+  background: var(--4diac-orange);
+  border-radius: 0 0 6px 6px;
+  bottom: 0;
+  content: "";
+  height: 3px;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  transition: opacity 0.15s ease;
+}
 
-    & > a {
-      cursor: pointer;
-      font-size: var(--text-lg);
-      font-weight: 300;
-      padding: var(--space-lg);
-      text-align: center;
-      width: 100%;
-      color: var(--link);
+.featured-jumbotron a.product-tile:is(:hover, :focus-visible) {
+  box-shadow: 0 6px 16px rgba(0, 26, 63, 0.35);
+  color: var(--text-muted);
+  transform: translateY(-2px);
+}
 
-      &:active,
-      &:hover,
-      &:visited {
-        color: var(--link);
-      }
-    }
+.featured-jumbotron a.product-tile:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
 
-    /* Link overlay hover effect */
-    & a:is(:active, :focus, :hover) .link-overlay {
-      align-items: center;
-      animation: custom-jumbotron-end-link-overlay-animation 0.2s linear;
-      background-color: var(--4diac-blue-medium-1);
-      color: var(--text-on-dark);
-      display: inline-flex;
-      justify-content: center;
-      min-height: 100%;
-      padding: var(--space-lg);
-      position: absolute;
-      top: 0;
-      width: 100%;
+.featured-jumbotron a.product-tile:focus-visible {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: 2px;
+}
 
-      &:hover {
-        min-height: 150%;
-      }
-    }
+.product-tile .fa-solid {
+  color: var(--4diac-orange);
+  font-size: 2rem;
+  margin-bottom: 0.2rem;
+}
 
-    & a:focus .link-overlay {
-      min-height: 150%;
-    }
+.product-name {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.product-desc {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+/* Icon left of the name and description (all screen sizes) */
+/* Compact: little padding and a narrow icon column so the text gets more
+   room per line, content centred vertically so shorter tiles in a row do
+   not show an empty band at the bottom */
+.featured-jumbotron a.product-tile {
+  align-content: center;
+  column-gap: 0.8rem;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  padding: 0.9rem 1rem calc(0.9rem + 3px);
+  row-gap: 0.2rem;
+}
+
+.featured-jumbotron .product-tile .fa-solid {
+  font-size: 1.8rem;
+  grid-row: span 2;
+  margin: 0.1rem 0 0;
+  text-align: center;
+}
+
+.featured-jumbotron .product-tile .product-name {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.featured-jumbotron .product-tile .product-desc {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+/* Phones: one column */
+@media (max-width: 599px) {
+  .featured-jumbotron .product-tiles {
+    grid-template-columns: 1fr;
   }
 }
 
-@keyframes custom-jumbotron-end-link-overlay-animation {
-  0% {
-    color: #000;
-    min-height: 100%;
-  }
-  to {
-    color: var(--text-on-dark);
-    min-height: 150%;
-  }
+/* "Eclipse 4diac provides": bold, orange and white like the headline */
+.featured-jumbotron .custom-jumbotron-end-lead-text {
+  color: var(--4diac-orange);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 0 16px var(--4diac-blue), 0 0 16px var(--4diac-blue);
+}
+
+.featured-jumbotron .custom-jumbotron-end-lead-text .white {
+  color: #fff;
+  display: block;
+  white-space: nowrap;
 }
 
 /* Story section */
 .featured-story-jumbotron-content-title {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 /* ==========================================================================
@@ -193,35 +241,28 @@
    ========================================================================== */
 @media (min-width: 992px) {
   .featured-jumbotron {
-    .featured-jumbotron-end {
-      margin-top: var(--space-lg);
-    }
-
     .featured-jumbotron-end-custom {
+      align-items: center;
       flex-direction: row;
-      margin-top: var(--space-sm);
+      gap: var(--space-md);
+      margin: 0;
 
       .custom-jumbotron-end-lead-text {
+        flex-shrink: 0;
         font-size: var(--text-2xl);
-        font-weight: 300;
-        max-width: 16%;
-        padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+        padding: 0;
         text-align: right;
       }
 
-      .custom-jumbotron-end-link-group {
-        align-items: stretch;
-        flex-direction: row;
-        margin: unset;
-        width: 100%;
+      /* Five in a row only where there is room for icon and text side
+         by side; on small desktops they wrap (3 + 2) */
+      .product-tiles {
+        grid-template-columns: repeat(3, 1fr);
+      }
 
-        & a {
-          align-items: center;
-          display: inline-flex;
-          font-size: var(--text-2xl);
-          justify-content: center;
-          padding: 0;
-          position: relative;
+      @media (min-width: 1200px) {
+        .product-tiles {
+          grid-template-columns: repeat(5, 1fr);
         }
       }
     }
@@ -232,4 +273,114 @@
       margin-bottom: 0;
     }
   }
+}
+
+/* --------------------------------------------------------------------------
+   Latest News (4diac_main_news_cards shortcode)
+   Cards are Neptune's .news-container .block-summary-item; only the grid and
+   the 4diac colours are added here.
+   -------------------------------------------------------------------------- */
+.news-cards-row {
+  margin: var(--space-lg) 0;
+}
+
+.news-cards-grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .news-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .news-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* "Latest News" heading links to the news overview */
+.news-cards-heading a {
+  align-items: center;
+  color: var(--heading);
+  display: inline-flex;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.news-cards-heading a .fa-solid {
+  color: var(--4diac-orange);
+  font-size: 0.7em;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.news-cards-heading a:is(:hover, :focus-visible) {
+  color: var(--4diac-orange-dark);
+}
+
+.news-cards-heading a:is(:hover, :focus-visible) .fa-solid {
+  opacity: 1;
+  transform: none;
+}
+
+.news-container .news-card {
+  background-color: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange-soft);
+}
+
+.news-container .news-card:hover {
+  border-color: var(--4diac-orange);
+}
+
+.news-card-title {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+}
+
+.news-card-date {
+  color: var(--4diac-gray-dark-mid);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.news-card-excerpt p {
+  margin: 0;
+}
+
+/* Limit excerpts so one long post does not stretch the whole row */
+@media (min-width: 1200px) {
+  .news-card-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 10;
+    line-clamp: 10;
+    overflow: hidden;
+  }
+}
+
+/* Buttons below the cards, right-aligned */
+.news-cards-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+.news-cards-actions .fa,
+.news-cards-actions .fa-solid {
+  margin: 0 0.3rem;
+}
+
+/* Kind pill (Weekly / Release / Announcement) above the news card title */
+.news-card .news-kind {
+  align-self: flex-start;
+  margin-bottom: var(--space-xs);
 }

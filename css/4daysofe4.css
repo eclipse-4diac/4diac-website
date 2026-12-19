@@ -1,10 +1,3 @@
-.header-default-bg-img .featured-jumbotron {
-    background-image: url('/4diac/img/4dayse4.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-
-
 .eclipsefdn-user-bios-picture img {
     max-width: 200px; 
     width: 100%;      
@@ -14,60 +7,416 @@
 }
 
 
-.eclipsefdn-sponsors-heading .sponsor-level-heading {
-    font-size: 20px;
-    text-align: center;
-    margin-top: 16px;
-    margin-bottom: 8px;
+/* --------------------------------------------------------------------------
+   Sponsors (4d4d/sponsors shortcode): one card per tier, logos centred
+   -------------------------------------------------------------------------- */
+.sponsor-section {
+  border-top: 1px solid var(--4diac-gray-pale);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
 }
 
-.eclipsefdn-sponsors-content .sponsor-logo {
-    padding: 10px 20px;
+.sponsor-section h2 {
+  margin-top: 0;
 }
 
-.winterschool-sponsor-footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--4diac-blue-pale);
-    text-align: center;
+/* Tiers side by side and sized by rank: gold widest with the biggest logos,
+   silver and bronze smaller (--tier-grow: share of the row, --logo-height:
+   maximum logo height, --logo-scale: factor on the logo width from the
+   data). Cards keep their own height and wrap on narrow screens. */
+.sponsor-tiers {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: var(--space-sm) 0 var(--space-md);
 }
 
-.winterschool-sponsor-footer h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
+.sponsor-tier {
+  flex: var(--tier-grow, 1) 1 var(--tier-basis, 24rem);
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  border-top: 4px solid var(--tier, var(--4diac-blue-pale));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
 }
 
-.winterschool-sponsor-groups {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px 30px;
+.sponsor-tier-gold   { --tier: #d4a017; --tier-text: #8a6500; --tier-grow: 2; --tier-basis: 28rem; --logo-height: 7rem; --logo-scale: 1; }
+.sponsor-tier-silver { --tier: #a7b0bc; --tier-text: var(--4diac-gray-dark-mid); --tier-grow: 1; --tier-basis: 20rem; --logo-height: 4.5rem; --logo-scale: 0.65; }
+.sponsor-tier-bronze { --tier: #b87333; --tier-text: #7a4a1f; --tier-grow: 1; --tier-basis: 16rem; --logo-height: 3.5rem; --logo-scale: 0.5; }
+
+/* Smaller tiers also get a more compact card */
+.sponsor-tier-silver,
+.sponsor-tier-bronze {
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm) var(--space-sm);
 }
 
-.winterschool-sponsor-group {
-    flex: 1 1 180px;
+.sponsor-tier-label {
+  color: var(--tier-text, var(--4diac-blue-medium-1));
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.winterschool-sponsor-group h3 {
-    font-size: 16px;
-    color: var(--4diac-blue-medium-1);
-    margin-top: 0;
-    margin-bottom: 15px;
+/* Logos centred horizontally and vertically in the card */
+.sponsor-logos {
+  align-content: center;
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
+  justify-content: center;
+  min-height: calc(var(--logo-height, 7rem) + 1rem);
+  width: 100%;
 }
 
-.winterschool-sponsor-logos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+.sponsor-logos img {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-height: var(--logo-height, 7rem);
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.winterschool-sponsor-logos img {
-    max-width: 100%;
-    height: auto;
+.sponsor-logos a {
+  align-items: center;
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  transition: opacity 0.15s ease;
 }
 
-.winterschool-sponsor-footer-link {
-    margin-top: 20px;
+.sponsor-logos a:is(:hover, :focus-visible) {
+  opacity: 0.8;
+}
+
+.sponsor-section-link {
+  text-align: center;
+}
+
+main .sponsor-section-link a:not(.btn) {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sponsor-section-link .fa-solid {
+  margin-left: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Agenda (4d4d/agenda shortcode): legend, one collapsible section per day,
+   one row per session coloured by its type
+   -------------------------------------------------------------------------- */
+:is(main, #main-content) ul.agenda-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: 0;
+}
+
+:is(main, #main-content) ul.agenda-legend > li:nth-child(n) {
+  align-items: center;
+  color: var(--text-muted);
+  display: inline-flex;
+  font-size: 1.3rem;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.agenda-dot {
+  background: var(--type-color, var(--4diac-gray-light));
+  border: 1px solid rgba(0, 26, 63, 0.15);
+  border-radius: 50%;
+  display: inline-block;
+  height: 1.2rem;
+  width: 1.2rem;
+}
+
+.agenda-days {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: 0 0 var(--space-lg);
+  overflow: hidden;
+}
+
+.agenda-day + .agenda-day {
+  border-top: 1px solid var(--4diac-gray-pale);
+}
+
+.agenda-day > summary {
+  align-items: center;
+  background: var(--bg-muted);
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 1rem 1.5rem;
+  transition: background-color 0.15s ease;
+}
+
+.agenda-day > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron, pointing down when open (as on the Download and Weekly pages) */
+.agenda-day > summary::before {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--4diac-blue-medium-2);
+  content: "";
+  flex-shrink: 0;
+  height: 0.7rem;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  width: 0.7rem;
+}
+
+.agenda-day[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.agenda-day > summary:hover,
+.agenda-day[open] > summary {
+  background: var(--4diac-orange-tint);
+}
+
+.agenda-day > summary:hover::before,
+.agenda-day[open] > summary::before {
+  color: var(--4diac-orange-dark);
+}
+
+.agenda-day > summary:focus-visible {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: -3px;
+}
+
+.agenda-day-title {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.agenda-day-count {
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 999px;
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+}
+
+:is(main, #main-content) ol.agenda-sessions {
+  border-top: 1px solid var(--4diac-orange-soft);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-xs) 0;
+}
+
+:is(main, #main-content) ol.agenda-sessions > li:nth-child(n) {
+  align-items: start;
+  border-left: 4px solid var(--type-color, var(--4diac-gray-light));
+  display: grid;
+  gap: 0.4rem var(--space-md);
+  grid-template-columns: 11rem 1fr auto;
+  margin: 0.4rem 1.5rem;
+  padding: 0.6rem 0 0.6rem var(--space-sm);
+}
+
+/* Breaks and social events: lighter rows */
+:is(main, #main-content) ol.agenda-sessions > li.agenda-type-social {
+  background: var(--bg-muted);
+  border-radius: 0 4px 4px 0;
+  color: var(--text);
+}
+
+.agenda-time {
+  color: var(--4diac-blue-medium-1);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.agenda-main p {
+  margin: 0;
+}
+
+.agenda-title {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.agenda-type-social .agenda-title {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.agenda-meta {
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.3rem;
+  gap: 0 0.6rem;
+  margin-top: 0.2rem;
+}
+
+.agenda-presenter + .agenda-org::before {
+  color: var(--4diac-gray-light);
+  content: "·";
+  margin-right: 0.6rem;
+}
+
+.agenda-type {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 999px;
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+}
+
+.agenda-type::before {
+  background: var(--type-color);
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  width: 0.8rem;
+}
+
+/* "Abstract" link, opens the modal */
+main a.agenda-abstract-link:not(.btn) {
+  align-items: center;
+  color: var(--4diac-orange-dark);
+  display: inline-flex;
+  font-size: 1.3rem;
+  font-weight: 600;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  text-decoration: none;
+}
+
+main a.agenda-abstract-link:not(.btn):is(:hover, :focus-visible) {
+  color: var(--4diac-orange-ultra-dark);
+  text-decoration: underline;
+}
+
+/* Session modal (theme bootstrap/modal) in the 4diac design */
+#eclipsefdn-modal-event-session .modal-content {
+  border: 0;
+  border-radius: 6px;
+  border-top: 4px solid var(--4diac-orange);
+  box-shadow: 0 12px 32px rgba(0, 26, 63, 0.3);
+}
+
+#eclipsefdn-modal-event-session .modal-header {
+  border-bottom: 1px solid var(--4diac-gray-pale);
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+}
+
+#eclipsefdn-modal-event-session .modal-title {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+#eclipsefdn-modal-event-session .modal-body {
+  color: var(--text-muted);
+  line-height: 1.6;
+  padding: var(--space-md);
+}
+
+#eclipsefdn-modal-event-session .modal-body h3 {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  margin: 0 0 var(--space-xs);
+}
+
+#eclipsefdn-modal-event-session .modal-footer {
+  border-top: 1px solid var(--4diac-gray-pale);
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.3rem;
+  text-align: left;
+}
+
+#eclipsefdn-modal-event-session .close {
+  color: var(--4diac-blue);
+  opacity: 0.6;
+}
+
+#eclipsefdn-modal-event-session .close:is(:hover, :focus-visible) {
+  color: var(--4diac-orange-dark);
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  :is(main, #main-content) ol.agenda-sessions > li:nth-child(n) {
+    grid-template-columns: 1fr;
+    margin: 0.4rem var(--space-sm);
+  }
+
+  .agenda-type {
+    justify-self: start;
+  }
+}
+
+/* Presenter and time that Neptune's script prepends to the session modal
+   (<div class="alert alert-warning"> with #modal-presenter and #modal-time):
+   a flat info row instead of Neptune's gradient alert */
+#eclipsefdn-modal-event-session .modal-body .alert {
+  background: var(--4diac-orange-tint);
+  border: 1px solid var(--4diac-orange-soft);
+  border-left: 4px solid var(--4diac-orange);
+  border-radius: 6px;
+  color: var(--text-muted);
+  display: block;
+  filter: none;
+  margin: 0 0 var(--space-md);
+  padding: var(--space-xs) var(--space-sm);
+}
+
+#eclipsefdn-modal-event-session .modal-body .alert p {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem var(--space-sm);
+  margin: 0;
+}
+
+/* Presenter and time on one line, the <br> between them is not needed */
+#eclipsefdn-modal-event-session .modal-body .alert br {
+  display: none;
+}
+
+#modal-presenter {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+#modal-time {
+  color: var(--4diac-blue-medium-1);
+  font-variant-numeric: tabular-nums;
+}
+
+#modal-time::before {
+  color: var(--4diac-orange);
+  content: "\f017";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 400;
+  margin-right: 0.4rem;
 }

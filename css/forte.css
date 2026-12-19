@@ -1,6 +1,5 @@
-.header-default-bg-img .featured-jumbotron {
-    background-image: url('/4diac/img/4diac-forte-bg.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
+.featured-jumbotron {
+  /* Illustration over the common wave background (4diac_adjustments.css) */
+  --jumbotron-illustration: url('/4diac/img/illustrations/4diac-forte.png');
+}
 

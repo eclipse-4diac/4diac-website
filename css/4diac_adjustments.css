@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    4diac Global CSS Adjustments
-   Overrides for Eclipse Astro theme
+   Overrides for the Eclipse Neptune theme
 
    Breakpoints (mobile-first):
    - 768px:  Tablet
@@ -11,51 +11,19 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Base Typography & Colors
+   Links
    -------------------------------------------------------------------------- */
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: Roboto, Libre Franklin, Helvetica Neue, Helvetica, Arial,
-    sans-serif;
-  font-size: var(--text-base);
-  line-height: 1.42857143;
-}
-
-a {
-  color: var(--link);
-  text-decoration: none;
-}
-
-a:focus,
-a:hover,
-a:visited:hover {
-  color: var(--4diac-orange);
-  text-decoration: none; 
-}
-
-a:visited {
+/* Text links only. Buttons, block links (news cards, news list items),
+   the sidebar and the breadcrumbs bring their own colours; these rules are
+   more specific than Neptune's and would recolour them (e.g. only visited
+   sidebar links turned blue). */
+main a:not(.btn, .block-summary-item, .media-link, .sidebar *, .breadcrumb *),
+main a:not(.btn, .block-summary-item, .media-link, .sidebar *, .breadcrumb *):visited {
   color: var(--link);
 }
 
-
-
-.h1,
-.h2,
-.h3,
-.h4,
-.h5,
-.h6,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--heading);
-  font-family: inherit;
-  font-weight: 300;
-  line-height: 1.1;
+main a:not(.btn, .block-summary-item, .media-link, .sidebar *, .breadcrumb *):is(:focus, :hover) {
+  color: var(--4diac-orange-dark);
 }
 
 /* --------------------------------------------------------------------------
@@ -63,25 +31,27 @@ h6 {
    -------------------------------------------------------------------------- */
 
 /* Basic list layout */
-:is(main, #main-content) :is(ul, ol) {
+/* The sidebar and the jumbotron are inside <main> but style their own
+   lists (e.g. the button row), so they are excluded. */
+:is(main, #main-content) :is(ul, ol):not(.sidebar *, .featured-jumbotron *, .breadcrumb, .breadcrumb *) {
   padding-left: 1.8em;
   margin-top: 0.4em;
   margin-bottom: 1em;
 }
 
 /* Small separation between siblings */
-:is(main, #main-content) :is(ul, ol) > li + li {
+:is(main, #main-content) :is(ul, ol):not(.sidebar *, .featured-jumbotron *, .breadcrumb, .breadcrumb *) > li + li {
   margin-top: 0.2em;
 }
 
 /* Nested lists belong close to their parent */
-:is(main, #main-content) li > :is(ul, ol, .ulist, .olist) {
+:is(main, #main-content) li:not(.sidebar *, .featured-jumbotron *, .breadcrumb, .breadcrumb *) > :is(ul, ol, .ulist, .olist) {
   margin-top: 0.15em;
   margin-bottom: 0;
 }
 
 /* Separate complete groups from the next sibling */
-:is(main, #main-content) li:has(
+:is(main, #main-content) li:not(.sidebar *, .featured-jumbotron *, .breadcrumb, .breadcrumb *):has(
   > :is(ul, ol, .ulist, .olist)
 ) + li {
   margin-top: 0.8em;
@@ -97,130 +67,170 @@ h6 {
 /* --------------------------------------------------------------------------
    Buttons
    -------------------------------------------------------------------------- */
-.btn-primary {
-  background-color: var(--4diac-orange);
+/* Neptune paints hover/active with an Eclipse-orange gradient
+   (background-image), so the "background" shorthand is needed to replace it.
+   .btn.btn-primary matches the specificity of Neptune's state rules. */
+.btn.btn-primary {
+  background: var(--4diac-orange);
   border-color: var(--4diac-orange);
   color: var(--text-on-dark);
 }
 
-.btn-primary:hover {
-  background-color: var(--4diac-orange-dark);
+.btn.btn-primary:is(:hover, :focus, :active, .active) {
+  background: var(--4diac-orange-dark);
   border-color: var(--4diac-orange-dark);
+  box-shadow: none;
+  color: var(--text-on-dark);
+}
+
+/* Outline button (e.g. "Download" in the header) */
+.btn.btn-outline-primary {
+  background: transparent;
+  border-color: var(--4diac-orange);
+  color: var(--4diac-orange-dark);
+}
+
+.btn.btn-outline-primary:is(:hover, :focus, :active, .active) {
+  background: var(--4diac-orange);
+  border-color: var(--4diac-orange);
+  box-shadow: none;
   color: var(--text-on-dark);
 }
 
 /* --------------------------------------------------------------------------
-   Header & Navigation
+   Header (white navigation bar)
+   Neptune only styles the dark variant; these icons are white by default.
    -------------------------------------------------------------------------- */
-.header-wrapper .nav-link-active:after,
-.header-wrapper .nav-link-active:before {
-  animation-duration: 0.2s;
-  animation-name: header-fade-in;
-  background-color: var(--4diac-orange);
-  content: "";
-  display: inline-block;
-  position: absolute;
-  z-index: 1000;
+.navigation-bar {
+  background-color: #fff;
+  border-bottom: 1px solid var(--4diac-gray-pale);
 }
 
-.header-navbar-nav {
-  margin-right: 1rem;
+.navigation-bar .navigation-bar-nav a,
+.navigation-bar .navigation-bar-nav .btn-link,
+.navigation-bar .navigation-bar-controls a.dropdown-toggle,
+.navigation-bar .mobile-menu-toggle {
+  color: var(--4diac-blue);
 }
 
-.header-navbar-end {
-  margin-left: auto;
-  flex-shrink: 0;
-}
-
-.header-navbar-end-download-btn {
+/* Keep each menu item on one line ("Eclipse 4diac" used to wrap) */
+.navigation-bar .navigation-bar-nav a,
+.navigation-bar .navigation-bar-nav .btn-link {
   white-space: nowrap;
 }
 
-/* Tablet+ header layout */
-@media (min-width: 768px) {
-  .header-wrapper .header-navbar-nav {
-    align-items: stretch;
-    display: flex;
+/* The logo must not be squeezed away by the menu */
+.navigation-bar .navigation-bar-left {
+  flex-shrink: 0;
+}
+
+/* Neptune's 4rem/3rem gaps are sized for shorter menus */
+.navigation-bar .navigation-bar-inner {
+  gap: 2rem;
+}
+
+.navigation-bar .navigation-bar-nav ul:not(.dropdown-menu) {
+  gap: 1rem;
+}
+
+/* Small desktops: Neptune's spacing is too wide for logo + 6 items + CTA */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navigation-bar .navigation-bar-inner,
+  .navigation-bar .navigation-bar-right {
+    gap: 1.5rem;
   }
 
-  .header-wrapper .header-navbar-nav-links {
-    display: flex;
+  .navigation-bar .navigation-bar-nav ul:not(.dropdown-menu) {
+    gap: 0;
   }
 
-  .header-wrapper .header-navbar-nav-links > * {
-    margin-right: 1rem;
-  }
-
-  .header-wrapper .header-navbar-end-download-btn {
-    display: inline-block;
-    font-weight: 700;
-  }
-
-  .header-wrapper .mobile-menu-btn {
-    display: none;
+  .navigation-bar .navigation-bar-nav a,
+  .navigation-bar .navigation-bar-nav .btn-link {
+    padding: 1rem 0.8rem;
   }
 }
 
-/* Desktop logo sizing */
-@media (min-width: 992px) {
-  .header-navbar-brand .logo-wrapper img {
-    max-height: 60px;
-    width: auto;
-    height: auto;
-  }
+.navigation-bar .navigation-bar-nav a:hover,
+.navigation-bar .navigation-bar-nav .btn-link:hover,
+.navigation-bar .navigation-bar-nav .btn-link[aria-expanded=true],
+.navigation-bar .navigation-bar-controls a.dropdown-toggle:hover,
+.navigation-bar .mobile-menu-toggle:hover {
+  color: var(--4diac-orange-dark);
+  text-decoration-color: var(--4diac-orange-dark);
 }
 
 /* --------------------------------------------------------------------------
    Jumbotron / Featured Banner
+   Every page shares the 4diac blue gradient, with the animated function
+   block network on top (static/js/fbn-banner.js). A page can add an
+   illustration by setting --jumbotron-illustration in its own CSS, e.g.
+     .featured-jumbotron { --jumbotron-illustration: url('/4diac/img/illustrations/4diac-ide.png'); }
+   The illustrations are 1800x889 with the artwork in the top right corner.
    -------------------------------------------------------------------------- */
-.featured-jumbotron {
+.featured-jumbotron.featured-jumbotron-4diac {
   background-color: var(--4diac-blue);
-  color: var(--4diac-orange);
-  margin-bottom: 0;
-  padding-top: var(--space-xl);
-  text-align: left;
+  background-image: var(--jumbotron-illustration, none),
+    linear-gradient(90deg, #001a3f 0%, #012269 45%, #334e87 100%);
+  background-position: top right, center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+  position: relative;
+  isolation: isolate;
+  /* Above the following content, so the product tile hover overlays on the
+     homepage can extend over the news cards. */
+  z-index: 1;
 }
 
-.header-default-bg-img .featured-jumbotron:before {
-  background: linear-gradient(0deg, var(--4diac-blue) 20%, transparent);
-  content: "";
+/* Animated function block network (static/js/fbn-banner.js): the canvas
+   lies behind the content and below the bottom fade. Without JavaScript
+   the header shows just the gradient (and the page illustration). */
+.featured-jumbotron-4diac .fbn-canvas {
   height: 100%;
-  left: 0;
+  inset: 0;
+  pointer-events: none;
   position: absolute;
-  top: 0;
   width: 100%;
+  z-index: -2;
+}
+
+/* The jumbotron content sits in .container > .col-xs-24 without a .row, so
+   the column padding came on top of the container's and the headline was
+   15px further in than the logo and the page content. Align them. */
+.featured-jumbotron > .container > [class*="col-"] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Fade the background image into 4diac blue at the bottom */
+.featured-jumbotron-4diac:before {
+  background: linear-gradient(0deg, var(--4diac-blue) 15%, transparent);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
 }
 
 .featured-jumbotron .featured-jumbotron-headline,
 .featured-jumbotron .featured-jumbotron-subtitle,
 .featured-jumbotron .featured-jumbotron-tagline {
-  text-shadow: 0 0 16px var(--4diac-blue), 0 0 16px var(--4diac-blue),
-    0 0 16px var(--4diac-blue), 0 0 16px var(--4diac-blue);
+  text-shadow: 0 0 16px var(--4diac-blue), 0 0 16px var(--4diac-blue);
 }
 
-.featured-jumbotron .featured-jumbotron-headline,
-.featured-jumbotron .h1,
-.featured-jumbotron h1 {
+.featured-jumbotron .featured-jumbotron-headline {
   color: var(--4diac-orange);
-  font-size: var(--text-4xl);
-  font-weight: 400;
-  letter-spacing: normal;
-  margin-bottom: var(--space-sm);
 }
 
-.featured-jumbotron .featured-jumbotron-subtitle {
-  font-size: var(--text-xl);
-  font-weight: 400;
-  margin-bottom: var(--space-lg);
+.featured-jumbotron .featured-jumbotron-headline .white,
+.featured-jumbotron .featured-jumbotron-subtitle .white,
+.featured-jumbotron .featured-jumbotron-tagline .white {
+  color: #fff;
+  font-size: 1.1em;
 }
 
-.featured-jumbotron .featured-jumbotron-tagline,
-.featured-jumbotron .featured-jumbotron-tagline p {
-  font-size: var(--text-3xl);
-}
-
-.featured-jumbotron .featured-jumbotron-links {
-  margin-bottom: var(--space-xl);
+.featured-jumbotron .featured-jumbotron-tagline {
+  color: var(--4diac-orange);
+  font-size: 1.4em;
+  font-weight: bold;
 }
 
 /* --------------------------------------------------------------------------
@@ -282,7 +292,7 @@ h6 {
 
   margin-top: calc(-1 * var(--space-xs));
   margin-bottom: var(--space-md);
-  
+
   border-bottom: 1px solid var(--4diac-gray-pale);
   padding-bottom: var(--space-xs);
 }
@@ -295,90 +305,10 @@ h6 {
 }
 
 /* --------------------------------------------------------------------------
-   Menu Heading Decorations
-   -------------------------------------------------------------------------- */
-.menu-heading:before {
-  background-color: var(--4diac-blue-medium-1);
-  border-radius: 50%;
-  bottom: -0.5rem;
-  content: "";
-  display: inline-block;
-  height: 1rem;
-  left: 0;
-  position: absolute;
-  width: 1rem;
-}
-
-.menu-heading:after {
-  background-color: var(--4diac-blue-medium-1);
-  content: "";
-  display: block;
-  height: 1px;
-  margin-left: auto;
-  margin-top: 1.25rem;
-  width: 100%;
-}
-
-/* --------------------------------------------------------------------------
-   Footer
-   -------------------------------------------------------------------------- */
-#footer {
-  color: var(--heading);
-}
-
-/* --------------------------------------------------------------------------
    Mobile Layout (max-width: 991px)
    Responsive adjustments for mobile devices
    -------------------------------------------------------------------------- */
 @media (max-width: 991px) {
-  body {
-    overflow-x: hidden;
-  }
-
-  .header-navbar {
-    overflow: hidden;
-    max-height: none;
-  }
-  .header-navbar-brand {
-    margin-right: 5px;
-    overflow: visible;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    height: 60px;
-  }
-
-  .header-navbar-brand .logo-wrapper {
-    display: flex;
-    align-items: center;
-    height: 100%;
-  }
-
-  .header-navbar-brand .logo-wrapper img {
-    max-height: 50px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-  }
-
-  .header-navbar-nav {
-    overflow-x: hidden;
-    overflow-y: auto;
-    max-height: calc(100vh - 80px);
-  }
-
-  .header-navbar-end {
-    width: 100%;
-    padding: 0.5rem 0;
-    overflow: visible;
-  }
-
-  .header-navbar-end .btn {
-    width: 100%;
-    white-space: nowrap;
-    overflow: visible;
-  }
-
   .card-container.col-xs-24.col-sm-6,
   .card-container.col-xs-24.col-sm-5 {
     max-width: 100%;
@@ -386,21 +316,17 @@ h6 {
     padding-right: var(--container-padding-lg);
   }
 
-  .featured-jumbotron .featured-story-jumbotron {
-    margin-bottom: var(--space-lg);
-  }
-
   .featured-jumbotron .featured-jumbotron-end-custom {
     max-width: 100%;
-    padding: 0 var(--container-padding);
-    margin-top: var(--space-lg);
+    padding: 0;
+    margin: 0;
   }
 
   .featured-jumbotron
     .featured-jumbotron-end-custom
     .custom-jumbotron-end-lead-text {
-    margin-bottom: var(--space-sm);
-    padding: var(--space-sm) 0;
+    margin-bottom: 0;
+    padding: 0;
     text-align: center;
     width: 100%;
     order: 1;
@@ -410,104 +336,2012 @@ h6 {
   .featured-jumbotron
     .featured-jumbotron-end-custom
     .custom-jumbotron-end-link-group {
-    margin-left: 0;
-    margin-right: 0;
-    margin-bottom: var(--space-lg);
+    margin: 0;
     width: 100%;
     order: 2;
-  }
-
-  .featured-jumbotron
-    .featured-jumbotron-end-custom
-    .custom-jumbotron-end-link-group
-    > a {
-    padding: var(--space-md) var(--space-sm);
-  }
-
-  .featured-jumbotron
-    .featured-jumbotron-end-custom
-    .custom-jumbotron-end-link-group
-    a:active
-    .link-overlay,
-  .featured-jumbotron
-    .featured-jumbotron-end-custom
-    .custom-jumbotron-end-link-group
-    a:focus
-    .link-overlay,
-  .featured-jumbotron
-    .featured-jumbotron-end-custom
-    .custom-jumbotron-end-link-group
-    a:hover
-    .link-overlay {
-    display: none !important;
   }
 }
 
 /* --------------------------------------------------------------------------
-   News Cards & Card Panels
+   Info cards (supportCards / relCards shortcodes)
+   Neptune's teaser box (.media-list .block-summary-item) in an equal-height
+   grid, tinted in 4diac orange, with an icon next to the title.
    -------------------------------------------------------------------------- */
-.news-cards-row {
-  /* Neutralize Bootstrap .row negative margins when not inside .container */
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: var(--container-padding);
-  padding-right: var(--container-padding);
+.info-cards {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin: var(--space-sm) 0 var(--space-lg);
 }
 
 @media (min-width: 1200px) {
-  .news-cards-row {
-    padding-left: var(--container-padding-lg);
-    padding-right: var(--container-padding-lg);
+  .info-cards {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Override .btn white-space: nowrap to allow button text wrapping */
-.news-cards-row .card-panel .btn {
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+.media-list .info-card,
+.media-list .info-card:hover {
+  background-color: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange-soft);
+  color: var(--text-muted);
 }
 
-.card-container .card-panel .panel-body {
-  padding: 0 1em 0;
+/* Only cards that are links themselves get the hover border */
+.media-list a.info-card:hover {
+  border-color: var(--4diac-orange);
 }
 
-.card-container .card-panel .panel-body p {
-  margin-top: 15px;
+.info-card-header {
+  align-items: center;
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.info-card-title {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin: 0;
+}
+
+.info-cards .info-card-glyph,
+.info-cards .info-card-glyph:visited {
+  align-items: center;
+  background-color: var(--4diac-blue-medium-1);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 2.4rem;
+  height: 48px;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+  width: 48px;
+}
+
+.info-cards a.info-card-glyph:is(:hover, :focus-visible) {
+  background-color: var(--4diac-blue);
+  color: #fff;
+}
+
+.info-card-body p {
+  margin: 0 0 var(--space-xs);
+}
+
+.info-card-body ul {
+  margin: 0 0 var(--space-xs);
+  padding-left: 1.2em;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   -------------------------------------------------------------------------- */
+/* Neptune's 3rem side padding leaves little room in the 6/24 column:
+   tighten it and let a single over-long word (e.g. "openPOWERLINK") wrap
+   instead of overflowing. */
+.sidebar .sidebar-menu a {
+  overflow-wrap: break-word;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Group headers: name on the left, arrow pinned right in one column and on
+   the first line, so long names wrap without pushing the arrow down. */
+.sidebar .menu-subgroup > a.dropdown-toggle {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.sidebar .menu-subgroup > a.dropdown-toggle:after {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+/* Pages with several top-level groups (e.g. Support): separate the groups,
+   as Neptune gives the last item of a group no bottom margin. */
+.sidebar .menu-group + .menu-group {
+  border-top: 1px solid var(--4diac-gray-pale);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+/* Current page (set in layouts/partials/sidebar.html) */
+.sidebar .sidebar-menu a.active,
+.sidebar .sidebar-menu a.active-parent {
+  color: var(--4diac-orange-dark);
+  font-weight: 600;
+}
+
+.sidebar .sidebar-menu a.active {
+  box-shadow: inset 3px 0 0 var(--4diac-orange);
+}
+
+.sidebar .sidebar-menu a:hover,
+.sidebar .sidebar-menu a:focus {
+  color: var(--4diac-orange-dark);
+}
+
+.sidebar .menu-subgroup ul {
+  margin-left: 1rem;
+}
+
+/* Two-column variant (e.g. the persona cards on the Contribute page):
+   compact cards, all rows the same height so the 2x2 grid looks even. */
+.info-cards.info-cards-2col {
+  gap: var(--space-sm);
+}
+
+.media-list .info-cards-2col .info-card {
+  margin: 0;
+  padding: 1.5rem 2rem;
+}
+
+/* Icon top-aligned with the title instead of vertically centred */
+.info-cards-2col .info-card-header {
+  align-items: flex-start;
+  margin-bottom: var(--space-xs);
+}
+
+.info-cards-2col .info-card-title {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.info-cards.info-cards-2col .info-card-glyph {
+  font-size: 1.8rem;
+  height: 36px;
+  width: 36px;
+}
+
+.info-cards-2col .info-card-body p {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .info-cards.info-cards-2col {
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Sidebar spacing on desktop: items sit close under their group header,
+   with more room before the next group. */
+@media (width >= 1200px) {
+  .sidebar .menu-group > .dropdown-toggle {
+    margin-bottom: 0.75rem;
+  }
+
+  .sidebar .menu-group li:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Open subgroups (e.g. in the docs): items close to the subgroup header,
+     more room before the next subgroup. Collapsed lists are hidden, so the
+     padding only shows when a subgroup is open. */
+  .sidebar .menu-subgroup ul {
+    padding-bottom: 1.25rem;
+    padding-top: 0.5rem;
+  }
+
+  .sidebar .menu-group + .menu-group {
+    margin-top: 2.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Callout (callout shortcode): muted box for side notes
+   -------------------------------------------------------------------------- */
+.callout {
+  background: var(--bg-muted);
+  border: 1px solid var(--4diac-gray-pale);
+  border-left: 4px solid var(--4diac-blue-medium-2);
+  border-radius: 6px;
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.callout p + p {
+  margin-top: var(--space-sm);
+}
+
+.callout strong {
+  color: var(--heading);
+}
+
+/* --------------------------------------------------------------------------
+   Page intro: "## Heading {.page-intro}" followed by a lead paragraph
+   (Contribute, Support)
+   -------------------------------------------------------------------------- */
+.page-intro {
+  margin-bottom: var(--space-xs);
+}
+
+.page-intro + p {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  margin-bottom: var(--space-lg);
+}
+
+/* Orange variant for notes and warnings */
+.callout.callout-note {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange-soft);
+  border-left-color: var(--4diac-orange);
+}
+
+/* --------------------------------------------------------------------------
+   Markdown layout blocks (block shortcode)
+   -------------------------------------------------------------------------- */
+
+/* Two-column "situation -> channel" table */
+.channel-guide table {
+  border: 1px solid var(--4diac-gray-pale);
+  border-collapse: separate;
+  border-radius: 6px;
+  border-spacing: 0;
+  margin: var(--space-sm) 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.channel-guide th {
+  background: var(--bg-muted);
+  color: var(--heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  padding: 0.8rem 1.5rem;
+  text-transform: uppercase;
+}
+
+.channel-guide td {
+  border-top: 1px solid var(--4diac-gray-pale);
+  padding: 1rem 1.5rem;
+  vertical-align: middle;
+}
+
+.channel-guide td strong {
+  color: var(--heading);
+}
+
+.channel-guide td:last-child {
+  white-space: nowrap;
+  width: 1%;
+}
+
+.channel-guide td:last-child a {
+  font-weight: 600;
+}
+
+.channel-guide td:last-child::before {
+  color: var(--4diac-orange);
+  content: "→ ";
+}
+
+@media (max-width: 767px) {
+  .channel-guide thead {
+    display: none;
+  }
+
+  .channel-guide :is(table, tbody, tr, td) {
+    display: block;
+    width: auto;
+  }
+
+  .channel-guide td:last-child {
+    border-top: 0;
+    padding-top: 0;
+    white-space: normal;
+  }
+}
+
+/* Lists with check marks instead of bullets */
+:is(main, #main-content) .checklist ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.checklist li {
+  padding-left: 2.4rem;
+  position: relative;
+}
+
+.checklist li::before {
+  color: var(--4diac-lime-dark);
+  content: "\f00c";
+  font-family: "FontAwesome", "Font Awesome 6 Free";
+  font-weight: 900;
+  left: 0;
+  position: absolute;
+}
+
+/* A list of links shown as a row of outline buttons */
+:is(main, #main-content) .link-buttons ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  list-style: none;
+  padding-left: 0;
+}
+
+:is(main, #main-content) .link-buttons ul > li + li {
+  margin-top: 0;
+}
+
+main .link-buttons a:not(.btn) {
+  border: 1px solid var(--4diac-blue-pale);
+  border-radius: 999px;
+  display: inline-block;
+  font-weight: 500;
+  padding: 0.5rem 1.4rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+main .link-buttons a:not(.btn):is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+}
+
+/* Bullet list of "**Title:** description" items in two light columns
+   (no boxes, so it does not compete with the cards that follow) */
+:is(main, #main-content) .service-grid ul {
+  display: grid;
+  gap: var(--space-sm) var(--space-lg);
+  grid-template-columns: 1fr;
+  list-style: none;
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  :is(main, #main-content) .service-grid ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+:is(main, #main-content) .service-grid ul > li:nth-child(n) {
+  border-left: 3px solid var(--4diac-orange-soft);
+  margin-top: 0;
+  padding: 0.2rem 0 0.2rem var(--space-sm);
+}
+
+.service-grid li strong {
+  color: var(--heading);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+/* Card with a linked title (cardLink): the title link's overlay covers the
+   whole card, the links in the content are raised above it. */
+.media-list .info-card-stretched {
+  position: relative;
+  transition: border-color 0.15s ease;
+}
+
+.media-list .info-card-stretched:hover {
+  border-color: var(--4diac-orange);
+}
+
+main .info-card-title a.info-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.info-card-link::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.info-card-stretched:hover .info-card-title,
+.info-card-stretched:focus-within .info-card-title {
+  color: var(--4diac-orange-dark);
+}
+
+.info-card-link:focus-visible {
+  outline: none;
+}
+
+.info-card-stretched:has(.info-card-link:focus-visible) {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: 3px;
+}
+
+.info-card-stretched .info-card-body a {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep in-page anchor targets clear of the viewport edge */
+:is(main, #main-content) :is(h2, h3)[id] {
+  scroll-margin-top: var(--space-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Event highlight card (event_highlight shortcode, next meeting of
+   community_meetings) and the Virtual Community Meeting dates
+   -------------------------------------------------------------------------- */
+.event-highlight {
+  align-items: center;
+  background: var(--4diac-orange-tint);
+  border: 1px solid var(--4diac-orange-soft);
+  border-left: 4px solid var(--4diac-orange);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin: var(--space-md) 0 var(--space-lg);
+  padding: var(--space-md);
+}
+
+/* Calendar-sheet style date */
+.event-highlight-date {
+  background: #fff;
+  border: 1px solid var(--4diac-orange-soft);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  min-width: 7.2rem;
+  text-align: center;
+}
+
+.event-highlight-month {
+  background: var(--4diac-orange);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0;
+  text-transform: uppercase;
+}
+
+.event-highlight-day {
+  color: var(--heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.6rem 0.8rem 0.8rem;
+  white-space: nowrap;
+}
+
+.event-highlight-info {
+  flex: 1 1 20rem;
+}
+
+.event-highlight-info p {
+  margin: 0;
+}
+
+.event-highlight-text {
+  margin-top: var(--space-xs);
+}
+
+/* With a description: date at the top, buttons in their own row below */
+.event-highlight:has(.event-highlight-text) {
+  align-items: flex-start;
+}
+
+.event-highlight:has(.event-highlight-text) .event-highlight-actions {
+  flex-basis: 100%;
+}
+
+@media (min-width: 768px) {
+  .event-highlight:has(.event-highlight-text) .event-highlight-actions {
+    padding-left: calc(7.2rem + var(--space-md));
+  }
+}
+
+.event-highlight-label {
+  color: var(--4diac-orange-ultra-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.event-highlight-when {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.event-highlight-time {
+  color: var(--text-muted);
+}
+
+.event-highlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.event-highlight-actions .btn .fa {
+  margin-right: 0.4rem;
+}
+
+/* Numbered agenda as steps with round markers */
+:is(main, #main-content) .agenda-steps ol {
+  counter-reset: agenda;
+  list-style: none;
+  padding-left: 0;
+}
+
+:is(main, #main-content) .agenda-steps ol > li {
+  align-items: center;
+  counter-increment: agenda;
+  display: flex;
+  gap: var(--space-sm);
+}
+
+:is(main, #main-content) .agenda-steps ol > li + li {
+  margin-top: var(--space-xs);
+}
+
+.agenda-steps li::before {
+  align-items: center;
+  background: var(--4diac-blue-tint);
+  border: 1px solid var(--4diac-blue-pale);
+  border-radius: 50%;
+  color: var(--4diac-blue);
+  content: counter(agenda);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  height: 2.8rem;
+  justify-content: center;
+  width: 2.8rem;
+}
+
+/* Upcoming dates as tiles */
+:is(main, #main-content) ul.meeting-dates {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  list-style: none;
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: 0;
+}
+
+:is(main, #main-content) ul.meeting-dates > li.meeting-date {
+  background: var(--bg-muted);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: 0;
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: space-between;
+  padding: var(--space-sm);
+}
+
+.meeting-date time {
+  display: flex;
+  flex-direction: column;
+}
+
+.meeting-date time strong {
+  color: var(--heading);
+}
+
+.meeting-date time span {
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+:is(main, #main-content) ul.meeting-dates > li.meeting-date.is-next {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+}
+
+.meeting-tag {
+  background: var(--4diac-orange);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.7rem;
+  text-transform: uppercase;
+}
+
+.is-cancelled time {
+  text-decoration: line-through;
+}
+
+.is-cancelled .meeting-tag {
+  background: var(--4diac-gray);
+}
+
+/* Previous meetings, collapsed */
+.meeting-previous {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: var(--space-sm) 0 var(--space-lg);
+}
+
+.meeting-previous > summary {
+  background: var(--bg-muted);
+  color: var(--heading);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+}
+
+.meeting-previous[open] > summary {
+  border-bottom: 1px solid var(--4diac-gray-pale);
+}
+
+:is(main, #main-content) .meeting-previous ul {
+  columns: 2 18rem;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-sm) 1.5rem;
+}
+
+:is(main, #main-content) .meeting-previous ul > li {
+  break-inside: avoid;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0 0 0.4rem;
+}
+
+.meeting-previous li span:not(.meeting-tag) {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Events overview (events_overview shortcode)
+   -------------------------------------------------------------------------- */
+.event-groups {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin: var(--space-sm) 0 var(--space-lg);
+}
+
+@media (min-width: 992px) {
+  .event-groups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.event-group {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.event-group-title {
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--4diac-gray-pale);
+  color: var(--heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 0;
+  padding: 1rem 1.5rem;
+}
+
+:is(main, #main-content) .event-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:is(main, #main-content) .event-group ul > li:nth-child(n) {
+  margin: 0;
+}
+
+.event-group li + li {
+  border-top: 1px solid var(--4diac-gray-pale);
+}
+
+main .event-group li > a:not(.btn) {
+  align-items: center;
+  display: flex;
+  gap: var(--space-xs);
+  justify-content: space-between;
+  padding: 0.9rem 1.5rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+main .event-group li > a:not(.btn):is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+}
+
+/* Chevron */
+.event-group li > a::after {
+  border-right: 2px solid var(--4diac-blue-light);
+  border-top: 2px solid var(--4diac-blue-light);
+  content: "";
+  flex-shrink: 0;
+  height: 0.7rem;
+  transform: rotate(45deg);
+  width: 0.7rem;
+}
+
+.event-group li > a:hover::after {
+  border-color: var(--4diac-orange);
+}
+
+/* A single .event-group on its own (block shortcode) */
+.event-group:not(.event-groups *) {
+  margin: var(--space-sm) 0 var(--space-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Mega menu (layouts/partials/mega_menu.html): intro column on the left,
+   link groups on the right
+   -------------------------------------------------------------------------- */
+.mega-menu .menu {
+  border-top: 3px solid var(--4diac-orange);
+  box-shadow: 0 12px 24px rgba(0, 26, 63, 0.18);
+  padding: var(--space-lg) 0;
+}
+
+.mega-menu-layout {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: minmax(22rem, 1fr) 3fr;
+}
+
+.mega-menu-intro {
+  align-self: start;
+  background: var(--4diac-blue-tint);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.mega-menu .mega-menu-title {
+  color: var(--heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin: 0;
+}
+
+.mega-menu .mega-menu-description {
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.mega-menu .menu a.mega-menu-overview {
+  align-items: center;
+  align-self: flex-start;
+  background: var(--4diac-orange);
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 1.4rem;
+  font-weight: 700;
+  gap: 0.6rem;
+  margin-top: var(--space-xs);
+  padding: 0.6rem 1.4rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.mega-menu .menu a.mega-menu-overview:is(:hover, :focus-visible) {
+  background: var(--4diac-orange-dark);
+  color: #fff;
+}
+
+/* Link groups */
+.mega-menu .menu nav {
+  align-content: start;
+  gap: var(--space-md) var(--space-lg);
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+}
+
+.mega-menu .menu-heading-group {
+  border-bottom: 2px solid var(--4diac-orange-soft);
+  margin-bottom: var(--space-xs);
+  padding: 0 0 0.6rem 1rem;
+}
+
+.mega-menu .menu-heading,
+.mega-menu .menu-pre {
+  color: var(--4diac-orange-ultra-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mega-menu .menu li {
+  margin-bottom: 0.2rem;
+}
+
+.mega-menu .menu .submenu a {
+  align-items: center;
+  border-radius: 4px;
+  color: var(--4diac-blue);
+  display: flex;
+  font-size: 1.5rem;
+  font-weight: 500;
+  gap: 0.6rem;
+  justify-content: flex-start;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Arrow that slides in on hover */
+.mega-menu .menu .submenu a::after {
+  color: var(--4diac-orange);
+  content: "\2192";
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.mega-menu .menu .submenu a:is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  color: var(--4diac-orange-ultra-dark);
+}
+
+.mega-menu .menu .submenu a:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: none;
+}
+
+.mega-menu .external-icon {
+  font-size: 1.1rem;
+  opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   News kinds (partials/news-kind.html): Weekly, Release, Announcement
+   One colour per kind, used for the pills on the news lists, the homepage
+   cards and the posts, and for the accent of the year-list entries.
+   -------------------------------------------------------------------------- */
+.news-kind-weekly       { --kind: var(--4diac-blue-medium-2); --kind-text: var(--4diac-blue-medium-1); --kind-bg: var(--4diac-blue-tint); --kind-border: var(--4diac-blue-pale); }
+.news-kind-release      { --kind: var(--4diac-orange); --kind-text: var(--4diac-orange-ultra-dark); --kind-bg: var(--4diac-orange-tint); --kind-border: var(--4diac-orange-soft); }
+.news-kind-announcement { --kind: var(--4diac-lime-dark); --kind-text: var(--4diac-lime-ultra-dark); --kind-bg: var(--4diac-lime-tint); --kind-border: var(--4diac-lime-soft); }
+
+.news-kind {
+  align-items: center;
+  background: var(--kind-bg);
+  border: 1px solid var(--kind-border);
+  border-radius: 999px;
+  color: var(--kind-text);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  gap: 0.4rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 0.35rem 0.8rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.news-kind .fa-solid {
+  color: var(--kind);
+}
+
+/* --------------------------------------------------------------------------
+   News post (layouts/newsitem/single.html)
+   -------------------------------------------------------------------------- */
+.news-metadata {
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.news-metadata .news-kind {
+  margin-left: auto;
+}
+
+/* Summary from the front matter description, tinted by kind */
+.news-summary {
+  background: var(--4diac-gray-tint);
+  border: 1px solid var(--4diac-gray-pale);
+  border-left: 4px solid var(--4diac-blue-medium-2);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  margin: 0 0 var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.news-summary-weekly       { background: var(--4diac-blue-tint);   border-color: var(--4diac-blue-pale);   border-left-color: var(--4diac-blue-medium-2); }
+.news-summary-release      { background: var(--4diac-orange-tint); border-color: var(--4diac-orange-soft); border-left-color: var(--4diac-orange); }
+.news-summary-announcement { background: var(--4diac-lime-tint);   border-color: var(--4diac-lime-soft);   border-left-color: var(--4diac-lime-dark); }
+
+.news-summary p {
+  margin: 0;
+}
+
+.news-summary p + p {
+  margin-top: var(--space-xs);
+}
+
+.news-summary .news-summary-label {
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+/* Link to the New and Noteworthy page of a release */
+main a.news-release-notes {
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--4diac-orange-soft);
+  border-radius: 6px;
+  color: inherit;
+  display: flex;
+  gap: var(--space-sm);
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+main a.news-release-notes:is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+}
+
+.news-release-notes > .fa-file-lines {
+  color: var(--4diac-orange);
+  font-size: 2.4rem;
+}
+
+.news-release-notes > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.news-release-notes-label {
+  color: var(--4diac-orange-ultra-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.news-release-notes-title {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.news-release-notes > .fa-arrow-right {
+  color: var(--4diac-orange-dark);
+  transition: transform 0.15s ease;
+}
+
+.news-release-notes:hover > .fa-arrow-right {
+  transform: translateX(3px);
+}
+
+/* Section headings with an orange accent bar */
+.news-body h2 {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-2xl);
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-sm);
+}
+
+.news-body h2::before {
+  background: var(--4diac-orange);
+  border-radius: 2px;
+  content: "";
+  flex-shrink: 0;
+  height: 1.1em;
+  width: 4px;
+}
+
+/* Sub-headings must stay below the accented h2 (Neptune's h3 is larger) */
+.news-body h3 {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+/* "- **Title:** text" lists (e.g. release highlights) in two light columns
+   with an orange bar, like the services on the Support page */
+:is(main, #main-content) .news-body:not(.weekly-body) > ul:has(> li > strong:first-child) {
+  display: grid;
+  gap: var(--space-sm) var(--space-lg);
+  grid-template-columns: 1fr;
+  list-style: none;
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  :is(main, #main-content) .news-body:not(.weekly-body) > ul:has(> li > strong:first-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+:is(main, #main-content) .news-body:not(.weekly-body) > ul:has(> li > strong:first-child) > li:nth-child(n) {
+  border-left: 3px solid var(--4diac-orange-soft);
+  margin-top: 0;
+  padding: 0.2rem 0 0.2rem var(--space-sm);
+}
+
+.news-body:not(.weekly-body) > ul > li > strong:first-child {
+  color: var(--heading);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.news-signoff {
+  color: var(--text-muted);
+  margin-top: var(--space-md);
+}
+
+/* Previous / next post of the same kind */
+.news-nav {
+  border-top: 1px solid var(--4diac-gray-pale);
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+main .news-nav a:not(.btn) {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+main .news-nav a:not(.btn):is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+}
+
+.news-nav-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.news-nav-dir {
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.news-nav-prev .news-nav-dir::before {
+  content: "← ";
+}
+
+.news-nav-next .news-nav-dir::after {
+  content: " →";
+}
+
+.news-nav-title {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Eclipse 4diac Weekly: each "- **Topic**" item becomes a card, the cards
+   flow in two columns
+   -------------------------------------------------------------------------- */
+:is(main, #main-content) .weekly-body > ul {
+  column-gap: var(--space-md);
+  columns: 2 30rem;
+  list-style: none;
+  margin: 0 0 var(--space-md);
+  padding: 0;
+}
+
+:is(main, #main-content) .weekly-body > ul > li:nth-child(n) {
+  background: var(--bg-muted);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  break-inside: avoid;
+  display: inline-block;
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  width: 100%;
+}
+
+/* Topic title (tight lists: <strong>, loose lists: <p><strong>) */
+.weekly-body > ul > li > strong:first-child,
+.weekly-body > ul > li > p:first-child {
+  color: var(--heading);
+  display: block;
+  font-size: var(--text-lg);
+  margin: 0 0 0.4rem;
+}
+
+.weekly-body > ul > li > p:first-child:last-child {
   margin-bottom: 0;
 }
 
-#main-sidebar .main-sidebar-item>a {
-    background: #012269;
+/* Nested items: compact, with small orange markers */
+:is(main, #main-content) .weekly-body > ul > li :is(ul, ol) {
+  margin-top: 0.2em;
+  padding-left: 1.4em;
 }
 
-#main-sidebar a,
-#main-sidebar a:hover {
-    color: #012269
+.weekly-body > ul > li > ul > li::marker {
+  color: var(--4diac-orange);
 }
 
-#main-sidebar {
-    color: #012269
+.weekly-body > ul > li > ul > li > ul {
+  color: var(--text);
 }
 
-#main-sidebar .main-sidebar-heading{
-    content: "\f135"; /* Unicode for the Font Awesome rocket icon */
-    font-weight: 700;
-    font-size: large;   
+/* --------------------------------------------------------------------------
+   News year lists (layouts/newsitem/summary.html)
+   -------------------------------------------------------------------------- */
+.news-list .news-entry {
+  border-left-width: 4px;
 }
 
-#main-sidebar .main-sidebar-item>a.main-sidebar-item-active,
-#main-sidebar .main-sidebar-item>a:hover,
-#main-sidebar .main-sidebar-item>a[aria-expanded=true] {
-    background-color: #ff950e
+.news-list .news-entry-weekly       { border-left-color: var(--4diac-blue-medium-2); }
+.news-list .news-entry-release      { border-left-color: var(--4diac-orange); }
+.news-list .news-entry-announcement { border-left-color: var(--4diac-lime-dark); }
+
+.news-entry-meta {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.3rem;
+  gap: var(--space-xs) var(--space-sm);
+  margin: 0 0 0.6rem;
 }
 
-#main-sidebar .submenu-item>a.main-sidebar-item-active {
-    color: #ff950e;
+.news-entry .media-text p {
+  margin: 0;
 }
 
-@media (min-width:992px) {
-    #main-sidebar:before {
-        background-color: #fff3e3;
-    }
+.news-entry .media-text p + p {
+  margin-top: 0.4rem;
+}
+
+/* "Latest" news group in the News mega menu (partials/news-latest.html) */
+.mega-menu .menu .submenu a.mega-menu-news {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.3rem;
+  justify-content: flex-start;
+  padding: 0.6rem 1rem;
+}
+
+.mega-menu .menu .submenu a.mega-menu-news::after {
+  display: none;
+}
+
+.mega-menu-news-meta {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  font-size: 1.2rem;
+  font-weight: 400;
+  gap: 0.6rem;
+}
+
+.mega-menu-news-title {
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   News by type (/news/releases/ etc., layouts/news-kind/single.html)
+   -------------------------------------------------------------------------- */
+.news-kind-back {
+  margin: 0 0 var(--space-xs);
+}
+
+main .news-kind-back a:not(.btn) {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.news-kind-back .fa-solid {
+  margin-right: 0.3rem;
+}
+
+.news-kind-lead {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  margin: 0;
+}
+
+.news-kind-count {
+  color: var(--text);
+  font-size: 1.3rem;
+  margin: 0.3rem 0 var(--space-md);
+}
+
+.news-kind-year h2 {
+  border-bottom: 1px solid var(--4diac-gray-pale);
+  font-size: var(--text-2xl);
+  margin: var(--space-lg) 0 var(--space-sm);
+  padding-bottom: 0.4rem;
+}
+
+/* Weekly: collapsible years (newest open), months in a grid inside */
+.news-years {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: var(--space-sm) 0 var(--space-lg);
+  overflow: hidden;
+}
+
+.news-year + .news-year {
+  border-top: 1px solid var(--4diac-gray-pale);
+}
+
+.news-year > summary {
+  align-items: center;
+  background: var(--bg-muted);
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 1rem 1.5rem;
+  transition: background-color 0.15s ease;
+}
+
+.news-year > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron, pointing down when open */
+.news-year > summary::before {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--4diac-blue-medium-2);
+  content: "";
+  flex-shrink: 0;
+  height: 0.7rem;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  width: 0.7rem;
+}
+
+.news-year[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.news-year > summary:hover,
+.news-year[open] > summary {
+  background: var(--4diac-orange-tint);
+}
+
+.news-year > summary:hover::before,
+.news-year[open] > summary::before {
+  color: var(--4diac-orange-dark);
+}
+
+.news-year > summary:focus-visible {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: -3px;
+}
+
+.news-year-title {
+  color: var(--heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.news-year-count {
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 999px;
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+}
+
+.news-year-body {
+  border-top: 1px solid var(--4diac-orange-soft);
+  display: grid;
+  gap: var(--space-md) var(--space-lg);
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  padding: var(--space-md) 1.5rem;
+}
+
+.news-month-title {
+  border-bottom: 2px solid var(--4diac-orange-soft);
+  color: var(--4diac-orange-ultra-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0.4rem 0.8rem;
+  text-transform: uppercase;
+}
+
+:is(main, #main-content) ul.news-kind-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:is(main, #main-content) ul.news-kind-rows > li:nth-child(n) {
+  margin: 0;
+}
+
+main .news-kind-rows a:not(.btn) {
+  border-radius: 4px;
+  display: flex;
+  gap: var(--space-sm);
+  padding: 0.4rem 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+main .news-kind-rows a:not(.btn):is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+}
+
+.news-kind-rows time {
+  color: var(--4diac-gray);
+  flex: 0 0 4em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Jumbotron button of the current page (layouts/partials/jumbotron.html),
+   e.g. the Winter School page navigation */
+.featured-jumbotron .featured-jumbotron-links .btn.is-current {
+  background: #fff;
+  border-color: #fff;
+  color: var(--4diac-orange-ultra-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Component pages (/4diac_IDE/, /4diac_FORTE/, /4diac_FBE/, /4diac_LIB/,
+   /4diac_SYS/)
+   -------------------------------------------------------------------------- */
+
+/* Lead paragraph at the top, with room below the blue jumbotron */
+.component-lead {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  margin: var(--space-xl) 0 var(--space-md);
+  max-width: 80rem;
+}
+
+.component-lead p {
+  margin: 0;
+}
+
+/* The component's name in the lead, coloured like the logo: "4diac" in
+   4diac blue, the component in orange. Markdown: ***4diac* IDE** renders
+   <strong><em>4diac</em> IDE</strong>. */
+.component-lead strong {
+  color: var(--4diac-orange-dark);
+  font-weight: 700;
+}
+
+.component-lead strong em {
+  color: var(--4diac-blue);
+  font-style: normal;
+}
+
+/* Product screenshot: never wider than the content column */
+.component-screenshot {
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+.component-screenshot p {
+  margin: 0;
+}
+
+.component-screenshot img {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 26, 63, 0.12);
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+/* "Supported ..." lists as cards (block "spec-grid" with one "spec-card"
+   per heading and list) */
+.spec-grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+@media (min-width: 992px) {
+  .spec-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.spec-card {
+  background: var(--bg-muted);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  padding: var(--space-md);
+}
+
+.spec-card h2 {
+  align-items: center;
+  border: 0;
+  display: flex;
+  font-size: var(--text-xl);
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-xs);
+  padding: 0;
+}
+
+.spec-card h2::before {
+  background: var(--4diac-orange);
+  border-radius: 2px;
+  content: "";
+  flex-shrink: 0;
+  height: 1.1em;
+  width: 4px;
+}
+
+:is(main, #main-content) .spec-card ul {
+  columns: 2 14rem;
+  column-gap: var(--space-md);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+:is(main, #main-content) .spec-card ul > li:nth-child(n) {
+  break-inside: avoid;
+  margin: 0 0 0.3rem;
+}
+
+.spec-card li::marker {
+  color: var(--4diac-orange);
+}
+
+/* Heading above the other components */
+.component-more {
+  border-top: 1px solid var(--4diac-gray-pale);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+}
+
+/* Other components (product_tiles shortcode): light variant of the start
+   page tiles */
+.product-tiles-light {
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  margin: var(--space-sm) 0 var(--space-xl);
+}
+
+main .product-tiles-light a.product-tile {
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+main .product-tiles-light a.product-tile:is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+  color: var(--text-muted);
+  transform: translateY(-2px);
+}
+
+.product-tiles-light .product-tile .fa-solid {
+  color: var(--4diac-orange);
+  font-size: 2rem;
+  margin-bottom: 0.2rem;
+}
+
+.product-tiles-light .product-name {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.product-tiles-light .product-desc {
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   Person cards (comitter_bios shortcode): Team page, Winter School speakers
+   -------------------------------------------------------------------------- */
+.team-grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin: var(--space-sm) 0 var(--space-xl);
+}
+
+@media (min-width: 992px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.team-card {
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  padding: var(--space-md);
+  scroll-margin-top: var(--space-md);
+}
+
+.team-card:target {
+  border-color: var(--4diac-orange);
+  box-shadow: 0 0 0 3px var(--4diac-orange-soft);
+}
+
+.team-card-header {
+  align-items: center;
+  display: flex;
+  gap: var(--space-md);
+}
+
+.team-card-header + .team-bio {
+  margin-top: var(--space-sm);
+}
+
+.team-avatar {
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--4diac-gray-pale);
+  flex-shrink: 0;
+  height: 9.6rem;
+  object-fit: cover;
+  width: 9.6rem;
+}
+
+.team-avatar-initials {
+  align-items: center;
+  background: var(--4diac-blue-tint);
+  color: var(--4diac-blue-medium-1);
+  display: inline-flex;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  justify-content: center;
+}
+
+.team-card-title {
+  min-width: 0;
+}
+
+.team-name {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin: 0;
+}
+
+main .team-name a:not(.btn) {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+main .team-name a:not(.btn):is(:hover, :focus-visible) {
+  color: var(--4diac-orange-dark);
+}
+
+.team-role {
+  color: var(--4diac-orange-ultra-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0.2rem 0 0;
+  text-transform: uppercase;
+}
+
+/* Round icon links */
+:is(main, #main-content) ul.team-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+}
+
+:is(main, #main-content) ul.team-links > li:nth-child(n) {
+  margin: 0;
+}
+
+main .team-links a:not(.btn) {
+  align-items: center;
+  border: 1px solid var(--4diac-blue-pale);
+  border-radius: 50%;
+  color: var(--4diac-blue);
+  display: inline-flex;
+  height: 3.2rem;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  width: 3.2rem;
+}
+
+main .team-links a:not(.btn):is(:hover, :focus-visible) {
+  background: var(--4diac-orange);
+  border-color: var(--4diac-orange);
+  color: #fff;
+}
+
+.team-bio {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.team-bio p {
+  margin: 0 0 var(--space-xs);
+}
+
+.team-bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Former committers: quieter cards */
+.team-grid-muted .team-card {
+  background: var(--bg-muted);
+}
+
+.team-grid-muted .team-avatar {
+  height: 7.2rem;
+  width: 7.2rem;
+}
+
+.team-grid-muted .team-avatar-initials {
+  background: var(--4diac-gray-pale);
+  color: var(--4diac-gray-dark-mid);
+  font-size: var(--text-2xl);
+}
+
+@media (max-width: 479px) {
+  .team-card-header {
+    align-items: flex-start;
+  }
+
+  .team-avatar {
+    height: 7.2rem;
+    width: 7.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Alerts (Bootstrap/Neptune .alert, e.g. error messages from Neptune's
+   scripts): flat boxes like the .callout ones instead of Neptune's
+   gradients, big radius and drop shadow
+   -------------------------------------------------------------------------- */
+.alert {
+  background: var(--bg-muted);
+  border: 1px solid var(--4diac-gray-pale);
+  border-left: 4px solid var(--4diac-blue-medium-2);
+  border-radius: 6px;
+  color: var(--text-muted);
+  filter: none;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.alert-info {
+  background: var(--4diac-blue-tint);
+  border-color: var(--4diac-blue-pale);
+  border-left-color: var(--4diac-blue-medium-2);
+}
+
+.alert-success {
+  background: var(--4diac-lime-tint);
+  border-color: var(--4diac-lime-soft);
+  border-left-color: var(--4diac-lime-dark);
+}
+
+.alert-warning {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange-soft);
+  border-left-color: var(--4diac-orange);
+}
+
+.alert-danger {
+  background: #fdf1f1;
+  border-color: #f3cfcf;
+  border-left-color: #c0392b;
+}
+
+/* --------------------------------------------------------------------------
+   Footer in 4diac blue instead of Neptune's black (including the curved
+   top edge and the page background below the footer)
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--4diac-blue);
+}
+
+.footer,
+.footer:before {
+  background-color: var(--4diac-blue);
+}
+
+/* Without the Eclipse newsletter form the social section takes the whole
+   first row (layouts/partials/footer.html) */
+@media (min-width: 768px) {
+  .footer-no-newsletter .social-media-section {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+}
+
+/* "Stay up to date" / "See what we're up to": orange instead of teal */
+.footer .text-tertiary {
+  color: var(--4diac-orange);
+}
+
+/* Round social icons: white circle with the icon in 4diac blue */
+.footer .social-media-list {
+  --fa-inverse: var(--4diac-blue);
+}
+
+.footer .social-media-list a:is(:hover, :focus-visible) {
+  color: var(--4diac-orange);
+}
+
+/* Links: light blue, orange on hover */
+.footer .links-section a,
+.footer .links-section .btn-link,
+.footer .links-section a:link,
+.footer .links-section a:visited {
+  color: var(--4diac-blue-pale);
+}
+
+.footer .links-section a:hover,
+.footer .links-section .btn-link:hover,
+.footer .newsletter-form-submit:hover,
+.footer .newsletter-form-submit:focus {
+  color: var(--4diac-orange);
+}
+
+/* Bottom part: copyright and legal links */
+.footer-bottom-section {
+  border-top-color: rgba(255, 255, 255, 0.15);
+  color: var(--4diac-blue-light);
+}
+
+.footer-bottom-section .legal-links a:link,
+.footer-bottom-section .legal-links a:visited {
+  color: var(--4diac-blue-light);
+}
+
+.footer-bottom-section .legal-links a:hover,
+.footer-bottom-section .legal-links a:active {
+  color: var(--4diac-orange);
+}
+
+/* --------------------------------------------------------------------------
+   "F" key easter egg: full screen function block network "screensaver"
+   (static/js/fbn-banner.js)
+   -------------------------------------------------------------------------- */
+html.fbn-screensaver-open {
+  overflow: hidden;
+}
+
+/* Plain 4diac blue gradient (the same as behind the header animation),
+   without the wave lines */
+.fbn-screensaver {
+  background: linear-gradient(90deg, #001a3f 0%, #012269 45%, #334e87 100%);
+  cursor: none;
+  inset: 0;
+  position: fixed;
+  z-index: 2147483000;
+}
+
+.fbn-screensaver.is-awake {
+  cursor: default;
+}
+
+.fbn-screensaver-canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.fbn-screensaver-hint {
+  background: rgba(0, 26, 63, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  bottom: 2.4rem;
+  color: #fff;
+  font-size: 1.3rem;
+  left: 50%;
+  margin: 0;
+  opacity: 0;
+  padding: 0.6rem 1.4rem;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease;
+}
+
+.fbn-screensaver.is-awake .fbn-screensaver-hint {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile menu (hamburger): white like the navigation bar and the mega menu
+   instead of Neptune's black dark variant
+   -------------------------------------------------------------------------- */
+.mobile-menu {
+  background-color: #fff;
+  border-top: 3px solid var(--4diac-orange);
+  box-shadow: 0 12px 24px rgba(0, 26, 63, 0.18);
+}
+
+.mobile-menu .separator {
+  border-top-color: var(--4diac-gray-pale);
+}
+
+.mobile-menu-nav > ul > li + li {
+  border-top: 1px solid var(--4diac-gray-pale);
+}
+
+.mobile-menu-nav a:link,
+.mobile-menu-nav a:visited {
+  color: var(--4diac-blue);
+  font-weight: 500;
+}
+
+.mobile-menu-nav a:hover,
+.mobile-menu-nav a:active,
+.mobile-menu-nav a[aria-expanded="true"] {
+  background-color: var(--4diac-orange-tint);
+  color: var(--4diac-orange-dark);
+}
+
+/* Submenus: slightly set off, smaller links */
+.mobile-menu-nav ul ul {
+  background-color: var(--bg-muted);
+}
+
+.mobile-menu-nav ul ul a:link,
+.mobile-menu-nav ul ul a:visited {
+  color: var(--4diac-blue-medium-1);
+  font-weight: 400;
+  padding-bottom: 1.2rem;
+  padding-top: 1.2rem;
+}
+
+/* Group arrows */
+.mobile-menu-nav .fa-chevron-down {
+  color: var(--4diac-orange);
+  float: right;
+  transition: transform 0.15s ease;
+}
+
+.mobile-menu-nav a[aria-expanded="true"] .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* Hamburger / close icon: orange on hover instead of teal */
+.navigation-bar .mobile-menu-toggle:hover,
+.navigation-bar .mobile-menu-toggle:active {
+  color: var(--4diac-orange-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Breadcrumbs: small, 4diac blue links with chevrons, aligned with the
+   logo and the page content (no list indent, no outer link padding)
+   -------------------------------------------------------------------------- */
+.breadcrumb {
+  background: transparent;
+  border-bottom: 1px solid var(--4diac-gray-pale);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 1.4rem;
+  font-weight: 500;
+  gap: 0.2rem 0;
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: 0.6rem 0 0.8rem;
+}
+
+.breadcrumb > li {
+  align-items: center;
+  display: inline-flex;
+}
+
+.breadcrumb > li + li:before {
+  color: var(--4diac-gray-light);
+  content: "\203A";            /* › */
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  padding: 0 0.8rem;
+}
+
+.breadcrumb a {
+  border-radius: 3px;
+  padding: 0.2rem 0;
+  transition: color 0.15s ease;
+}
+
+.breadcrumb a:link,
+.breadcrumb a:visited {
+  color: var(--4diac-blue);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:active {
+  color: var(--4diac-orange-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.breadcrumb > .active {
+  color: var(--text);
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   Links to PDF files (content and sidebar): small "PDF" badge after the text
+   -------------------------------------------------------------------------- */
+main a[href$=".pdf" i]:not(.btn)::after {
+  align-items: center;
+  background: var(--4diac-orange-tint);
+  border: 1px solid var(--4diac-orange-soft);
+  border-radius: 4px;
+  color: var(--4diac-orange-ultra-dark);
+  content: "\f1c1\00a0PDF";        /* file-pdf icon + "PDF" */
+  display: inline-flex;
+  font-family: "Font Awesome 6 Free", Inter, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.45rem;
+  text-decoration: none;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+
+/* In the sidebar the badge sits at the end of the menu entry */
+.sidebar .sidebar-menu a[href$=".pdf" i]::after {
+  font-size: 1rem;
+}
+
+
+/* Title headings
+*/
+h1, .h1, h2, .h2, h3, .h3 {
+  color: var(--heading);
 }

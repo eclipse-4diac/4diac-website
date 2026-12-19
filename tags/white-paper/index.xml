@@ -84,6 +84,23 @@
     </item>
     
     <item>
+      <title>A Fresh Look for the Eclipse 4diac Website</title>
+      <link>https://eclipse.dev/4diac/news/2026/2026/a-fresh-look-for-the-eclipse-4diac-website/</link>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      
+        <author>webdev@eclipse-foundation.org (Eclipse Foundation)</author>
+      
+      <guid>https://eclipse.dev/4diac/news/2026/2026/a-fresh-look-for-the-eclipse-4diac-website/</guid>
+      <description>&lt;p&gt;Over the last weeks we have been reworking the Eclipse 4diac website from top to bottom.
+The content you know is still there, but it is now easier to find and looks the same wherever you are on the site.
+Here are the highlights.&lt;/p&gt;
+&lt;h2 id=&#34;a-living-banner-on-the-home-page&#34;&gt;A Living Banner on the Home Page&lt;/h2&gt;
+&lt;p&gt;The home page header now shows what Eclipse 4diac is all about: a network of function blocks connected by event and data lines, drifting across the banner.
+Grab a block with your mouse and drag it around, or give it a push and watch it fly.
+Below the banner, the four 4diac components (4diac IDE, 4diac FORTE, 4diac LIB and 4diac SYS) have their own tiles, followed by the latest news.&lt;/p&gt;</description>
+    </item>
+    
+    <item>
       <title>Eclipse 4diac 3.4 Released!</title>
       <link>https://eclipse.dev/4diac/news/2026/2026/eclipse-4diac-3.4-released/</link>
       <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>

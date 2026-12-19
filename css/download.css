@@ -1,71 +1,120 @@
-
-.header-default-bg-img .featured-jumbotron {
-    background-image: url('/4diac/img/4diac-download-bg.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-
-.panel-footer {
-  background-color: #f5f5f5;
-  border-bottom-left-radius: -1px;
-  border-bottom-right-radius: -1px;
-  border-top: 1px solid #ddd;
-  padding: 0px 1em 0px 1em;
-	margin-left: 1em;
-  	justify-content: left;
+/* --------------------------------------------------------------------------
+   Older releases (rel_list shortcode)
+   One bordered list of <details> rows, styled like the news list / cards.
+   -------------------------------------------------------------------------- */
+.release-list {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: var(--space-sm) 0 var(--space-lg);
+  overflow: hidden;
 }
 
-.card-container .card-panel .panel-body {
-  	padding: 0 1em 0 1em;
+.release + .release {
+  border-top: 1px solid var(--4diac-gray-pale);
 }
 
-.panel-footer ul {
-	padding: 0;
-	list-style: square;
+.release > summary {
+  align-items: center;
+  background: var(--bg-muted);
+  cursor: pointer;
+  display: flex;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 1rem 1.5rem;
+  transition: background-color 0.15s ease;
 }
 
-.card-container .card-panel .panel-footer a:not(.btn){
-	font-size: 14px;
-	font-weight: 400;
-	font-style: normal;
-	text-transform: none;
+.release > summary::-webkit-details-marker {
+  display: none;
 }
 
-.card-container .glyph-highlight{
-    left:calc(90% - 75px);
-    position:absolute;
-    text-align:center;
-    top:10px
-  }
-  
-.card-container .glyph-highlight .glyph-container{
-    background-color:#ff950e;
-    color:#fff;font-size:3em;
-    height:40px;padding:0px 0px 5px;
-    width:75px
-  }
-  
-.card-container .glyph-highlight .glyph-container img{
-  max-height:100%;
-  max-width:100%;
-  vertical-align:text-bottom
-}
-  
-.card-container .glyph-highlight .glyph-bottom{
-  border:37.5px solid transparent;
-  border-top:18.75px solid #ff950e;
-  height:0;
-  width:0
+/* Chevron, pointing down when open */
+.release > summary::before {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--4diac-blue-medium-2);
+  content: "";
+  flex-shrink: 0;
+  height: 0.7rem;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  width: 0.7rem;
 }
 
-.card-container .card-panel.with-glyph .panel-body {
-  margin-top:5px
+.release[open] > summary::before {
+  transform: rotate(45deg);
 }
 
-.glyph-container a:visited {
-  color: white;
+.release > summary:hover,
+.release[open] > summary {
+  background: var(--4diac-orange-tint);
 }
 
-.glyph-container a:visited {
-  color: white;
+.release > summary:hover::before,
+.release[open] > summary::before {
+  color: var(--4diac-orange-dark);
+}
+
+.release > summary:focus-visible {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: -3px;
+}
+
+.release-version {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.release-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+
+.release-tag {
+  background: var(--bg);
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 999px;
+  color: var(--4diac-blue-medium-1);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.4rem 0.8rem;
+}
+
+.release[open] .release-tag {
+  border-color: var(--4diac-orange-soft);
+}
+
+.release-body {
+  background: var(--bg);
+  border-top: 1px solid var(--4diac-orange-soft);
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  padding: var(--space-md) 1.5rem;
+}
+
+.release-group-title {
+  color: var(--heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+}
+
+:is(main, #main-content) .release-list ul.release-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:is(main, #main-content) .release-list ul.release-links > li + li {
+  margin-top: 0.4rem;
+}
+
+.release-links .fa {
+  color: var(--4diac-orange);
+  margin-right: 0.6rem;
 }

@@ -1,137 +1,279 @@
-
-
-.header-default-bg-img .featured-jumbotron {
-  background-image: url(../img/4diac-home-bg_blue.jpg?281f3578e8c92caaa2691632d0fb4065);
-  background-repeat: no-repeat;
-  background-size: cover;
+/* --------------------------------------------------------------------------
+   Overview (layouts/new-and-noteworthy/list.html)
+   -------------------------------------------------------------------------- */
+.nan-intro p {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  margin: var(--space-md) 0 var(--space-lg);
 }
 
 .release-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  margin-bottom: var(--space-lg);
 }
 
-.release-link {
-  display: block;
-  padding: 1.5rem 2rem;
-  background: var(--bg-muted);
+main a.release-link {
+  background: var(--bg);
   border: 1px solid var(--4diac-gray-pale);
+  border-left: 4px solid var(--4diac-blue-pale);
   border-radius: 6px;
-  text-decoration: none;
   color: inherit;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    border-left-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
+  display: block;
+  padding: var(--space-md);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.release-link:hover {
+main a.release-link.is-latest {
   background: var(--4diac-orange-tint);
   border-color: var(--4diac-orange-soft);
   border-left-color: var(--4diac-orange);
-  box-shadow: 0 4px 12px rgba(224, 130, 12, 0.08);
-  transform: translateY(-1px);
 }
 
-.release-link:focus-visible {
+main a.release-link.is-upcoming {
+  border-left-color: var(--4diac-lime-dark);
+}
+
+main a.release-link:is(:hover, :focus-visible) {
+  border-color: var(--4diac-orange);
+  box-shadow: 0 4px 12px rgba(224, 130, 12, 0.08);
+}
+
+main a.release-link:focus-visible {
   outline: 3px solid var(--4diac-orange);
   outline-offset: 3px;
 }
 
+.release-link-header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: space-between;
+}
+
 .release-heading {
-  margin: 0;
   color: var(--heading);
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
   font-weight: 700;
-  letter-spacing: normal;
-  transition: color 0.15s ease;
-}
-
-.release-link:hover .release-heading,
-.release-link:focus-visible .release-heading {
-  color: var(--4diac-blue);
-}
-
-.release-arrow {
-  color: var(--4diac-gray-light);
-  transition: transform 0.15s, color 0.15s;
-}
-
-.release-link:hover .release-arrow {
-  transform: translateX(4px);
-  color: var(--4diac-orange);
+  margin: 0;
 }
 
 .release-date {
-  margin-top: 0.35rem;
-  margin-bottom: 1rem;
-  color: var(--4diac-gray-dark-mid);
-  font-size: var(--text-base);
+  color: var(--text);
+  font-size: 1.3rem;
+  margin-top: 0.3rem;
 }
 
-.release-date-upcoming {
-  color: var(--4diac-lime-dark);
+.release-date .fa-regular {
+  color: var(--4diac-blue-light);
+  margin-right: 0.3rem;
 }
 
-.release-preview-list {
+.release-badge {
+  background: var(--4diac-orange);
+  border-radius: 999px;
+  color: #fff;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.9rem;
+  text-transform: uppercase;
+}
+
+.release-badge-upcoming {
+  background: var(--4diac-lime-dark);
+}
+
+/* Components: pill with icon, summary next to it */
+:is(main, #main-content) ul.release-preview-list {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: var(--space-sm) 0 0;
   padding: 0;
 }
 
-.release-preview-list li {
+:is(main, #main-content) ul.release-preview-list > li:nth-child(n) {
+  align-items: baseline;
+  border-top: 1px solid var(--4diac-gray-pale);
   display: grid;
-  grid-template-columns: 10.5rem 1fr;
-  gap: 0.75rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid rgba(0, 0, 0, 0.04);
-  transition: color 0.15s ease;
-  align-items: center;
+  gap: var(--space-sm);
+  grid-template-columns: 12rem 1fr;
+  margin: 0;
+  padding: 0.8rem 0;
 }
 
-.release-preview-list li:first-child {
-  border-top: none;
+.release-link.is-latest .release-preview-list > li {
+  border-top-color: var(--4diac-orange-soft);
 }
 
-.release-link:hover .release-component,
-.release-link:focus-visible .release-component {
-  color: var(--4diac-blue);
+@media (max-width: 767px) {
+  :is(main, #main-content) ul.release-preview-list > li:nth-child(n) {
+    gap: 0.4rem;
+    grid-template-columns: 1fr;
+  }
 }
-
-.release-component {
-  white-space: nowrap;
-  font-weight: 500;
-  color: var(--4diac-gray-dark);
-  font-size: var(--text-base);
-  transition: color 0.15s ease;
-}
-
-.release-component::before {
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  font-size: 0.95em;
-  margin-right: 6px;
-  width: 1.25em;
-  display: inline-block;
-  text-align: center;
-}
-
-.release-component.component-4diacIDE::before { content: "\f108"; }
-.release-component.component-4diacFORTE::before { content: "\f2db"; }
-.release-component.component-4diacFBE::before { content: "\f085"; }
 
 .component-summary {
-  color: var(--text);
-  font-size: var(--text-base);
-  margin: 0;
+  color: var(--text-muted);
 }
 
 .release-footer {
-  margin-top: var(--space-sm);
-  font-size: var(--text-base);
-  color: var(--4diac-gray);
+  color: var(--4diac-orange-dark);
+  font-weight: 600;
+  margin-top: var(--space-xs);
+}
+
+.release-footer .fa-solid {
+  margin-left: 0.3rem;
+  transition: transform 0.15s ease;
+}
+
+.release-link:hover .release-footer .fa-solid {
+  transform: translateX(3px);
+}
+
+/* Component pill (overview rows, jump links on the version pages) */
+.release-component {
+  align-items: center;
+  align-self: start;
+  background: var(--4diac-blue-tint);
+  border: 1px solid var(--4diac-blue-pale);
+  border-radius: 999px;
+  color: var(--4diac-blue);
+  display: inline-flex;
+  font-size: 1.3rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.4rem 1rem;
+  white-space: nowrap;
+}
+
+.release-component::before,
+.nan-component-heading::before {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+}
+
+.component-4diacIDE::before   { content: "\f108"; }
+.component-4diacFORTE::before { content: "\f2db"; }
+.component-4diacFBE::before   { content: "\f085"; }
+
+/* --------------------------------------------------------------------------
+   Release notes of one version (layouts/nan-version/list.html)
+   -------------------------------------------------------------------------- */
+.nan-summary {
+  align-items: center;
+  background: var(--4diac-orange-tint);
+  border: 1px solid var(--4diac-orange-soft);
+  border-left: 4px solid var(--4diac-orange);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  justify-content: space-between;
+  margin: var(--space-sm) 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.nan-summary-text {
+  color: var(--text-muted);
+  flex: 1 1 30rem;
+}
+
+.nan-summary-text p {
+  margin: 0;
+}
+
+.nan-summary-text p + p {
+  margin-top: 0.4rem;
+}
+
+.nan-summary-date {
+  color: var(--heading);
+  font-size: var(--text-lg);
+}
+
+.nan-summary-date .fa-regular {
+  color: var(--4diac-orange);
+  margin-right: 0.3rem;
+}
+
+.nan-summary .btn .fa-solid {
+  margin-right: 0.4rem;
+}
+
+/* Jump links to the components */
+.nan-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+main .nan-components a.release-component {
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+main .nan-components a.release-component:is(:hover, :focus-visible) {
+  background: var(--4diac-orange-tint);
+  border-color: var(--4diac-orange);
+  color: var(--4diac-orange-ultra-dark);
+}
+
+/* One section per component, introduced by a banner heading */
+.nan-component + .nan-component {
+  margin-top: var(--space-xl);
+}
+
+.nan-component-heading {
+  align-items: center;
+  background: var(--4diac-blue);
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  font-size: var(--text-2xl);
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  scroll-margin-top: var(--space-md);
+}
+
+.nan-component-heading::before {
+  color: var(--4diac-orange);
+  font-size: 0.85em;
+}
+
+/* Feature headings with an orange accent bar, like the news posts */
+.nan-component h3 {
+  align-items: center;
+  color: var(--heading);
+  display: flex;
+  font-size: var(--text-xl);
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-xs);
+}
+
+.nan-component h3::before {
+  background: var(--4diac-orange);
+  border-radius: 2px;
+  content: "";
+  flex-shrink: 0;
+  height: 1.1em;
+  width: 4px;
+}
+
+.nan-component h4 {
+  color: var(--heading);
+  font-size: var(--text-lg);
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+/* Lists inside a feature: orange markers */
+.nan-component li::marker {
+  color: var(--4diac-orange);
 }

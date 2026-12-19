@@ -11,87 +11,208 @@ span.image img {
   display: block;
 }
 
-h2 {
+/* Documentation content only: the header (navigation, mega menu) and the
+   sidebar have their own h2/p styles, so these rules are scoped to <main>
+   and leave out the sidebar. */
+main h2:not(.sidebar *) {
   margin-top: var(--space-lg);
   border-bottom: 2px solid var(--4diac-blue-pale);
   padding-bottom: 0.3rem;
 }
 
-h3 {
+main h3:not(.sidebar *) {
   margin-top: var(--space-md);
 }
 
-p {
+main p:not(.sidebar *) {
   margin: var(--space-sm) 0;
 }
 
+/*-----------------------------------------------------------------------------
+  Admonitions (NOTE, TIP, IMPORTANT, WARNING, CAUTION)
+  One design for all types: tinted box with an accent bar on the left and a
+  small label with an icon above the text. Only the colours (--adm-*) and the
+  icon change per type. Same shape as the .callout boxes on the other pages.
+  -----------------------------------------------------------------------------*/
 .admonitionblock {
-  border-left: 5px solid;
+  --adm-accent: var(--4diac-blue-medium-2);
+  --adm-label: var(--4diac-blue-medium-1);
+  --adm-bg: var(--bg-muted);
+  --adm-border: var(--4diac-gray-pale);
+  --adm-icon: "\f05a";
+
+  background: var(--adm-bg);
+  border: 1px solid var(--adm-border);
+  border-left: 4px solid var(--adm-accent);
   border-radius: 6px;
-  padding: var(--space-sm);
   margin: var(--space-md) 0;
-  background: var(--bg-muted);
+  padding: var(--space-sm) var(--space-md);
 }
 
-.admonitionblock > table {
-  border: none;
+/* Asciidoctor renders a one-row table (label cell, content cell);
+   stack the cells so the label sits above the text. */
+.admonitionblock > table,
+.admonitionblock > table > tbody,
+.admonitionblock > table > tbody > tr,
+.admonitionblock > table > tbody > tr > td {
   background: transparent;
-  margin: 0;
-}
-
-.admonitionblock table td{
   border: none !important;
-  padding-top:  0  !important;
-  padding-bottom:  0  !important;
+  display: block;
+  margin: 0;
+  padding: 0 !important;
+  width: auto;
 }
 
+.admonitionblock td.icon .title {
+  align-items: center;
+  color: var(--adm-label);
+  display: flex;
+  font-size: 1.2rem;
+  font-weight: 700;
+  gap: 0.6rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+.admonitionblock td.icon .title::before {
+  color: var(--adm-accent);
+  content: var(--adm-icon);
+  font-family: "FontAwesome", "Font Awesome 6 Free";
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.admonitionblock td.content > :first-child,
+.admonitionblock td.content > :first-child > p:first-child {
+  margin-top: 0;
+}
+
+.admonitionblock td.content > :last-child,
+.admonitionblock td.content > :last-child p:last-child,
 .admonitionblock p:last-child {
   margin-bottom: 0;
 }
 
-.admonitionblock .title {
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-
 .admonitionblock.note {
-  border-color: var(--4diac-blue);
-  background: var(--4diac-blue-tint);
+  --adm-accent: var(--4diac-blue-medium-2);
+  --adm-label: var(--4diac-blue-medium-1);
+  --adm-bg: var(--4diac-blue-tint);
+  --adm-border: var(--4diac-blue-pale);
+  --adm-icon: "\f05a"; /* circle-info */
 }
 
 .admonitionblock.tip {
-  border-color: var(--4diac-lime);
-  background: var(--4diac-lime-tint);
+  --adm-accent: var(--4diac-lime-dark);
+  --adm-label: var(--4diac-lime-ultra-dark);
+  --adm-bg: var(--4diac-lime-tint);
+  --adm-border: var(--4diac-lime-soft);
+  --adm-icon: "\f0eb"; /* lightbulb */
 }
 
-.admonitionblock.warning {
-  border-color: var(--4diac-orange);
-  background: var(--4diac-orange-tint);
+.admonitionblock.important {
+  --adm-accent: var(--4diac-orange);
+  --adm-label: var(--4diac-orange-ultra-dark);
+  --adm-bg: var(--4diac-orange-tint);
+  --adm-border: var(--4diac-orange-soft);
+  --adm-icon: "\f06a"; /* circle-exclamation */
 }
 
-.admonitionblock.important,
+.admonitionblock.warning,
 .admonitionblock.caution {
-  border-color: var(--4diac-orange-dark);
-  background: var(--4diac-orange-soft);
+  --adm-accent: var(--4diac-orange-ultra-dark);
+  --adm-label: var(--4diac-orange-ultra-dark);
+  --adm-bg: var(--4diac-orange-pale);
+  --adm-border: var(--4diac-orange-light);
+  --adm-icon: "\f071"; /* triangle-exclamation */
 }
 
-.listingblock {
+.listingblock,
+.literalblock {
   margin: var(--space-md) 0;
 }
 
-.listingblock pre {
-  background: var(--4diac-gray-ultra-dark);
-  color: var(--text-on-dark);
-  border-radius: 8px;
-  padding: var(--space-sm);
-  overflow-x: auto;
-  font-size: 1rem;
+.admonitionblock .listingblock,
+.admonitionblock .literalblock {
+  margin: var(--space-xs) 0 var(--space-sm);
 }
 
-code {
+.admonitionblock .listingblock,
+.admonitionblock .literalblock {
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+/* Quotes ([quote] / ____): a quiet indented block with the source below,
+   instead of Bootstrap's large blockquote */
+.quoteblock {
+  margin: var(--space-sm) 0;
+}
+
+.quoteblock blockquote {
+  border-left: 3px solid var(--adm-accent, var(--4diac-blue-pale));
+  color: var(--text-muted);
+  font-size: inherit;
+  font-style: italic;
+  margin: 0;
+  padding: 0 0 0 var(--space-sm);
+}
+
+.quoteblock blockquote p {
+  margin: 0 0 var(--space-xs);
+}
+
+.quoteblock blockquote > :last-child,
+.quoteblock blockquote > :last-child p:last-child {
+  margin-bottom: 0;
+}
+
+.quoteblock blockquote .paragraph + .paragraph {
+  margin-top: var(--space-xs);
+}
+
+.quoteblock .attribution {
+  color: var(--4diac-gray-dark-mid);
+  font-size: 1.3rem;
+  margin-top: 0.4rem;
+  padding-left: calc(var(--space-sm) + 3px);
+}
+
+/* Listing blocks ([source]/----) and literal blocks (....) look the same */
+.listingblock pre,
+.literalblock pre {
+  background: var(--4diac-gray-ultra-dark);
+  border: none;
+  color: var(--text-on-dark);
+  border-radius: 8px;
+  margin: 0;
+  padding: var(--space-sm);
+  overflow-x: auto;
+  /* Neptune breaks anywhere; keep commands intact and scroll instead */
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  /* Neptune sets the root to 10px, so 1rem was only 10px */
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+/* Inline code only: code inside code blocks (<pre><code>, e.g. source
+   blocks with class "highlight") must stay transparent on the dark block,
+   otherwise it showed a light box under white text */
+main :not(pre) > code {
   background: var(--4diac-gray-tint);
   padding: 2px 5px;
   border-radius: 4px;
+}
+
+main pre code {
+  background: transparent;
+  border-radius: 0;
+  color: inherit;
+  padding: 0;
+  /* keep commands on one line, the block scrolls (Bootstrap wraps them) */
+  white-space: inherit;
 }
 
 
@@ -135,7 +256,7 @@ code {
   vertical-align: top !important;
 }
 
-.details-table h3 {
+main .details-table h3 {
   margin-top: var(--space-sm);
   border-bottom: 2px solid var(--4diac-blue-pale);
   width: calc(100% - var(--space-sm));
@@ -144,4 +265,92 @@ code {
 td:last-child .details-table h3 {
   margin-left: var(--space-sm);
   width: calc(100% - var(--space-sm));
+}
+
+/*-----------------------------------------------------------------------------
+  Collapsible blocks ([%collapsible] in AsciiDoc, e.g. the FAQ): rows with a
+  chevron like the release list on the Download page, light orange when open
+  -----------------------------------------------------------------------------*/
+main details:not(.sidebar *) {
+  border: 1px solid var(--4diac-gray-pale);
+  border-radius: 6px;
+  margin: 0 0 var(--space-xs);
+  overflow: hidden;
+  scroll-margin-top: 12rem;          /* below the sticky navigation bar */
+}
+
+/* A normal text line (not flex: inline markup in a question, e.g. a
+   "Deployment Console" span, must stay in the flow), chevron on the left */
+main details:not(.sidebar *) > summary {
+  background: var(--bg-muted);
+  color: var(--heading);
+  cursor: pointer;
+  display: block;
+  font-weight: 600;
+  list-style: none;
+  padding: 1rem 1.5rem 1rem calc(1.5rem + 0.7rem + var(--space-sm));
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+main details:not(.sidebar *) > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron, pointing down when open */
+main details:not(.sidebar *) > summary::before {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--4diac-blue-medium-2);
+  content: "";
+  height: 0.7rem;
+  left: 1.5rem;
+  position: absolute;
+  top: 1.55em;
+  transform: translateY(-50%) rotate(-45deg);
+  transition: transform 0.15s ease;
+  width: 0.7rem;
+}
+
+main details[open]:not(.sidebar *) > summary::before {
+  transform: translateY(-70%) rotate(45deg);
+}
+
+main details:not(.sidebar *) > summary:hover,
+main details[open]:not(.sidebar *) > summary {
+  background: var(--4diac-orange-tint);
+}
+
+main details:not(.sidebar *) > summary:hover::before,
+main details[open]:not(.sidebar *) > summary::before {
+  color: var(--4diac-orange-dark);
+}
+
+main details:not(.sidebar *) > summary:focus-visible {
+  outline: 3px solid var(--4diac-orange);
+  outline-offset: -3px;
+}
+
+main details[open]:not(.sidebar *) {
+  border-color: var(--4diac-orange-soft);
+}
+
+main details:not(.sidebar *) > .content {
+  border-top: 1px solid var(--4diac-orange-soft);
+  padding: var(--space-sm) 1.5rem var(--space-md) calc(1.5rem + 0.7rem + var(--space-sm));
+}
+
+main details:not(.sidebar *) > .content > :first-child,
+main details:not(.sidebar *) > .content > :first-child > p:first-child {
+  margin-top: 0;
+}
+
+main details:not(.sidebar *) > .content > :last-child,
+main details:not(.sidebar *) > .content > :last-child p:last-child {
+  margin-bottom: 0;
+}
+
+/* A little room between the FAQ sections */
+main h2:not(.sidebar *) + details {
+  margin-top: var(--space-sm);
 }
