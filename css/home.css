@@ -71,22 +71,37 @@
 
 .featured-story-jumbotron-links {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
 }
 
 .featured-jumbotron .featured-story-jumbotron .btn-primary {
   background-color: #fff;
-  border: 2px solid var(--4diac-orange-light);
   color: var(--link);
   min-width: 200px;
   white-space: normal;
 }
 
+.featured-jumbotron .featured-story-jumbotron .btn-secondary {
+  background-color: var(--4diac-blue);
+  color: #fff;
+  min-width: 200px;
+  white-space: normal;
+
+}
 .featured-jumbotron .featured-story-jumbotron .btn-primary:is(:hover, :focus-visible) {
   background-color: var(--4diac-blue);
-  border-color: var(--4diac-blue);
   color: #fff;
+}
+
+.featured-story-jumbotron.jumbotron-item-highlighted
+.featured-story-jumbotron-links-button.btn-secondary:is(:hover, :focus-visible) {
+  background-image: none !important;
+  background-color: #fff !important;
+  color: var(--4diac-blue);
+  border: none;
 }
 
 @media (min-width: 992px) {

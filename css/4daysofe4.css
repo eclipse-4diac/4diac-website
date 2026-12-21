@@ -420,3 +420,17 @@ main a.agenda-abstract-link:not(.btn):is(:hover, :focus-visible) {
   font-weight: 400;
   margin-right: 0.4rem;
 }
+
+main p.registration-btn.btn.btn-primary > a:any-link {
+  color: white;
+  text-decoration: none;
+}
+
+.registration-btn.btn.btn-primary {
+  background: var(--4diac-blue);
+  color: #fff;
+  border: none;
+}
+main p.registration-btn.btn.btn-primary:is(:hover, :focus-within) {
+    background: var(--4diac-orange);
+}
