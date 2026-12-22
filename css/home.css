@@ -82,6 +82,7 @@
   color: var(--link);
   min-width: 200px;
   white-space: normal;
+  border: none;
 }
 
 .featured-jumbotron .featured-story-jumbotron .btn-secondary {
@@ -89,7 +90,7 @@
   color: #fff;
   min-width: 200px;
   white-space: normal;
-
+  border: none;
 }
 .featured-jumbotron .featured-story-jumbotron .btn-primary:is(:hover, :focus-visible) {
   background-color: var(--4diac-blue);

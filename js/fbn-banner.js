@@ -6,20 +6,22 @@
  *    (<canvas class="fbn-canvas"> inside .featured-jumbotron-4diac, added by
  *    layouts/partials/jumbotron.html). When two blocks are close and one
  *    lies to the right of the other, they are connected like in the 4diac
- *    IDE: an orthogonal event connection (orange) and a data connection
- *    (light blue). The script adds "fbn-active" to the header (a hook for
- *    styling); without JavaScript the header shows just the gradient. Most
- *    blocks keep to the left and right so the middle stays calmer.
+ *    IDE: an orthogonal event connection and a data connection. The script 
+ *    adds "fbn-active" to the header (a hook for styling); without 
+ *    JavaScript the header shows just the gradient. Most blocks keep to the 
+ *    left and right so the middle stays calmer.
  *
  * 2. Easter egg: pressing the F key (without modifiers, not while typing in
  *    a form field) opens a full screen "screensaver" with the network, the
- *    4diac logo gliding across the screen and the tagline, and a pixel art
- *    wizard: clicking an empty spot makes him fire a bolt there and create
- *    a new function block. Esc or F closes it. F11 is left to the browser.
+ *    Eclipse 4diac logo gliding across the screen and the tagline, and a 
+ *    pixel art wizard: clicking an empty spot makes him fire a bolt there 
+ *    and create a new function block. Esc or F closes it. F11 is left to 
+ *    the browser.
  *
  * Both: blocks can be dragged and thrown with a mouse or pen (touch input is
  * left to scrolling). The animation runs at about 30 fps, pauses while off
- * screen or when the tab is hidden; with prefers-reduced-motion still frames are drawn instead.
+ * screen or when the tab is hidden; with prefers-reduced-motion still frames 
+ * are drawn instead.
  *
  * Loaded on every page from layouts/partials/main_suffix.html.
  */
@@ -30,10 +32,10 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var COLORS = {
-    blockStroke: "rgba(196, 207, 227, 0.55)",
-    blockFill: "rgba(255, 255, 255, 0.05)",
-    event: [255, 149, 14],   // 4diac orange
-    data: [153, 166, 195]    // 4diac light blue
+    blockStroke: "rgba(234, 240, 248, 0.55)",  // 4diac Blue Tint
+    blockFill: "rgba(234, 240, 248, 0.1)",     // 4diac Blue Tint
+    event: [99, 179, 31],   // 4diac event
+    data: [51, 102, 255]    // 4diac data
   };
 
   // Block geometry (CSS pixels): event head, narrow neck, data body.
@@ -43,6 +45,8 @@
   var FRICTION = 0.97;       // per frame, while faster than cruising speed
   var MAX_THROW = 14;        // max. throw speed (px per frame)
   var FRAME_MIN = 1000 / 30 - 2;  // min. ms between drawn frames (~30 fps)
+  
+  var PIN_ALPHA = 0.7;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -66,9 +70,9 @@
     var drag = { block: null, dx: 0, dy: 0, vx: 0, vy: 0, px: 0, py: 0, t: 0 };
 
     // Keep the middle calmer (fractions of the width)
-    var SIDE_BAND = 0.30;      // outer band on each side where blocks start
+    var SIDE_BAND = 0.35;      // outer band on each side where blocks start
     var SIDE_SHARE = 0.7;      // share of blocks that start in the side bands
-    var MIDDLE = [0.30, 0.70]; // middle band that blocks are pushed out of
+    var MIDDLE = [SIDE_BAND, 1 - SIDE_BAND]; // middle band that blocks are pushed out of
     var PUSH = 0.0002;         // gentle push: about 20 % stay in the middle
 
     function resize() {
@@ -153,13 +157,13 @@
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      // Pins: event (orange) at the head, data (light blue) at the body
+      // Pins: event at the head, data at the body
       ctx.lineWidth = 1.5;
-      ctx.strokeStyle = "rgba(255, 149, 14, 0.7)";
+      ctx.strokeStyle = rgba(COLORS.event, PIN_ALPHA);
       ctx.beginPath();
       for (i = 0; i < list.length; i++) pinPath(list[i], HEAD / 2);
       ctx.stroke();
-      ctx.strokeStyle = "rgba(153, 166, 195, 0.8)";
+      ctx.strokeStyle = rgba(COLORS.data, PIN_ALPHA);
       ctx.beginPath();
       for (i = 0; i < list.length; i++) pinPath(list[i], HEAD + NECK + BODY / 2);
       ctx.stroke();
