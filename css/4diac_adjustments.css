@@ -1252,20 +1252,15 @@ main .event-group li > a:not(.btn):is(:hover, :focus-visible) {
 
 /* Summary from the front matter description, tinted by kind */
 .news-summary {
-  background: var(--4diac-gray-tint);
-  border: 1px solid var(--4diac-gray-pale);
-  border-left: 4px solid var(--4diac-blue-medium-2);
-  border-radius: 6px;
-  color: var(--text-muted);
+  background: var(--4diac-blue);
+  border: none;
+  border-radius: 4px;
+  color: var(--text-on-dark);
   font-size: var(--text-lg);
   line-height: 1.5;
-  margin: 0 0 var(--space-lg);
+  margin: 0 0 calc(var(--space-lg) + var(--space-xs));
   padding: var(--space-sm) var(--space-md);
 }
-
-.news-summary-weekly       { background: var(--4diac-blue-tint);   border-color: var(--4diac-blue-pale);   border-left-color: var(--4diac-blue-medium-2); }
-.news-summary-release      { background: var(--4diac-orange-tint); border-color: var(--4diac-orange-soft); border-left-color: var(--4diac-orange); }
-.news-summary-announcement { background: var(--4diac-lime-tint);   border-color: var(--4diac-lime-soft);   border-left-color: var(--4diac-lime-dark); }
 
 .news-summary p {
   margin: 0;
@@ -1276,8 +1271,8 @@ main .event-group li > a:not(.btn):is(:hover, :focus-visible) {
 }
 
 .news-summary .news-summary-label {
-  color: var(--4diac-blue-medium-1);
-  font-size: 1.2rem;
+  color: var(--text-on-dark);
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-bottom: 0.4rem;
@@ -1451,18 +1446,18 @@ main .news-nav a:not(.btn):is(:hover, :focus-visible) {
    Eclipse 4diac Weekly: each "- **Topic**" item becomes a card, the cards
    flow in two columns
    -------------------------------------------------------------------------- */
-:is(main, #main-content) .weekly-body > ul {
+:is(main, #main-content) .weekly-body ul {
   column-gap: var(--space-md);
   columns: 2 30rem;
-  list-style: none;
+  list-style-type: square;
   margin: 0 0 var(--space-md);
   padding: 0;
 }
 
 :is(main, #main-content) .weekly-body > ul > li:nth-child(n) {
-  background: var(--bg-muted);
-  border: 1px solid var(--4diac-gray-pale);
-  border-radius: 6px;
+  background: var(--4diac-blue-tint);
+  border: 1px solid var(--4diac-blue-pale);
+  border-radius: 4px;
   break-inside: avoid;
   display: inline-block;
   margin: 0 0 var(--space-md);
@@ -1489,12 +1484,34 @@ main .news-nav a:not(.btn):is(:hover, :focus-visible) {
   padding-left: 1.4em;
 }
 
-.weekly-body > ul > li > ul > li::marker {
-  color: var(--4diac-orange);
+:is(main, #main-content) .weekly-body > ul > li > :is(ul, ol, .ulist, .olist) {
+    margin-top: 6px;
 }
 
-.weekly-body > ul > li > ul > li > ul {
-  color: var(--text);
+.weekly-body > ul > li > ul > li::marker {
+  color: var(--4diac-orange-dark);
+  font-size: 1.2em;
+}
+
+:is(main, #main-content) .weekly-body > ul > li > ul > li {
+    color: var(--4diac-blue-ultra-dark);
+    font-weight: 450;
+}
+
+:is(main, #main-content) .weekly-body > ul > li > ul > li > ul > li {
+    color: var(--4diac-blue);
+    font-weight: 350;
+}
+
+.weekly-body ul ul li::marker {
+  color: var(--4diac-blue-medium-2);
+}
+
+.weekly-body code {
+  color: var(--4diac-blue);
+  background: none;
+  padding: 0;
+  font-size: 1.1em;
 }
 
 /* --------------------------------------------------------------------------
@@ -1654,7 +1671,7 @@ main .news-kind-back a:not(.btn) {
 
 .news-year-count {
   background: var(--bg);
-  border: 1px solid var(--4diac-gray-pale);
+  border: none;
   border-radius: 999px;
   color: var(--4diac-blue-medium-1);
   font-size: 1.2rem;
@@ -1674,7 +1691,7 @@ main .news-kind-back a:not(.btn) {
 .news-month-title {
   border-bottom: 2px solid var(--4diac-orange-soft);
   color: var(--4diac-orange-ultra-dark);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin: 0 0 0.4rem;
@@ -1703,10 +1720,11 @@ main .news-kind-rows a:not(.btn) {
 
 main .news-kind-rows a:not(.btn):is(:hover, :focus-visible) {
   background: var(--4diac-orange-tint);
+  color: var(--4diac-orange-ultra-dark);
 }
 
 .news-kind-rows time {
-  color: var(--4diac-gray);
+  color: var(--4diac-gray-dark-mid);
   flex: 0 0 4em;
   font-variant-numeric: tabular-nums;
 }
